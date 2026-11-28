@@ -7,7 +7,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Changi Route Pulse</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="app-version" content="v14">
+<meta name="app-version" content="v19">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -341,6 +341,128 @@ select option { color: var(--fg); background: var(--card); }
 .g2 > .card { display: flex; flex-direction: column; gap: 14px; }
 .g2 > .card > .chart { flex: 1 1 auto; }
 .g2 > .card > .foot-note { margin-top: auto; }
+.g2 > .card > .chart.ladder { flex: 0 0 auto; }
+.g2 > .card.hero > .foot-note { margin-top: 0; }
+.ct-block { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--sep); }
+.ct-block .sub-h h3 { margin: 0; font-family: var(--font-d); font-size: calc(18px * var(--fs)); font-weight: 700; letter-spacing: -.01em; }
+.ct-block .sub-h p { margin: 2px 0 0; font-size: calc(13px * var(--fs)); color: var(--fg2); }
+.ct-block .sub-h .ptag { display: inline-flex; align-items: center; gap: 5px; }
+.ct-block .row-r { display: grid; justify-items: end; gap: 3px; }
+.ct-block .rk { font-size: calc(12px * var(--fs)); color: var(--muted); font-weight: 700; min-width: 18px; text-align: right; font-variant-numeric: tabular-nums; }
+.plb { font-size: calc(12px * var(--fs)); color: var(--muted); font-weight: 600; margin-right: 3px; }
+.ct-block .ct-t { display: block; }
+.shbar { display: flex; height: 16px; border-radius: 8px; overflow: hidden; gap: 2px; }
+.shbar i { display: block; height: 100%; min-width: 2px; transition: flex-grow .6s cubic-bezier(.2,.8,.2,1); }
+.rg-dot { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+#rgList .row .row-v { font-variant-numeric: tabular-nums; }
+#rgList .row-r { display: grid; justify-items: end; gap: 3px; }
+.rg-back { display: inline-flex; align-items: center; gap: 4px; align-self: start; border: 0; background: var(--fill); color: var(--blue); font: inherit; font-weight: 600; font-size: calc(13px * var(--fs)); padding: 5px 12px 5px 8px; border-radius: 999px; cursor: pointer; }
+.rg-back .ic { width: 14px; height: 14px; transform: rotate(180deg); }
+.navrow .mon-sel, .mon-sel { width: auto; max-width: 130px; min-width: 0; appearance: auto; font: inherit; font-weight: 600; font-size: calc(13px * var(--fs)); color: var(--lens-c); background: color-mix(in srgb, var(--lens-c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--lens-c) 35%, transparent); border-radius: 999px; padding: 4px 10px; flex: none; }
+.mlist { display: grid; gap: 0; }
+.mlist .mrow { display: grid; grid-template-columns: 64px 1fr auto; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--sep); font-size: calc(14px * var(--fs)); }
+.mlist .mrow:last-child { border-bottom: 0; }
+.mlist .mrow small { display: block; color: var(--muted); font-size: calc(12px * var(--fs)); }
+.mlist .mrow .mv { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+#monSum, #rgSum { color: var(--fg2); }
+/* ---- v16: PLF & Capacity ---- */
+.slots { width: 100%; display: grid; gap: 8px; text-align: left; }
+.slot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--fill); }
+.slot .ic { width: 22px; height: 22px; color: var(--blue); }
+.slot b { display: block; font-size: calc(15px * var(--fs)); }
+.slot small { display: block; font-size: calc(12.5px * var(--fs)); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot.ok small { color: var(--green); font-weight: 600; }
+.slot .sbtn { color: var(--blue); font-weight: 600; font-size: calc(14px * var(--fs)); padding: 6px 12px; border-radius: 999px; background: var(--card); }
+:root .kpis.k5, :root.compact .kpis.k5 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.kpis.k5 .kpi:first-child { grid-column: auto; }
+.kpis.k5 .kpi-v { font-size: calc(26px * var(--fs)); }
+:root.compact .kpis.k5 .kpi-v { font-size: calc(22px * var(--fs)); }
+.kpi .est { font-size: calc(12px * var(--fs)); color: var(--muted); font-weight: 500; }
+.assess { display: grid; gap: 6px; padding: 14px 16px; border-radius: 16px; background: color-mix(in srgb, var(--ac, var(--blue)) 10%, var(--card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac, var(--blue)) 28%, transparent); }
+.assess b.h { font-family: var(--font-d); font-size: calc(17px * var(--fs)); color: var(--ac, var(--blue)); }
+.assess p { margin: 0; font-size: calc(14px * var(--fs)); color: var(--fg2); }
+.gb { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 3px; border-radius: 999px; font-size: calc(12px * var(--fs)); font-weight: 700; white-space: nowrap; color: var(--gc); background: color-mix(in srgb, var(--gc) 14%, transparent); }
+.gb i { font-style: normal; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; background: var(--gc); color: var(--card); font-size: calc(11px * var(--fs)); }
+.gchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.gchips button { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px 5px 5px; border-radius: 999px; background: var(--fill); font-size: calc(13px * var(--fs)); font-weight: 600; color: var(--fg2); }
+.gchips button i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--gc, var(--muted)); color: var(--card); font-size: calc(11px * var(--fs)); }
+.gchips button[aria-pressed="true"] { background: color-mix(in srgb, var(--gc, var(--blue)) 18%, transparent); color: var(--fg); box-shadow: inset 0 0 0 1.5px var(--gc, var(--blue)); }
+.gchips button small { color: var(--muted); font-weight: 500; }
+.cv-list { display: grid; gap: 0; }
+.cv-row { display: grid; gap: 3px; padding: 10px 0; border-top: .5px solid var(--sep); }
+.cv-row:first-child { border-top: 0; }
+.cv-row .t { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; font-size: calc(15px * var(--fs)); }
+.cv-row .n { font-size: calc(13px * var(--fs)); color: var(--fg2); }
+.cv-row .m { font-size: calc(12.5px * var(--fs)); color: var(--muted); }
+.atbl th button { font: inherit; color: inherit; display: inline-flex; align-items: center; gap: 3px; }
+.atbl th button[aria-sort] { color: var(--fg); }
+.atbl th .ic { width: 12px; height: 12px; stroke-width: 2.6; }
+#airTbl { min-width: 0; }
+/* v19: airline table fits the card. Each number sits above its change; the note gets its own line */
+.atbl2 { table-layout: auto; }
+.atbl2 td, .atbl2 th { padding-left: 6px; padding-right: 6px; }
+.atbl2 th .sep { color: var(--muted-line); margin: 0 2px; }
+.atbl2 td b { font-weight: 600; display: block; }
+.atbl2 td small.c { display: block; font-size: calc(12.5px * var(--fs)); font-weight: 600; }
+.atbl2 tr.mr td { border-bottom: 0; padding-bottom: 2px; vertical-align: top; }
+.atbl2 tr.or td { text-align: left; white-space: normal; padding-top: 0; padding-left: 48px; color: var(--fg2); font-size: calc(13px * var(--fs)); }
+.atbl2 tr.sel td { background: var(--blue-soft); }
+.atbl2 .who { white-space: normal; }
+.atbl2 .gb { font-size: calc(11.5px * var(--fs)); }
+.more-btn { justify-self: start; color: var(--blue); font-weight: 600; font-size: calc(14px * var(--fs)); padding: 8px 2px 2px; display: inline-flex; align-items: center; gap: 6px; }
+.more-btn .ic { width: 14px; height: 14px; transform: rotate(90deg); transition: transform .3s var(--ease); }
+.more-btn[aria-expanded="true"] .ic { transform: rotate(-90deg); }
+#lfGeoList button.grp { cursor: pointer; }
+.atbl td.obs { white-space: normal; text-align: left; min-width: 200px; max-width: 320px; color: var(--fg2); font-size: calc(13px * var(--fs)); }
+.atbl tr { cursor: pointer; }
+.atbl tr.sel td { background: var(--blue-soft); }
+.atbl td small { display: block; color: var(--muted); font-size: calc(12px * var(--fs)); }
+.arow { display: grid; gap: 6px; padding: 12px 0; border-top: .5px solid var(--sep); text-align: left; width: 100%; }
+.arow:first-child { border-top: 0; }
+.arow .top { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+.arow .who { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 600; }
+.arow .who span.n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.arow .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: calc(13px * var(--fs)); }
+.arow .nums small { display: block; color: var(--muted); font-size: calc(12px * var(--fs)); }
+.arow .nums b { font-variant-numeric: tabular-nums; }
+.arow .obs { font-size: calc(13px * var(--fs)); color: var(--fg2); margin: 0; }
+.arow.sel { background: var(--blue-soft); border-radius: 12px; padding-left: 8px; padding-right: 8px; }
+.rank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 20px; }
+.rank h3 { margin: 0 0 6px; font-size: calc(14px * var(--fs)); font-weight: 700; }
+.rank .rr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 0; font-size: calc(13.5px * var(--fs)); }
+.rank .rr .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rank .rr .bar { grid-column: 2 / 4; height: 5px; border-radius: 3px; background: var(--fill); overflow: hidden; margin-top: -2px; }
+.rank .rr .bar i { display: block; height: 100%; width: var(--w); background: var(--bc, var(--blue)); border-radius: 3px; transform-origin: left; animation: grow .7s var(--ease) both; }
+.rank .rr b { font-variant-numeric: tabular-nums; }
+.rank .rr small { color: var(--muted); font-weight: 500; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: calc(12px * var(--fs)); font-weight: 700; white-space: nowrap; }
+.tag.watch { background: var(--red-soft); color: var(--red); }
+.tag.good { background: var(--green-soft); color: var(--green); }
+.tag.seas { background: var(--fill); color: var(--muted); }
+.tag.data { background: var(--orange-soft); color: var(--orange); }
+.tag.info { background: var(--blue-soft); color: var(--blue); }
+.anom { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 0; border-top: .5px solid var(--sep); }
+.anom:first-child { border-top: 0; }
+.anom .tx { display: grid; gap: 3px; font-size: calc(13.5px * var(--fs)); }
+.anom .tx b { font-size: calc(14.5px * var(--fs)); }
+.anom .tx span { color: var(--fg2); }
+.pd-sec { display: grid; gap: 4px; padding: 10px 0; border-top: .5px solid var(--sep); }
+.pd-sec:first-child { border-top: 0; }
+.pd-sec h3 { margin: 0; font-size: calc(15px * var(--fs)); display: flex; align-items: center; gap: 8px; }
+.pd-sec h3 .ic { width: 18px; height: 18px; color: var(--pc, var(--blue)); }
+.pd-sec ul, .exec ol, .dnotes ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: calc(14px * var(--fs)); color: var(--fg2); }
+.pd-sec li b, .exec li b { color: var(--fg); }
+.exec ol { gap: 10px; }
+.exec li > span.q { display: block; font-weight: 700; color: var(--fg); }
+.exec .top3 { margin-top: 4px; display: grid; gap: 4px; padding-left: 0; list-style: none; }
+.dnotes ul { font-size: calc(13px * var(--fs)); color: var(--muted); }
+.cap-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-radius: 14px; background: var(--orange-soft); color: var(--fg); font-size: calc(14px * var(--fs)); }
+.cap-banner button { color: var(--blue); font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--card); }
+.sel-air { font: inherit; font-size: calc(14px * var(--fs)); }
+.trend-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.trend-tools select { width: auto; max-width: 100%; text-align: left; text-align-last: left; padding-left: 10px; border-radius: 10px; background-color: var(--fill); }
+.sub-sec-title { margin: 18px 4px 0; font-family: var(--font-d); font-size: calc(21px * var(--fs)); font-weight: 800; letter-spacing: -.02em; }
+:root.compact .sub-sec-title { font-size: calc(18px * var(--fs)); margin-top: 10px; }
 
 /* Period tag: says which period a card is showing */
 .ptag { display: inline-flex; align-items: center; gap: 6px; justify-self: start; align-self: start; margin-top: 4px; padding: 3px 10px 3px 8px; border-radius: 999px; background: var(--blue-soft); color: var(--blue); font-size: calc(12px * var(--fs)); font-weight: 600; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
@@ -579,6 +701,10 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
 :root { --lens-c: var(--blue); }
 :root[data-lens="cy"] { --lens-c: color-mix(in srgb, var(--s3) 72%, var(--fg)); }
 :root[data-lens="r12"] { --lens-c: color-mix(in srgb, var(--s4) 78%, var(--fg)); }
+:root[data-lens="mo"] { --lens-c: color-mix(in srgb, var(--s5) 75%, var(--fg)); }
+/* v19: thin line in the period colour round the period switch, so it is easy to find */
+.seg.lens { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lens-c) 55%, transparent); transition: box-shadow .3s; }
+.lens-btn { box-shadow: 0 0 0 1px color-mix(in srgb, var(--lens-c) 55%, transparent); }
 .ptag { background: color-mix(in srgb, var(--lens-c) 15%, transparent); color: var(--lens-c); padding: 3px 10px 3px 8px; margin-top: 4px; font-weight: 700; font-size: calc(12.5px * var(--fs)); border-radius: 999px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lens-c) 30%, transparent); transition: color .3s, background-color .3s; }
 .ptag .ic { width: 14px; height: 14px; flex: none; }
 .ptag { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
@@ -751,10 +877,10 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
         <nav class="seg tabs-top" id="tabsTop" aria-label="Views">
           <span class="seg-thumb"></span>
           <button type="button" data-tab="overview" aria-pressed="true">Overview</button>
-          <button type="button" data-tab="airlines" aria-pressed="false">Airlines</button>
+          <button type="button" data-tab="airlines" aria-pressed="false">PLF &amp; Capacity</button>
         </nav>
         <div class="tb-actions">
-          <div class="seg lens" id="lensTop" role="group" aria-label="Period"><span class="seg-thumb"></span><button type="button" data-v="cy" aria-pressed="false">Calendar YTD</button><button type="button" data-v="fy" aria-pressed="true">Financial YTD</button><button type="button" data-v="r12" aria-pressed="false">Rolling 12M</button></div>
+          <div class="seg lens" id="lensTop" role="group" aria-label="Period"><span class="seg-thumb"></span><button type="button" data-v="cy" aria-pressed="false">Calendar YTD</button><button type="button" data-v="fy" aria-pressed="true">Financial YTD</button><button type="button" data-v="r12" aria-pressed="false">Rolling 12M</button><button type="button" data-v="mo" aria-pressed="false">Month</button></div>
           <button type="button" class="search-btn tap" id="btnSearch" aria-label="Search cities, countries and airlines" data-tip="Search  ( / )"><span data-ic="search"></span><span class="lbl">Search</span><kbd>/</kbd></button>
           <button type="button" class="icon-btn tap" id="btnFilter" aria-label="Filters" data-tip="Filters"><span data-ic="filter"></span><span class="dot" id="filterDot"></span></button>
           <button type="button" class="icon-btn tap" id="btnHelp" aria-label="Help guide" data-tip="Help guide" data-tip-end><span data-ic="help"></span></button>
@@ -764,6 +890,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       <div class="chips" id="chips"></div>
       <div class="navrow">
         <button type="button" class="lens-btn tap" id="lensBtn" aria-haspopup="menu" aria-label="Change period">Fin YTD</button>
+        <select class="mon-sel" id="monSel" aria-label="Pick the month" hidden></select>
         <nav class="secnav" id="secNav" aria-label="Sections on this page"><span class="secnav-thumb" id="secThumb"></span></nav>
         <button type="button" class="copy-btn tap" id="btnCopy" aria-label="Copy summary" data-tip="Copy summary" data-tip-end><span data-ic="copy"></span><span class="lbl">Copy summary</span></button>
       </div>
@@ -774,22 +901,27 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     <section class="upload" id="upload">
       <div class="up-card">
         <div class="up-icon"><span data-ic="doc"></span></div>
-        <h1>Open your traffic file</h1>
-        <p>Choose the Excel file (.xlsx) with monthly passengers and load factors. The dashboard builds itself from it.</p>
+        <h1>Open your files</h1>
+        <p>The traffic file (.xlsx or .csv) builds the dashboard. If seats come in their own file, add it as Capacity; if they are in the same file, one file is enough. You can pick or drop both at once.</p>
         <div class="drop" id="dropZone">
           <div id="upIdle" style="display:grid;gap:12px;justify-items:center;width:100%">
-            <button type="button" class="btn btn-primary" id="btnChoose"><span data-ic="upload"></span>Choose .xlsx file</button>
-            <small id="dropHint">or drag the file here</small>
+            <div class="slots">
+              <div class="slot" id="slotT"><span data-ic="doc"></span><span><b>Traffic</b><small id="slotTn">Needed · .xlsx or .csv</small></span><button type="button" class="sbtn tap" id="btnChooseT">Choose</button></div>
+              <div class="slot" id="slotC"><span data-ic="plane"></span><span><b>Capacity</b><small id="slotCn">Optional · or in the same file</small></span><button type="button" class="sbtn tap" id="btnChooseC">Choose</button></div>
+            </div>
+            <button type="button" class="btn btn-primary" id="btnChoose"><span data-ic="upload"></span>Choose files</button>
+            <small id="dropHint">or drag one or both files here</small>
           </div>
           <div id="upBusy" hidden><div class="spinner" aria-label="Reading file"></div></div>
           <div id="upDone" hidden><svg class="done-mark" viewBox="0 0 64 64" aria-label="Loaded"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 17-19"/></svg></div>
-          <input type="file" id="fileInput" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
+          <input type="file" id="fileInput" multiple accept=".xlsx,.xls,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
+          <input type="file" id="capInput" accept=".csv,.tsv,.txt,.xlsx,.xls,text/csv" hidden>
         </div>
         <div class="up-extra" style="display:grid;gap:10px;justify-items:center;width:100%">
           <p class="up-err" id="upErr" hidden></p>
           <button type="button" class="btn btn-plain" id="btnLast" hidden><span data-ic="clock"></span><span>Open last file</span><small id="lastName"></small></button>
           <p class="up-note"><span data-ic="lock"></span>The file stays on this device. Nothing is sent anywhere.</p>
-          <p class="up-note" style="margin-top:-6px">Version 14 · 27 Nov 2026</p>
+          <p class="up-note" style="margin-top:-6px">Version 19 · 29 Nov 2026</p>
         </div>
       </div>
     </section>
@@ -808,6 +940,10 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
           <div class="chart ladder" id="ladder" role="img"></div>
           <div class="list" id="plList"></div>
           <p class="foot-note" id="heroFoot"></p>
+          <div class="ct-block" id="ctBlock">
+            <div class="sub-h"><h3>Top 15 countries</h3><p id="ctSub"></p><span class="ptag" data-ptag="now" aria-live="polite"></span></div>
+            <div class="list" id="ctList"></div>
+          </div>
         </article>
         <div class="stack" id="heroSide">
         <article class="card" id="yearsCard" style="--d:1">
@@ -816,9 +952,18 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
           <div class="legend" id="yearsLegend"></div>
           <div class="chart" id="yearsChart"></div>
         </article>
-        <article class="card" id="ctCard" style="--d:2">
-          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-teal)"><span data-ic="globe"></span></span><h2>Country targets</h2><p id="ctSub"></p></header>
-          <div class="list" id="ctList"></div>
+        <article class="card" id="rgCard" style="--d:2">
+          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-orange)"><span data-ic="globe"></span></span><h2 id="rgTitle">Share of traffic by region</h2><p id="rgHint">Share of all Changi passengers. Tap a region to see its countries.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+          <button type="button" class="rg-back tap" id="rgBack" hidden><span data-ic="chev"></span>All regions</button>
+          <p class="foot-note" id="rgSum"></p>
+          <div class="shbar" id="rgBar" role="img"></div>
+          <div class="list" id="rgList"></div>
+        </article>
+        <article class="card" id="monCard" style="--d:3">
+          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-indigo)"><span data-ic="cal"></span></span><h2>Changi traffic by month</h2><p id="monHint">Each month against the same month a year before.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+          <p class="foot-note" id="monSum"></p>
+          <div class="legend" id="monLegend"></div>
+          <div class="chart" id="monChart"></div>
         </article>
         </div>
       </div>
@@ -831,34 +976,82 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
         <div class="kpi" style="--d:1"><div class="kpi-l">All Changi load factor</div><div class="kpi-v" id="kLf">—</div><div class="kpi-s" id="kLfS"></div><div class="spark" id="sLf"></div></div>
         <div class="kpi" style="--d:2"><div class="kpi-l" id="k3l">Routes in this file</div><div class="kpi-v" id="kRt">—</div><div class="kpi-s" id="kRtS"></div><div class="spark" id="sRt"></div></div>
       </div>
-      <div class="g2">
-        <article class="card" id="ovTrendCard" style="--d:3">
-          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-indigo)"><span data-ic="chart"></span></span><h2>All Changi passengers by month</h2><p>Touch the chart to read a month.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
-          <div class="legend" id="trendLegend"></div>
-          <div class="chart" id="trendChart"></div>
-        </article>
-        <article class="card" id="geoCard" style="--d:4">
-          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-orange)"><span data-ic="pin"></span></span><h2>By region and country</h2><p>Year on year, and share of all Changi passengers. Tap a country to see its cities.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
-          <div class="list" id="geoList"></div>
-        </article>
-      </div>
     </section>
 
     <section class="tab" id="tab-airlines" data-tab="airlines" hidden>
-      <h1 class="large-title">Airlines</h1>
-      <div class="sec-head">
-        <div class="sec-text"><p class="period" id="alPeriod"></p></div>
+      <h1 class="large-title">Airlines' PLF &amp; Capacity</h1>
+      <div class="sec-head" id="capHead">
+        <div class="sec-text"><h2 class="sec-title">Seats, PLF and passengers, read together</h2><p class="period" id="alPeriod"></p></div>
+      </div>
+      <div class="cap-banner" id="capBanner" hidden><span id="capBannerT"></span><button type="button" class="tap" id="btnCapBanner">Add capacity file</button></div>
+      <div class="kpis k5" id="capKpis">
+        <div class="kpi" style="--d:0"><div class="kpi-l">Seats (capacity)</div><div class="kpi-v" id="ckSeats">—</div><div class="kpi-s" id="ckSeatsS"></div></div>
+        <div class="kpi" style="--d:1"><div class="kpi-l">Passengers <span class="est" id="ckPaxSrc">actual</span></div><div class="kpi-v" id="ckPax">—</div><div class="kpi-s" id="ckPaxS"></div></div>
+        <div class="kpi" style="--d:2"><div class="kpi-l">Weighted PLF <span class="est">from load factor</span></div><div class="kpi-v" id="ckPlf">—</div><div class="kpi-s" id="ckPlfS"></div></div>
+        <div class="kpi" style="--d:3"><div class="kpi-l">Airlines adding vs cutting seats</div><div class="kpi-v" id="ckUp">—</div><div class="kpi-s" id="ckUpS"></div></div>
+        <div class="kpi" style="--d:4"><div class="kpi-l">PLF better vs worse</div><div class="kpi-v" id="ckPl">—</div><div class="kpi-s" id="ckPlS"></div></div>
+      </div>
+      <div class="assess" id="capAssess"></div>
+      <div class="g2">
+        <article class="card" id="quadCard" style="--d:0">
+          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-indigo)"><span data-ic="chart"></span></span><h2>Capacity growth vs passenger growth</h2><p>Each bubble is an airline. Bigger bubble, more seats. Green means PLF went up, red means down. Above the dashed line, passengers grew faster than seats. Tap a bubble to pick that airline.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+          <div class="legend" id="quadLegend"></div>
+          <div class="chart" id="quadChart"></div>
+        </article>
+        <article class="card" id="cvCard" style="--d:1">
+          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-teal)"><span data-ic="list"></span></span><h2>Is demand keeping pace with seats?</h2><p>Airlines sorted by how passenger growth compares with seat growth, and what the gap could mean.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+          <div class="cv-list" id="cvList"></div>
+        </article>
+      </div>
+      <article class="card" id="tblCard" style="--d:2">
+        <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-blue)"><span data-ic="plane"></span></span><h2>Airline by airline</h2><p>Seats, PLF and passengers side by side, with a group and what it suggests. Tap a group to filter, a column to sort, an airline to see its trend.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+        <div class="gchips" id="grpChips"></div>
+        <div id="airTbl"></div>
+      </article>
+      <div class="g2">
+        <article class="card" id="trendCapCard" style="--d:3">
+          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-pink)"><span data-ic="chart"></span></span><h2>Monthly seats and PLF</h2><p>Last 24 months. Bars are seats, the line is PLF. The faint bars and dashed line are the same month a year before, so seasonal swings stand out from real change.</p></header>
+          <div class="trend-tools"><select id="trAir" class="sel-air" aria-label="Airline"></select></div>
+          <div class="legend" id="trLegend"></div>
+          <div class="chart" id="trChart"></div>
+          <p class="foot-note" id="trNote"></p>
+        </article>
+        <article class="card" id="rankCard" style="--d:4">
+          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-green)"><span data-ic="list"></span></span><h2>Rankings</h2><p>Airlines with at least 0.5% of seats in the period.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+          <div class="rank-grid" id="rankGrid"></div>
+        </article>
       </div>
       <div class="g2">
+        <article class="card" id="anomCard" style="--d:5">
+          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-orange)"><span data-ic="help"></span></span><h2>Trends and unusual moves</h2><p id="anomSub">Checked against the same month a year before, so normal seasonal swings are labelled as such.</p></header>
+          <div id="anomList"></div>
+        </article>
+        <article class="card" id="pdCard" style="--d:6">
+          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-teal)"><span data-ic="spark"></span></span><h2>What this means for Passenger Development</h2><p>Leads to look into, not conclusions. The data shows patterns, not their causes.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+          <div id="pdList"></div>
+        </article>
+      </div>
+      <article class="card exec" id="execCard" style="--d:7">
+        <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-indigo)"><span data-ic="doc"></span></span><h2>Executive summary</h2><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+        <ol id="execList"></ol>
+      </article>
+      <article class="card dnotes" id="noteCard" style="--d:8">
+        <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-gray)"><span data-ic="help"></span></span><h2>Data notes</h2><p>How the numbers are worked out, and what to keep in mind.</p></header>
+        <ul id="noteList"></ul>
+      </article>
+
+      <h2 class="sub-sec-title" id="routeHead">Route detail</h2>
+      <div class="g2">
         <article class="card" id="lfGeoCard" style="--d:0">
-          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-teal)"><span data-ic="globe"></span></span><h2>Load factor by country and city</h2><p>How full flights are, and the change on last year. Tap a city to compare its airlines.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-teal)"><span data-ic="globe"></span></span><h2>Load factor by country and city</h2><p>How full flights are, and the change on last year. Tap a country to see its cities, a city to compare its airlines.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
           <div class="list" id="lfGeoList"></div>
         </article>
         <article class="card" id="airCard" style="--d:1">
           <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-blue)"><span data-ic="plane"></span></span><h2>Load factor by airline</h2><p>Each airline across all its routes. Tap one to highlight it everywhere.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
           <div class="legend" id="dbLegend"></div>
           <div class="chart db" id="dbChart"></div>
-          <p class="foot-note">Airlines with under 1,000 passengers in the period are left off this chart.</p>
+          <button type="button" class="more-btn tap" id="dbMore" aria-expanded="false" hidden></button>
+          <p class="foot-note" id="dbNote">Airlines with under 1,000 passengers in the period are left off this chart.</p>
         </article>
       </div>
       <article class="card" id="cityCard" style="--d:2">
@@ -885,13 +1078,14 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       <article class="card" id="netYearCard" style="--d:5">
         <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-indigo)"><span data-ic="list"></span></span><h2>Airline load factor by year, all routes</h2><p>Each airline across its whole network. Green means fuller than the year before.</p><span class="ptag" data-ptag="years" aria-live="polite"></span></header>
         <div class="ygrid-wrap" id="netYears"></div>
+        <button type="button" class="more-btn tap" id="netMore" aria-expanded="false" hidden></button>
       </article>
     </section>
   </main>
 
   <nav class="tabbar" id="tabbar" aria-label="Views">
     <button type="button" class="tap" data-tab="overview" aria-selected="true"><span data-ic="gauge"></span>Overview</button>
-    <button type="button" class="tap" data-tab="airlines" aria-selected="false"><span data-ic="plane"></span>Airlines</button>
+    <button type="button" class="tap" data-tab="airlines" aria-selected="false"><span data-ic="plane"></span>Capacity</button>
   </nav>
 
   <button type="button" class="totop" id="toTop" aria-label="Back to top" data-tip="Back to top" data-tip-end data-tip-up><span data-ic="up"></span></button>
@@ -904,7 +1098,8 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     <div class="sheet-body">
       <div class="group-label">Period</div>
       <div class="group">
-        <div class="seg seg-full lens" id="fLens"><span class="seg-thumb"></span><button type="button" data-v="cy" aria-pressed="false">Calendar YTD</button><button type="button" data-v="fy" aria-pressed="true">Financial YTD</button><button type="button" data-v="r12" aria-pressed="false">Rolling 12M</button></div>
+        <div class="seg seg-full lens" id="fLens"><span class="seg-thumb"></span><button type="button" data-v="cy" aria-pressed="false">Calendar YTD</button><button type="button" data-v="fy" aria-pressed="true">Financial YTD</button><button type="button" data-v="r12" aria-pressed="false">Rolling 12M</button><button type="button" data-v="mo" aria-pressed="false">Month</button></div>
+        <label class="field" id="fMonF" hidden><span>Month</span><select id="fMon"></select></label>
         <label class="field"><span>Year</span><select id="fYear"></select></label>
         <label class="field"><span>Compare with</span><select id="fCmp"></select></label>
       </div>
@@ -915,7 +1110,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
         <label class="field"><span>City to compare</span><select id="fCity"></select></label>
         <label class="field"><span>Airline</span><select id="fAirline"></select></label>
       </div>
-      <p class="set-note" id="fNote">Calendar YTD runs January to the latest month, Financial YTD runs April to the latest month, Rolling 12M is the latest 12 months. Year to date always compares the same months in both years. Targets are always for the financial year in the Instructions tab.</p>
+      <p class="set-note" id="fNote">Calendar YTD runs January to the latest month, Financial YTD runs April to the latest month, Rolling 12M is the latest 12 months, Month is one month on its own against the same month a year before. Year to date always compares the same months in both years. Targets are always for the financial year in the Instructions tab.</p>
     </div>
   </div>
 
@@ -944,7 +1139,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
         <div><kbd>/</kbd><span>Quick search</span></div>
         <div><kbd>1</kbd> <kbd>2</kbd><span>Overview · Airlines</span></div>
         <div><kbd>←</kbd> <kbd>→</kbd><span>Previous · next section</span></div>
-        <div><kbd>C</kbd> <kbd>F</kbd> <kbd>R</kbd><span>Calendar YTD · Financial YTD · Rolling 12M</span></div>
+        <div><kbd>C</kbd> <kbd>F</kbd> <kbd>R</kbd> <kbd>M</kbd><span>Calendar YTD · Financial YTD · Rolling 12M · Month</span></div>
         <div><kbd>E</kbd><span>Expand the section you are on</span></div>
         <div><kbd>?</kbd><span>Help guide</span></div>
       </div>
@@ -966,10 +1161,13 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
         <p class="set-note" id="fileMeta" style="padding:0">No file loaded</p>
         <button type="button" class="set-btn" id="btnLogos"><span class="set-ic" style="background:var(--ic-orange)"><span data-ic="plane"></span></span>Airline logos</button>
         <button type="button" class="set-btn" id="btnNewFile"><span class="set-ic" style="background:#0a84ff"><span data-ic="upload"></span></span>Open a different file</button>
+        <div class="set-row" id="partRow" hidden><span class="lbl" id="partLbl">Include the latest month</span><label class="switch"><input type="checkbox" id="partSw" role="switch" aria-label="Include the latest month"><span></span></label></div>
+        <button type="button" class="set-btn" id="btnCapSet"><span class="set-ic" style="background:var(--ic-teal)"><span data-ic="plane"></span></span><span id="btnCapSetL">Add capacity file</span></button>
+        <button type="button" class="set-btn danger" id="btnCapDel" hidden><span class="set-ic" style="background:#ff3b30"><span data-ic="trash"></span></span>Remove capacity file</button>
         <button type="button" class="set-btn danger" id="btnForget" hidden><span class="set-ic" style="background:#ff3b30"><span data-ic="trash"></span></span>Forget saved file</button>
       </div>
       <p class="set-note">Settings and the last file are kept in this browser only.</p>
-      <p class="set-note">Changi Route Pulse <b>v14</b> · 27 Nov 2026</p>
+      <p class="set-note">Changi Route Pulse <b>v19</b> · 29 Nov 2026</p>
     </div>
   </div>
 
@@ -1016,6 +1214,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     <button type="button" role="menuitemradio" data-v="cy" aria-checked="false"><span><b>Calendar YTD</b><small>January to the latest month</small></span><span data-ic="check"></span></button>
     <button type="button" role="menuitemradio" data-v="fy" aria-checked="true"><span><b>Financial YTD</b><small>April to the latest month</small></span><span data-ic="check"></span></button>
     <button type="button" role="menuitemradio" data-v="r12" aria-checked="false"><span><b>Rolling 12M</b><small>The latest 12 months</small></span><span data-ic="check"></span></button>
+    <button type="button" role="menuitemradio" data-v="mo" aria-checked="false"><span><b>Month</b><small>One month on its own</small></span><span data-ic="check"></span></button>
   </div>
 
   <div class="srch" id="srch" hidden>
@@ -1150,7 +1349,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   const ALIAS = {'KOREA': ['SOUTH KOREA', 'REPUBLIC OF KOREA'], 'VIETNAM': ['VIET NAM'], 'HONG KONG': ['HONG KONG SAR']};
 
   // ---------- State ----------
-  const S = {D: null, f: null, tab: 'overview', ap: 'auto', anim: true, view: 'upload', hidden: new Set(), open: new Set()};
+  const S = {D: null, f: null, tab: 'overview', ap: 'auto', anim: true, view: 'upload', hidden: new Set(), open: new Set(), rg: '', lfOpen: new Set(), lfAll: false, dbAll: false, netAll: false};
   const st0 = store.get('crp.settings') || {};
   S.ap = ['light', 'dark', 'auto'].includes(st0.ap) ? st0.ap : 'auto';
   S.anim = st0.anim !== false;
@@ -1187,30 +1386,48 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
 
   function parseRoutes(wb) {
     const names = [...wb.SheetNames].sort((a, b) => (/sample|data|traffic/i.test(b) ? 1 : 0) - (/sample|data|traffic/i.test(a) ? 1 : 0));
-    let rows = null, h = -1;
     for (const sn of names) {
       const r = XLSX.utils.sheet_to_json(wb.Sheets[sn], {header: 1, raw: true, defval: null});
-      const hi = r.slice(0, 15).findIndex((row) => row && /airline/i.test(String(row[0] ?? '')));
-      if (hi >= 0) { rows = r; h = hi; break; }
+      if (r.slice(0, 15).some((row) => row && /airline/i.test(String(row[0] ?? '')))) return parseRouteRows(r);
     }
-    if (!rows) throw new Error('This file has no sheet with an “Airline” column. The first three columns should be Airline, Country and City, followed by one column per month.');
-    const head = rows[h], lab = h > 0 ? (rows[h - 1] || []) : [];
-    const cols = [];
-    head.forEach((v, c) => { if (c < 3) return; const i = toIdx(v); if (i != null) cols.push({c, i}); });
-    if (!cols.length) throw new Error('Found the Airline column, but no month dates in the header row.');
+    throw new Error('This file has no sheet with an “Airline” column. The first three columns should be Airline, Country and City, followed by one column per month.');
+  }
+  // Rows from a sheet or a CSV. Month headers can be dates, or month names under a year row.
+  // Blocks are told apart by the label above them: Load Factor, Passenger Movement, Capacity / Seats.
+  function parseRouteRows(rows) {
+    const h = rows.slice(0, 15).findIndex((row) => row && /airline/i.test(String(row[0] ?? '')));
+    if (h < 0) throw new Error('This file has no “Airline” column. The first three columns should be Airline, Country and City, followed by one column per month.');
+    const head = rows[h], cols = [];
+    let yPrev = null, mPrev = -1;
+    for (let c = 3; c < head.length; c++) {
+      let i = toIdx(head[c]);
+      if (i == null) {
+        const mi = monIdx(head[c]);
+        if (mi >= 0) {
+          let y = null;
+          for (let k = h - 1; k >= 0 && y == null; k--) { const m = String((rows[k] || [])[c] ?? '').trim().match(/^(\d{4})(\.0)?$/); if (m) y = +m[1]; }
+          if (y == null && yPrev != null) y = mi < mPrev ? yPrev + 1 : yPrev;
+          if (y != null) i = y * 12 + mi;
+        }
+      }
+      if (i != null) { cols.push({c, i}); yPrev = Math.floor(i / 12); mPrev = i % 12; }
+    }
+    if (!cols.length) throw new Error('Found the Airline column, but no months in the header row.');
     const blocks = [];
     let cur = null;
     for (const col of cols) {
       if (cur && col.c === cur.end + 1 && col.i > cur.cols[cur.cols.length - 1].i) { cur.cols.push(col); cur.end = col.c; }
       else { cur = {cols: [col], start: col.c, end: col.c}; blocks.push(cur); }
     }
+    const MEAS = /load|lf\b|pass|pax|movement|traffic|capac|seat/i;
     let prevEnd = 2;
     for (const b of blocks) {
       let label = '';
-      for (let c = prevEnd + 1; c <= b.end; c++) { if (lab[c] != null && String(lab[c]).trim()) { label = String(lab[c]); break; } }
+      for (let k = h - 1; k >= 0 && !label; k--) { const row = rows[k] || []; for (let c = prevEnd + 1; c <= b.end; c++) { const v = String(row[c] ?? '').trim(); if (v && MEAS.test(v)) { label = v; break; } } }
       prevEnd = b.end;
       b.label = label;
-      if (/load|lf\b/i.test(label)) b.kind = 'lf';
+      if (/capac|seat/i.test(label)) b.kind = 'cap';
+      else if (/load|lf\b/i.test(label)) b.kind = 'lf';
       else if (/pass|pax|movement|traffic/i.test(label)) b.kind = 'pax';
       else {
         const vals = [];
@@ -1219,11 +1436,18 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
         b.kind = vals.length && vals[Math.floor(vals.length / 2)] <= 1.5 ? 'lf' : 'pax';
       }
     }
-    const lfB = blocks.find((b) => b.kind === 'lf');
-    const pxB = blocks.find((b) => b.kind === 'pax');
+    const lfB = blocks.find((b) => b.kind === 'lf'), pxB = blocks.find((b) => b.kind === 'pax'), capB = blocks.find((b) => b.kind === 'cap');
     if (!pxB) throw new Error('Could not find the passenger columns. Label the block above them “Total Passenger Movement”.');
-    const recs = [], total = new Map(), totalLf = new Map();
-    let hasGrand = false;
+    // Load factor written as 92.22% or 92.22 instead of 0.9222
+    let lfDiv = 1;
+    if (lfB) {
+      const vals = []; let pc = false;
+      for (let r = h + 1; r < Math.min(rows.length, h + 80); r++) for (const col of lfB.cols) { const raw = (rows[r] || [])[col.c]; if (typeof raw === 'string' && raw.includes('%')) pc = true; const n = num(raw); if (n != null && n > 0) vals.push(n); }
+      vals.sort((x, y) => x - y);
+      if (pc || (vals.length && vals[Math.floor(vals.length / 2)] > 1.5)) lfDiv = 100;
+    }
+    const recs = [], total = new Map(), totalLf = new Map(), capRows = [];
+    let hasGrand = false, capFirst = Infinity, capLast = 0;
     for (let r = h + 1; r < rows.length; r++) {
       const row = rows[r];
       if (!row) continue;
@@ -1232,24 +1456,38 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       const grand = /grand\s*total|^total$/i.test(a);
       const m = new Map();
       for (const col of pxB.cols) { const n = num(row[col.c]); if (n != null) m.set(col.i, {pax: n, lf: null}); }
-      if (lfB) for (const col of lfB.cols) { const n = num(row[col.c]); if (n != null) { const o = m.get(col.i) || {pax: 0, lf: null}; o.lf = n; m.set(col.i, o); } }
+      if (lfB) for (const col of lfB.cols) { const n = num(row[col.c]); if (n != null) { const o = m.get(col.i) || {pax: 0, lf: null}; o.lf = n / lfDiv; m.set(col.i, o); } }
       if (grand) { hasGrand = true; for (const [i, o] of m) { total.set(i, o.pax); if (o.lf != null) totalLf.set(i, o.lf); } continue; }
       if (!co && !ci) continue;
       const rg = regionOf(co);
       for (const [i, o] of m) recs.push({a, co: co.toUpperCase(), ci: ci.toUpperCase(), rg, i, pax: o.pax || 0, lf: o.lf});
+      if (capB) {
+        const ii = [], vv = [];
+        for (const col of capB.cols) { const n = num(row[col.c]); if (n != null && n > 0) { ii.push(col.i); vv.push(n); capFirst = Math.min(capFirst, col.i); capLast = Math.max(capLast, col.i); } }
+        if (ii.length) capRows.push([a, co, ci, ii, vv]);
+      }
     }
     if (!recs.length) throw new Error('No route rows were found under the header.');
     if (!hasGrand) for (const r of recs) total.set(r.i, (total.get(r.i) || 0) + r.pax);
+    return Object.assign({recs, total, totalLf, hasGrand, lfLabel: lfB ? lfB.label : ''}, monthSpan(total),
+      capRows.length ? {capRows, capFirst, capLast, capLabel: capB.label} : {});
+  }
+  // First and last month with passengers. A last month well below both the month before and the same
+  // month a year earlier is most likely a part month (data pulled mid-month), so it is left out unless asked.
+  function monthSpan(total) {
     let last = 0, first = Infinity;
     for (const [i, v] of total) if (v > 0) { last = Math.max(last, i); first = Math.min(first, i); }
-    return {recs, total, totalLf, last, first, hasGrand, lfLabel: lfB ? lfB.label : ''};
+    const tl = total.get(last), tp = total.get(last - 1), ty = total.get(last - 12);
+    const partial = tl && tp && ty && tl < 0.93 * tp && tl < 0.93 * ty ? {i: last, vsPrev: tl / tp * 100, vsYear: tl / ty * 100} : null;
+    return {first, last: partial && !S.inclPartial ? last - 1 : last, partial};
   }
+  const looksTraffic = (rows) => /load\s*factor|passenger|pax\b/i.test(rows.slice(0, 12).flat().filter(Boolean).join(' '));
 
   function parseTargets(wb) {
     const t = DEF_TARGETS ? JSON.parse(JSON.stringify(DEF_TARGETS)) : {year: null, value: null, growth: null, source: 'none', bands: [], countries: []};
     if (t.bands[4]) t.bands[4].min = -Infinity;
     const done = () => { if (!t.value || t.bands.length < 5) t.none = true; return t; };
-    const sn = wb.SheetNames.find((n) => /instruction|target/i.test(n));
+    const sn = wb && wb.SheetNames.find((n) => /instruction|target/i.test(n));
     if (!sn) return done();
     const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], {header: 1, raw: false, defval: null});
     const clean = (v) => String(v ?? '').replace(/ /g, ' ').trim();
@@ -1286,6 +1524,110 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     return done();
   }
 
+  // ---------- Capacity file: seats by airline, country, city and month (v16) ----------
+  const MONTHS_FULL = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+  const monIdx = (v) => { const t = String(v ?? '').trim().toLowerCase(); return t.length < 3 ? -1 : MONTHS_FULL.findIndex((m) => m.startsWith(t)); };
+  function decodeText(buf) {
+    const u = new Uint8Array(buf);
+    let enc = 'utf-8';
+    if (u[0] === 0xFF && u[1] === 0xFE) enc = 'utf-16le';
+    else if (u[0] === 0xFE && u[1] === 0xFF) enc = 'utf-16be';
+    else if (u.length > 3 && u[1] === 0 && u[3] === 0) enc = 'utf-16le';
+    return new TextDecoder(enc).decode(u).replace(/^﻿/, '');
+  }
+  function splitDelimited(txt) {
+    const nl = txt.indexOf('\n'), first = nl < 0 ? txt : txt.slice(0, nl);
+    const d = (first.match(/\t/g) || []).length >= (first.match(/,/g) || []).length ? '\t' : ',';
+    const rows = [];
+    let row = [], cell = '', q = false;
+    for (let k = 0; k < txt.length; k++) {
+      const ch = txt[k];
+      if (q) { if (ch === '"') { if (txt[k + 1] === '"') { cell += '"'; k++; } else q = false; } else cell += ch; }
+      else if (ch === '"' && cell === '') q = true;
+      else if (ch === d) { row.push(cell); cell = ''; }
+      else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (ch !== '\r') cell += ch;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function parseCapacity(rows) {
+    const h = rows.slice(0, 20).findIndex((r) => r && /airline/i.test(String(r[0] ?? '')));
+    if (h < 0) throw new Error('The capacity file needs Airline, Country and City as its first three columns, then one column per month.');
+    const head = rows[h], cols = [];
+    let yPrev = null, mPrev = -1;
+    for (let c = 3; c < head.length; c++) {
+      let i = toIdx(head[c]);
+      if (i == null) {
+        const mi = monIdx(head[c]);
+        if (mi >= 0) {
+          let y = null;
+          for (let k = h - 1; k >= 0 && y == null; k--) { const m = String((rows[k] || [])[c] ?? '').trim().match(/^(\d{4})(\.0)?$/); if (m) y = +m[1]; }
+          if (y == null && yPrev != null) y = mi < mPrev ? yPrev + 1 : yPrev; // year written once over several months
+          if (y != null) i = y * 12 + mi;
+        }
+      }
+      if (i != null) { cols.push({c, i}); yPrev = Math.floor(i / 12); mPrev = i % 12; }
+    }
+    if (!cols.length) throw new Error('Found the Airline column in the capacity file, but no months in the header.');
+    const out = [];
+    let first = Infinity, last = 0;
+    for (let r = h + 1; r < rows.length; r++) {
+      const row = rows[r]; if (!row) continue;
+      const a = String(row[0] ?? '').trim(), co = String(row[1] ?? '').trim(), ci = String(row[2] ?? '').trim();
+      if (!a || /grand\s*total|^total$/i.test(a) || (!co && !ci)) continue;
+      const ii = [], vv = [];
+      for (const {c, i} of cols) { const n = num(row[c]); if (n != null && n > 0) { ii.push(i); vv.push(n); first = Math.min(first, i); last = Math.max(last, i); } }
+      if (ii.length) out.push([a, co, ci, ii, vv]);
+    }
+    if (!out.length) throw new Error('No seat numbers were found in the capacity file.');
+    return {rows: out, first, last};
+  }
+  function capFromWb(wb, name) {
+    for (const sn of wb.SheetNames) {
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], {header: 1, raw: true, defval: null});
+      if (rows.slice(0, 20).some((r) => r && /airline/i.test(String(r[0] ?? '')))) return Object.assign(parseCapacity(rows), {name});
+    }
+    throw new Error('The capacity file has no sheet with an “Airline” column.');
+  }
+  const readCapacity = (buf, name) => /\.(xlsx|xls)$/i.test(name) ? capFromWb(XLSX.read(buf, {type: 'array'}), name) : Object.assign(parseCapacity(splitDelimited(decodeText(buf))), {name});
+  // Traffic files have a "Load Factor" / "Passenger" label above the months; capacity files do not.
+  function isTrafficBook(wb) {
+    for (const sn of wb.SheetNames) {
+      const ws = wb.Sheets[sn]; if (!ws || !ws['!ref']) continue;
+      const rg = XLSX.utils.decode_range(ws['!ref']); rg.e.r = Math.min(rg.e.r, rg.s.r + 14);
+      const txt = XLSX.utils.sheet_to_json(ws, {header: 1, raw: false, defval: null, range: rg}).flat().filter(Boolean).join(' ');
+      if (/load\s*factor|passenger/i.test(txt)) return true;
+      if (/capacity|seats?\b/i.test(txt)) return false;
+    }
+    return null;
+  }
+  const capKey = (a, co, ci) => (String(a).trim() + '|' + String(co).trim() + '|' + String(ci).trim()).toUpperCase();
+  // Put seats on each traffic route-month; seats with no matching traffic row become seat-only rows.
+  function applyCapacity(D, cap) {
+    D.recs = D.recs.filter((r) => !r.capOnly);
+    D.recs.forEach((r) => { r.seats = null; });
+    D.cap = null;
+    if (!cap) return;
+    const idx = new Map(D.recs.map((r) => [capKey(r.a, r.co, r.ci) + '|' + r.i, r]));
+    const routes = new Set(D.recs.map((r) => capKey(r.a, r.co, r.ci)));
+    let unmatched = 0, extra = 0, beyond = 0, used = 0;
+    const sig = new Map();
+    for (const [a, co, ci, ii, vv] of cap.rows) {
+      const k0 = capKey(a, co, ci);
+      if (!routes.has(k0)) unmatched++;
+      ii.forEach((i, j) => {
+        if (i > D.last) { beyond++; return; }
+        const r = idx.get(k0 + '|' + i);
+        if (r) { r.seats = vv[j]; used++; }
+        else { D.recs.push({a, co: co.toUpperCase(), ci: ci.toUpperCase(), rg: regionOf(co), i, pax: 0, lf: null, seats: vv[j], capOnly: true}); extra++; }
+      });
+      const k = a.toUpperCase() + '#' + ii.join(',') + '#' + vv.join(',');
+      sig.set(k, (sig.get(k) || 0) + 1);
+    }
+    D.cap = {name: cap.name, combined: !!cap.combined, label: cap.label || '', first: cap.first, last: cap.last, routes: cap.rows.length, unmatched, extra, beyond, used, multi: [...sig.values()].filter((n) => n > 1).length};
+  }
+
   // ---------- Calculations ----------
   const okLf = (r) => r.lf != null && r.lf > 0 && r.lf <= 1.5 && r.pax > 0;
   const agg = (rs, s, e) => {
@@ -1298,6 +1640,10 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   const fyOf = (i) => Math.floor((i - 3) / 12);
   const win = (f) => {
     const L = S.D.last;
+    if (f.lens === 'mo') {
+      const i = f.mon != null && f.mon <= L && f.mon >= S.D.first ? f.mon : L;
+      return {s: i, e: i, n: 1, ps: i - 12, pe: i - 12, mo: true, name: mlabY(i), cname: mlabY(i - 12), range: '', crange: mlabY(i - 12)};
+    }
     if (f.lens === 'r12') {
       const e = L, s = L - 11;
       return {s, e, n: 12, ps: s - 12, pe: e - 12, r12: true, name: 'Last 12 months', cname: 'previous 12 months', range: mlabY(s) + '–' + mlabY(e), crange: mlabY(s - 12) + '–' + mlabY(e - 12)};
@@ -1331,7 +1677,8 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     if (!(f.cmp < f.year) || f.cmp < minY) f.cmp = f.year - 1;
     const R = S.D.recs;
     if (f.lens === 'ytd') f.lens = f.basis === 'CY' ? 'cy' : 'fy';
-    if (!['cy', 'fy', 'r12'].includes(f.lens)) f.lens = 'fy';
+    if (!['cy', 'fy', 'r12', 'mo'].includes(f.lens)) f.lens = 'fy';
+    if (f.mon == null || f.mon > S.D.last || f.mon < S.D.first) f.mon = S.D.last;
     if (f.lens === 'cy') f.basis = 'CY'; else if (f.lens === 'fy') f.basis = 'FY';
     if (f.country && !R.some((r) => r.co === f.country && (!f.region || r.rg === f.region))) f.country = '';
     if (!R.some((r) => r.ci === f.focus)) f.focus = defaultFilters().focus;
@@ -1693,7 +2040,15 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const D = S.D, f = S.f, L = D.last, F = D.first;
     const sum = (a, b) => { let x = 0; for (let i = a; i <= b; i++) x += D.total.get(i) || 0; return x; };
     const out = [];
-    if (f.lens === 'r12') {
+    if (f.lens === 'mo') {
+      const m0 = win(f).e;
+      for (let k = 7; k >= 0; k--) {
+        const i = m0 - 12 * k;
+        if (i < F) continue;
+        const v = sum(i, i);
+        out.push({s: i, e: i, key: 'm' + i, label: mlab(i) + ' ' + Math.floor(i / 12), short: mlabY(i), range: mlab(i) + ' ' + Math.floor(i / 12), full: v, same: v, cur: k === 0, mo: true});
+      }
+    } else if (f.lens === 'r12') {
       for (let k = 7; k >= 0; k--) {
         const e = L - 12 * k, s0 = e - 11;
         if (s0 < F) continue;
@@ -1713,7 +2068,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     }
     out.forEach((r, i) => { const pv = out[i - 1]; r.yoy = pv && pv.same ? (r.same / pv.same - 1) * 100 : null; });
     const cy = f.lens === 'cy';
-    return {rows: out, cut: f.lens === 'r12' ? '' : (cy ? 'Jan' : 'Apr') + '–' + mlab(L)};
+    return {rows: out, cut: f.lens === 'r12' || f.lens === 'mo' ? '' : (cy ? 'Jan' : 'Apr') + '–' + mlab(L)};
   }
   function drawYearBars(el, data, animate) {
     el.innerHTML = '';
@@ -1732,7 +2087,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const bw = x.bandwidth();
     // COVID years (Apr 2020 to Mar 2022): shade bars where most of the period falls inside
     const CS = 2020 * 12 + 3, CE = 2022 * 12 + 2;
-    const cov = rows.filter((r) => r.s != null && Math.max(0, Math.min(r.e, CE) - Math.max(r.s, CS) + 1) >= 6);
+    const cov = rows.filter((r) => r.s != null && Math.max(0, Math.min(r.e, CE) - Math.max(r.s, CS) + 1) >= Math.min(6, r.e - r.s + 1));
     if (cov.length) {
       const x0 = x(cov[0].key) - x.step() * x.padding() / 2, x1 = x(cov[cov.length - 1].key) + bw + x.step() * x.padding() / 2;
       svg.insert('rect', ':first-child').attr('x', x0).attr('y', m.t - 4).attr('width', x1 - x0).attr('height', H - m.b - m.t + 4).attr('rx', 8).style('fill', 'var(--fill)');
@@ -1756,11 +2111,11 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       .text((r) => narrow ? r.short : r.label);
     if (draw) val.style('opacity', 0).transition().delay((r, i) => 450 + i * 70).duration(300).style('opacity', 1);
     const tip = document.createElement('div'); tip.className = 'tip'; tip.style.opacity = '0'; el.append(tip);
-    const r12 = S.f.lens === 'r12';
+    const r12 = S.f.lens === 'r12' || S.f.lens === 'mo', moL = S.f.lens === 'mo';
     g.append('rect').attr('x', -bw * 0.15).attr('width', bw * 1.3).attr('y', 0).attr('height', H).style('fill', 'transparent')
       .on('pointerenter pointermove pointerdown', (ev, r) => {
         const sameLine = r12 ? '' : `<div>${esc(data.cut)}: <strong>${esc(short(r.same))}</strong>${r.yoy == null ? '' : ` (${esc(pct(r.yoy))} on the same months a year earlier)`}</div>`;
-        const fullLine = r12 ? `<div>${esc(r.range)}: <strong>${esc(f0(r.full))}</strong>${r.yoy == null ? '' : ` (${esc(pct(r.yoy))} on the 12 months before)`}</div>`
+        const fullLine = r12 ? `<div>${esc(r.range)}: <strong>${esc(f0(r.full))}</strong>${r.yoy == null ? '' : ` (${esc(pct(r.yoy))} on ${moL ? 'the same month a year before' : 'the 12 months before'})`}</div>`
           : `<div>${r.partial ? 'So far' : 'Full year'}: <strong>${esc(short(r.full))}</strong></div>`;
         tip.innerHTML = `<b>${esc(r.label)}</b>${fullLine}${sameLine}`;
         tip.style.opacity = '1';
@@ -1773,25 +2128,25 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   function renderYears() {
     lensSync();
     const data = yearsData(), rows = data.rows, cur = rows[rows.length - 1], pv = rows[rows.length - 2];
-    const r12 = S.f.lens === 'r12';
-    $('#yearsSub').textContent = r12 ? `Each bar is the 12 months to ${mlab(S.D.last)} of that year.` : `Each bar is a ${S.f.lens === 'cy' ? 'calendar' : 'financial'} year. The darker part is ${data.cut}, the same months as this year, so years compare fairly.`;
-    $('#yearsSum').innerHTML = cur && pv ? (r12
+    const r12 = S.f.lens === 'r12', moL = S.f.lens === 'mo';
+    $('#yearsSub').textContent = moL ? `Each bar is ${mlab(win(S.f).e)} of that year.` : r12 ? `Each bar is the 12 months to ${mlab(S.D.last)} of that year.` : `Each bar is a ${S.f.lens === 'cy' ? 'calendar' : 'financial'} year. The darker part is ${data.cut}, the same months as this year, so years compare fairly.`;
+    $('#yearsSum').innerHTML = cur && pv ? (moL ? `${esc(cur.label)} <b>${esc(short(cur.full))}</b> · ${esc(pv.label)} ${esc(short(pv.full))} ${pill(pct(cur.yoy), tone(cur.yoy))}` : r12
       ? `Last 12 months <b>${esc(short(cur.full))}</b> · 12 months before ${esc(short(pv.full))} ${pill(pct(cur.yoy), tone(cur.yoy))}`
       : `${esc(cur.label)} so far <b>${esc(short(cur.same))}</b> · same months of ${esc(pv.label)} ${esc(short(pv.same))} ${pill(pct(cur.yoy), tone(cur.yoy))}`) : '';
-    $('#yearsLegend').innerHTML = r12 ? `<span><i style="background:var(--s1)"></i>12 months to ${esc(mlab(S.D.last))}</span>`
+    $('#yearsLegend').innerHTML = moL ? `<span><i style="background:var(--s1)"></i>${esc(mlab(win(S.f).e))} each year</span>` : r12 ? `<span><i style="background:var(--s1)"></i>12 months to ${esc(mlab(S.D.last))}</span>`
       : `<span><i style="background:var(--s1)"></i>${esc(data.cut)}</span><span><i style="background:var(--s1);opacity:.25"></i>Rest of the year</span>`;
     mount($('#yearsChart'), (a) => drawYearBars($('#yearsChart'), data, a));
   }
 
   // ---------- Rendering ----------
-  const LENS_NAME = {cy: 'Calendar YTD', fy: 'Financial YTD', r12: 'Rolling 12M'};
-  const periodText = (w) => w.r12
+  const LENS_NAME = {cy: 'Calendar YTD', fy: 'Financial YTD', r12: 'Rolling 12M', mo: 'Month'};
+  const periodText = (w) => w.mo ? `<b>Month</b> · ${esc(w.name)}, compared with <b>${esc(w.cname)}</b>` : w.r12
     ? `<b>Rolling 12M</b> · ${esc(w.range)}, compared with ${esc(w.crange)}`
     : `<b>${esc(LENS_NAME[S.f.lens])}</b> · ${esc(w.name)} ${esc(w.range)}, compared with the same months of <b>${esc(w.cname)}</b>`;
   function syncTags() {
     const f = S.f, w = win(f), L = S.D.last;
-    const now = w.r12 ? `Rolling 12M · ${w.range}` : `${LENS_NAME[f.lens]} · ${w.name} ${w.range}`;
-    const years = w.r12 ? `Rolling 12M · ${mlab(L + 1)}–${mlab(L)} each year` : f.lens === 'cy' ? 'Calendar years · Jan–Dec' : 'Financial years · Apr–Mar';
+    const now = w.mo ? `Month · ${w.name}` : w.r12 ? `Rolling 12M · ${w.range}` : `${LENS_NAME[f.lens]} · ${w.name} ${w.range}`;
+    const years = w.mo ? `Month · ${mlab(w.e)} each year` : w.r12 ? `Rolling 12M · ${mlab(L + 1)}–${mlab(L)} each year` : f.lens === 'cy' ? 'Calendar years · Jan–Dec' : 'Financial years · Apr–Mar';
     $$('[data-ptag]').forEach((t) => {
       const txt = t.dataset.ptag === 'years' ? years : now;
       if (t.dataset.v === txt) return;
@@ -1805,7 +2160,14 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     $$('.seg.lens').forEach((sg) => { $$('button', sg).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S.f.lens))); placeThumb(sg); });
     document.documentElement.dataset.lens = S.f.lens;
     const lb = $('#lensBtn');
-    if (lb) lb.innerHTML = esc({cy: 'Cal YTD', fy: 'Fin YTD', r12: 'Rolling 12M'}[S.f.lens] || 'Period') + ic('chevd');
+    if (lb) lb.innerHTML = esc({cy: 'Cal YTD', fy: 'Fin YTD', r12: 'Rolling 12M', mo: 'Month'}[S.f.lens] || 'Period') + ic('chevd');
+    const ms = $('#monSel');
+    if (ms && S.D) {
+      const opts = []; for (let i = S.D.last; i >= Math.max(S.D.first, S.D.last - 35); i--) opts.push([i, mlab(i) + ' ' + Math.floor(i / 12)]);
+      const html = opts.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
+      [ms, $('#fMon')].forEach((el) => { if (el._h !== html) { el.innerHTML = html; el._h = html; } el.value = String(win(S.f).e); });
+      ms.hidden = S.f.lens !== 'mo'; $('#fMonF').hidden = S.f.lens !== 'mo';
+    }
     $$('#lensMenu button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.v === S.f.lens)));
     if (S.D) syncTags();
   }
@@ -1820,7 +2182,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     $('#chips').innerHTML = parts.join('');
     $('#filterDot').classList.toggle('on', !!(f.region || f.country || f.airline || f.lens !== 'fy'));
   }
-  const xLabels = (w) => { const out = [], tip = []; for (let k = 0; k < 12; k++) { const i = w.s + k; out.push(w.r12 ? (k === 0 || mlab(i) === 'Jan' ? mlabY(i) : mlab(i)) : mlab(i)); tip.push(mlabY(i)); } return {out, tip}; };
+  const s12 = (w) => w.mo ? w.e - 11 : w.s;
 
   function renderOverview(anim) {
     const D = S.D, t = D.targets, T = targetCalc();
@@ -1878,20 +2240,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       const dir = T.g == null ? '' : Math.abs(T.g) < 0.2 ? ', flat on last year' : T.g > 0 ? `, up ${pct(T.g)} on last year` : `, down ${pct(T.g).replace('−', '')} on last year`;
       $('#ovLede').innerHTML = `Changi has carried <b>${esc(short(T.ytd))}</b> passengers so far in ${esc(fy)} (${esc(T.range)})${esc(dir)}. That is <b style="color:var(${T.gap >= 0 ? '--green' : '--red'})">${esc(bigM(Math.abs(T.gap)))} ${T.gap >= 0 ? 'ahead of' : 'behind'}</b> the target to date, tracking at <b>${esc(T.band.pl)} · ${esc(T.band.name)}</b>.`;
     }
-    // Country targets: actual so far vs target to date
-    const rows = t.countries.map((c) => ({c, r: /rest of world/i.test(c.name) ? null : countryCalc(c)}));
-    const have = rows.filter((x) => x.r), none = rows.filter((x) => !x.r);
-    $('#ctSub').textContent = !rows.length ? 'This file has no country targets.' : have.length ? `${fy} so far against each country's target to date. No forecasts.` : 'None of these countries has route data in this file.';
-    const row = (x, i) => {
-      const {c, r} = x, ok = r.gap >= 0;
-      const sub = `<span>Target to date ${esc(short(r.tgt))} · <b style="color:var(${ok ? '--green' : '--red'})">${esc((ok ? '+' : '−') + bigM(Math.abs(r.gap)))}</b></span><span>Full year ${esc(short(c.value))} (${esc(pct(c.growth))}) · ${r.reached.toFixed(1)}% reached · ${esc(pct(r.g))} on last year</span>`;
-      return `<button type="button" class="row tap has-av" style="--i:${i}" data-k="${esc(c.name)}" data-country="${esc(c.name)}">${geoAv(c.name)}<span class="row-main"><span class="row-t"><span>${esc(c.name)}</span></span><span class="row-s">${sub}</span></span>` +
-        `<span class="row-r"><span class="row-v">${esc(short(r.ytd))}</span>${pill(pct(r.gapPct), ok ? 'up' : 'down')}</span>${ic('chev', 'chev')}</button>`;
-    };
-    let html = have.map(row).join('');
-    if (none.length) html += `<details class="more"><summary>${ic('chev')}${none.length} target${none.length > 1 ? 's' : ''} without route data in this file</summary>` +
-      none.map((x, i) => `<div class="row has-av" style="--i:${i}">${geoAv(x.c.name)}<span class="row-main"><span class="row-t"><span>${esc(x.c.name)}</span></span><span class="row-s">Add this country's routes to the file to track it</span></span><span class="row-r"><span class="row-v">${esc(short(x.c.value))}</span>${pill(pct(x.c.growth) + ' YoY')}</span><span></span></div>`).join('') + '</details>';
-    flipList($('#ctList'), html);
+    renderCountries();
     renderYears();
     renderPerf(anim);
   }
@@ -1912,57 +2261,172 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     $('#k3l').textContent = scope ? scope + ' routes' : 'Routes in this file';
     countUp($('#kRt'), R.pax, short);
     $('#kRtS').innerHTML = pill(pct(R.pct), tone(R.pct)) + `<span>${TR.pax ? (R.pax / TR.pax * 100).toFixed(1) + '% of Changi' : ''}</span>`;
-    const {out: months, tip} = xLabels(w);
+    const b0 = s12(w), nS = w.mo ? 12 : w.n;
     const curT = [], prevT = [], lfT = [], curR = [], prevR = [];
     for (let k = 0; k < 12; k++) {
-      const i = w.s + k, live = i <= w.e;
+      const i = b0 + k, live = i <= w.e;
       const a = totalAgg(i, i), b = totalAgg(i - (w.s - w.ps), i - (w.s - w.ps));
       curT.push(live ? a.pax : null); prevT.push(b.pax); lfT.push(live ? a.lf : null);
       curR.push(live ? agg(rs, i, i).pax : null); prevR.push(agg(rs, i - (w.s - w.ps), i - (w.s - w.ps)).pax);
     }
-    mount($('#sPax'), () => spark($('#sPax'), curT.slice(0, w.n), {color: 'var(--s1)'}));
-    mount($('#sLf'), () => spark($('#sLf'), lfT.slice(0, w.n), {color: 'var(--s3)'}));
-    mount($('#sRt'), () => spark($('#sRt'), curR.slice(0, w.n).map((v, k) => v - prevR[k]), {bars: true}));
-    renderGeo(w, TR.pax);
-    const nm = w.r12 ? 'Last 12 months' : w.name, cn = w.r12 ? 'Previous 12 months' : w.cname;
-    $('#trendLegend').innerHTML = '';
-    mount($('#trendChart'), (a) => lineChart($('#trendChart'), {
-      x: months, tipX: tip, label: 'All Changi passengers by month', zero: true, yFmt: tick, tipFmt: f0, xw: w.r12 ? 52 : 44,
-      endLabels: true, endFmt: short,
-      series: [{key: 'prev', name: cn, short: w.r12 ? 'Year before' : w.cname, labelColor: 'var(--muted)', color: 'var(--muted-line)', values: prevT, dot: false}, {key: 'cur', name: nm, short: w.r12 ? 'Last 12M' : w.name, color: 'var(--s1)', values: curT, area: true, width: 3}],
-    }, a));
+    mount($('#sPax'), () => spark($('#sPax'), curT.slice(0, nS), {color: 'var(--s1)'}));
+    mount($('#sLf'), () => spark($('#sLf'), lfT.slice(0, nS), {color: 'var(--s3)'}));
+    mount($('#sRt'), () => spark($('#sRt'), curR.slice(0, nS).map((v, k) => v - prevR[k]), {bars: true}));
+    renderRegions();
+    renderMonths();
   }
 
-  function renderGeo(w, totalPax) {
-    const f = S.f, D = S.D;
-    const base = D.recs.filter((r) => match(r, f));
-    const byPax = (a, b) => b.R.pax - a.R.pax || b.R.prev - a.R.prev;
-    const mk = (rs) => cmpRow(agg(rs, w.s, w.e), agg(rs, w.ps, w.pe));
-    const regs = [...groupBy(base, 'rg')].map(([k, rs]) => ({k, rs, R: mk(rs)})).filter((x) => x.R.pax || x.R.prev).sort(byPax);
-    const countries = new Set(base.map((r) => r.co));
-    if (countries.size === 1) S.open.add([...countries][0]);
-    const share = (v) => totalPax ? (v / totalPax * 100).toFixed(1) + '% of Changi' : '';
-    const right = (R) => `<span class="row-r"><span class="row-v">${esc(short(R.pax))}</span>${pill(pct(R.pct), tone(R.pct))}</span>`;
-    const bar = (R) => `<span class="row-bar"><i style="--w:${totalPax ? Math.min(100, R.pax / totalPax * 100 * 4).toFixed(1) : 0}%"></i></span>`;
-    let html = '', i = 0, filePax = 0, filePrev = 0;
-    for (const g of regs) {
-      filePax += g.R.pax; filePrev += g.R.prev;
-      html += `<div class="row has-av grp" style="--i:${i++}" data-k="rg:${esc(g.k)}"><span class="av geo" aria-hidden="true">${ic('globe')}</span><span class="row-main"><span class="row-t"><span><b>${esc(g.k)}</b></span></span><span class="row-s">Last year ${esc(short(g.R.prev))} · ${esc(share(g.R.pax))}</span></span>${right(g.R)}<span></span></div>`;
-      const cos = [...groupBy(g.rs, 'co')].map(([k, rs]) => ({k, rs, R: mk(rs)})).filter((x) => x.R.pax || x.R.prev).sort(byPax);
-      for (const c of cos) {
-        const open = S.open.has(c.k);
-        html += `<button type="button" class="row tap has-av sub1" style="--i:${i++}" data-k="co:${esc(c.k)}" data-toggle="${esc(c.k)}" aria-expanded="${open}">${geoAv(c.k)}<span class="row-main"><span class="row-t"><span>${esc(nice(c.k))}</span></span><span class="row-s">Last year ${esc(short(c.R.prev))} · ${esc(share(c.R.pax))} · LF ${esc(lfs(c.R.lf))}</span>${bar(c.R)}</span>${right(c.R)}${ic('chev', 'chev' + (open ? ' open' : ''))}</button>`;
-        if (!open) continue;
-        const cis = [...groupBy(c.rs, 'ci')].map(([k, rs]) => ({k, rs, R: mk(rs)})).filter((x) => x.R.pax || x.R.prev).sort(byPax);
-        for (const ci of cis) html += `<div class="row has-av sub2" style="--i:${i++}" data-k="ci:${esc(c.k + ':' + ci.k)}"><span class="av geo sm" aria-hidden="true">${ic('pin')}</span><span class="row-main"><span class="row-t"><span>${esc(nice(ci.k))}</span></span><span class="row-s">Last year ${esc(short(ci.R.prev))} · ${esc(share(ci.R.pax))}</span></span>${right(ci.R)}<span></span></div>`;
+  // ---------- Top 15 countries (inside the targets card) ----------
+  // Same months of 2019 (before COVID) as the chosen period.
+  const w19 = (w) => { const sh = (Math.floor((w.r12 || w.mo ? w.e : w.s) / 12) - 2019) * 12; return sh > 0 ? {s: w.s - sh, e: w.e - sh} : null; };
+  const lblPill = (lbl, v) => `<span><span class="plb">${esc(lbl)}</span>${pill(pct(v), tone(v))}</span>`;
+  function renderCountries() {
+    const D = S.D, t = D.targets, w = win(S.f), fy = yname('FY', t.year);
+    const W19 = w19(w), ok19 = !!W19 && W19.s >= D.first;
+    const tmap = new Map(), noData = [];
+    for (const c of t.countries || []) {
+      if (/rest of world/i.test(c.name)) continue;
+      const r = countryCalc(c);
+      if (r) tmap.set(r.co, {c, r}); else noData.push(c);
+    }
+    const all = [...groupBy(D.recs, 'co')].map(([co, rs]) => {
+      const R = cmpRow(agg(rs, w.s, w.e), agg(rs, w.ps, w.pe));
+      const p19 = ok19 ? agg(rs, W19.s, W19.e).pax : null;
+      return {co, rg: rs[0].rg, R, p19, v19: p19 ? (R.pax / p19 - 1) * 100 : null, T: tmap.get(co)};
+    }).filter((x) => x.R.pax || x.R.prev).sort((a, b) => b.R.pax - a.R.pax || b.R.prev - a.R.prev);
+    const top = all.slice(0, 15), rest = all.slice(15).filter((x) => x.T);
+    const when19 = w.mo ? mlab(w.e) + ' 2019' : 'the same months of 2019';
+    $('#ctSub').textContent = `Biggest countries by passengers, against last year and ${when19} (before COVID).` + (tmap.size ? ` Targets compare ${fy} so far with the target to date.` : '');
+    const row = (x, i, rank) => {
+      const {R, T} = x;
+      let sub = `<span>Last year ${esc(short(R.prev))} · 2019 ${x.p19 ? esc(short(x.p19)) : 'not in file'}</span>`;
+      if (T) {
+        const ok = T.r.gap >= 0;
+        sub += `<span>${esc(fy)} target to date ${esc(short(T.r.tgt))} · <b style="color:var(${ok ? '--green' : '--red'})">${esc((ok ? '+' : '−') + bigM(Math.abs(T.r.gap)))} (${esc(pct(T.r.gapPct))})</b> · full year ${esc(short(T.c.value))}</span>`;
       }
+      return `<button type="button" class="row tap has-av" style="--i:${i}" data-k="ct:${esc(x.co)}" data-country="${esc(x.co)}">${geoAv(x.co)}<span class="row-main"><span class="row-t"><span class="ct-t">${rank ? rank + '. ' : ''}${esc(nice(x.co))}</span></span><span class="row-s">${sub}</span></span>` +
+        `<span class="row-r"><span class="row-v">${esc(short(R.pax))}</span>${lblPill('YoY', R.pct)}${x.v19 == null ? '' : lblPill('vs 2019', x.v19)}</span>${ic('chev', 'chev')}</button>`;
+    };
+    let html = top.map((x, i) => row(x, i, i + 1)).join('');
+    if (rest.length) html += `<details class="more"><summary>${ic('chev')}${rest.length} more ${rest.length > 1 ? 'countries' : 'country'} with targets</summary>` + rest.map((x, i) => row(x, i, all.indexOf(x) + 1)).join('') + '</details>';
+    if (noData.length) html += `<details class="more"><summary>${ic('chev')}${noData.length} target${noData.length > 1 ? 's' : ''} without route data in this file</summary>` +
+      noData.map((c, i) => `<div class="row has-av" style="--i:${i}">${geoAv(c.name)}<span class="row-main"><span class="row-t"><span>${esc(c.name)}</span></span><span class="row-s">Add this country's routes to the file to track it</span></span><span class="row-r"><span class="row-v">${esc(short(c.value))}</span>${pill(pct(c.growth) + ' YoY')}</span><span></span></div>`).join('') + '</details>';
+    flipList($('#ctList'), html || '<p class="empty" style="color:var(--muted)">No countries in this file.</p>');
+  }
+
+  // ---------- Share of traffic by region (tap a region for its countries) ----------
+  const segCol = (k) => k < SERIES.length ? `var(${SERIES[k]})` : `color-mix(in srgb, var(${SERIES[k % SERIES.length]}) 55%, var(--bg))`;
+  function renderRegions() {
+    const D = S.D, w = win(S.f);
+    const tot = totalAgg(w.s, w.e).pax, totP = totalAgg(w.ps, w.pe).pax;
+    const mk = (rs) => cmpRow(agg(rs, w.s, w.e), agg(rs, w.ps, w.pe));
+    const regs = new Map(groupBy(D.recs, 'rg'));
+    if (S.rg && !regs.has(S.rg)) S.rg = '';
+    const rg = S.rg, byPax = (a, b) => b.R.pax - a.R.pax || b.R.prev - a.R.prev;
+    let items, base, baseP;
+    if (!rg) {
+      items = [...regs].map(([k, rs]) => ({k, name: k, R: mk(rs)})).filter((x) => x.R.pax || x.R.prev).sort(byPax);
+      const sp = items.reduce((a, x) => a + x.R.pax, 0), spP = items.reduce((a, x) => a + x.R.prev, 0);
+      if (tot - sp > 0) items.push({k: '', name: 'Other countries', note: 'Changi total minus the routes in this file', other: true, R: cmpRow({pax: tot - sp, lf: null}, {pax: Math.max(0, totP - spP), lf: null})});
+      base = tot; baseP = totP;
+    } else {
+      items = [...groupBy(regs.get(rg), 'co')].map(([k, rs]) => ({k, name: nice(k), co: true, R: mk(rs)})).filter((x) => x.R.pax || x.R.prev).sort(byPax);
+      base = items.reduce((a, x) => a + x.R.pax, 0); baseP = items.reduce((a, x) => a + x.R.prev, 0);
     }
-    if (!f.region && !f.country && !f.airline) {
-      const prevTotal = totalAgg(w.ps, w.pe).pax;
-      const R = cmpRow({pax: totalPax - filePax, lf: null}, {pax: prevTotal - filePrev, lf: null});
-      html += `<div class="row has-av grp" style="--i:${i++}" data-k="other"><span class="av geo" aria-hidden="true">${ic('globe')}</span><span class="row-main"><span class="row-t"><span><b>Other countries</b></span></span><span class="row-s">Changi total minus the routes in this file · ${esc(share(R.pax))}</span></span>${right(R)}<span></span></div>`;
+    items.forEach((x, k) => { x.col = x.other ? 'var(--muted-line)' : segCol(k); x.sh = base ? x.R.pax / base * 100 : 0; x.shP = baseP ? x.R.prev / baseP * 100 : null; });
+    $('#rgTitle').textContent = rg ? `${rg}: share by country` : 'Share of traffic by region';
+    $('#rgHint').textContent = rg ? `Each country's share of ${rg} passengers, and of all Changi.` : 'Share of all Changi passengers. Tap a region to see its countries.';
+    $('#rgBack').hidden = !rg;
+    const B = cmpRow({pax: base, lf: null}, {pax: baseP, lf: null});
+    $('#rgSum').innerHTML = rg
+      ? `${esc(rg)} <b>${esc(short(base))}</b> · last year ${esc(short(baseP))} ${pill(pct(B.pct), tone(B.pct))} · ${tot ? (base / tot * 100).toFixed(1) : '—'}% of Changi`
+      : `All Changi <b>${esc(short(tot))}</b> · last year ${esc(short(totP))} ${pill(pct(B.pct), tone(B.pct))}`;
+    const bar = $('#rgBar');
+    bar.setAttribute('aria-label', items.map((x) => `${x.name} ${x.sh.toFixed(1)}%`).join(', '));
+    bar.innerHTML = items.filter((x) => x.sh > 0).map((x) => `<i style="flex-grow:${x.sh.toFixed(2)};background:${x.col}" title="${esc(x.name)} ${x.sh.toFixed(1)}%"></i>`).join('');
+    const html = items.map((x, i) => {
+      const dot = `<span class="av geo" aria-hidden="true"><span class="rg-dot" style="background:${x.col}"></span></span>`;
+      const lead = x.co ? geoAv(x.k) : dot;
+      const shTxt = x.shP == null ? '' : ` · share was ${x.shP.toFixed(1)}%`;
+      const ofC = x.co && tot ? ` · ${(x.R.pax / tot * 100).toFixed(1)}% of Changi` : '';
+      const sub = x.other ? `${esc(short(x.R.pax))} · last year ${esc(short(x.R.prev))} · not in this file` : `${esc(short(x.R.pax))} · last year ${esc(short(x.R.prev))}${esc(shTxt)}${esc(ofC)}`;
+      const name = `${x.co ? `<span class="rg-dot" style="background:${x.col};display:inline-block;margin-right:6px;vertical-align:-1px"></span>` : ''}${esc(x.name)}`;
+      const right = `<span class="row-r"><span class="row-v">${x.sh.toFixed(1)}%</span>${lblPill('YoY', x.R.pct)}</span>`;
+      const tag = x.other || x.co ? 'div' : 'button';
+      return `<${tag}${tag === 'button' ? ' type="button"' : ''} class="row has-av${tag === 'button' ? ' tap' : ''}" style="--i:${i}" data-k="rg:${esc(x.k || 'other')}"${tag === 'button' ? ` data-rg="${esc(x.k)}"` : ''}>${lead}<span class="row-main"><span class="row-t"><span>${name}</span></span><span class="row-s">${sub}</span></span>${right}${tag === 'button' ? ic('chev', 'chev') : '<span></span>'}</${tag}>`;
+    }).join('');
+    flipList($('#rgList'), html || '<p class="empty" style="color:var(--muted)">No traffic for this period.</p>');
+  }
+
+  // ---------- Changi traffic by month (bars, each month vs the same month a year before) ----------
+  function monthRows() {
+    const D = S.D, w = win(S.f), L = D.last;
+    const s0 = w.mo ? Math.floor(w.e / 12) * 12 : w.s;
+    const rows = [];
+    for (let k = 0; k < 12; k++) {
+      const i = s0 + k, v = i <= L && D.total.has(i) ? D.total.get(i) : null, p = D.total.has(i - 12) ? D.total.get(i - 12) : null;
+      rows.push({i, v, p, yoy: v != null && p ? (v / p - 1) * 100 : null, cur: w.mo ? i === w.e : false});
     }
-    flipList($('#geoList'), html || '<p class="empty" style="color:var(--muted)">No traffic for this selection.</p>');
+    return {rows, s0, w};
+  }
+  function renderMonths() {
+    const {rows, s0, w} = monthRows();
+    const live = rows.filter((r) => r.v != null);
+    const kind = w.mo ? `Calendar year ${Math.floor(s0 / 12)}` : w.r12 ? 'The last 12 months' : S.f.lens === 'cy' ? `Calendar year ${Math.floor(s0 / 12)}` : `Financial year ${yname('FY', fyOf(s0))}`;
+    $('#monHint').textContent = `${kind}, each month against the same month a year before.`;
+    if (live.length) {
+      const sv = live.reduce((a, r) => a + r.v, 0), sp = live.reduce((a, r) => a + (r.p || 0), 0), g = sp ? (sv / sp - 1) * 100 : null;
+      const rng = mlabY(live[0].i) + (live.length > 1 ? '–' + mlabY(live[live.length - 1].i) : '');
+      $('#monSum').innerHTML = `${esc(rng)} <b>${esc(short(sv))}</b> · same months a year before ${esc(short(sp))} ${pill(pct(g), tone(g))}`;
+    } else $('#monSum').textContent = '';
+    $('#monLegend').innerHTML = `<span><i style="background:var(--s1)"></i>${esc(kind)}</span><span><i style="background:var(--s1);opacity:.25"></i>Same month a year before</span>`;
+    mount($('#monChart'), (a) => drawMonBars($('#monChart'), rows, a));
+  }
+  function drawMonBars(el, rows, animate) {
+    el.innerHTML = '';
+    const k0 = fsK(), W = Math.max(260, el.clientWidth || 600), slot = (W - 8) / 12;
+    if (slot < 38 * k0) {
+      // Too narrow for labels on bars: one line per month instead.
+      el.innerHTML = '<div class="mlist">' + rows.filter((r) => r.v != null).map((r) =>
+        `<div class="mrow"><span><b>${esc(mlabY(r.i))}</b></span><span><small>Year before ${r.p == null ? '—' : esc(short(r.p))}</small></span><span class="mv">${esc(short(r.v))} ${pill(pct(r.yoy), tone(r.yoy))}</span></div>`).join('') + '</div>';
+      return;
+    }
+    const H = Math.min(420, Math.max(Math.round(230 * k0 * dk()), Math.floor(el.clientHeight)));
+    const m = {l: 4, r: 4, t: Math.round(34 * k0), b: Math.round(40 * k0)};
+    const x = d3.scaleBand().domain(rows.map((r) => r.i)).range([m.l, W - m.r]).padding(0.18);
+    const top = d3.max(rows, (r) => Math.max(r.v || 0, r.p || 0)) || 1;
+    const y = d3.scaleLinear().domain([0, top * 1.06]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Changi passengers by month: ' + rows.filter((r) => r.v != null).map((r) => `${mlabY(r.i)} ${short(r.v)} (${pct(r.yoy)})`).join(', '));
+    svg.append('g').selectAll('line').data(y.ticks(4).slice(1)).join('line').attr('x1', 0).attr('x2', W).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--grid)');
+    svg.append('text').attr('x', 2).attr('y', 12 * k0).style('font-size', `${12 * k0}px`).style('fill', 'var(--muted)').text('Millions of passengers');
+    const bw = x.bandwidth(), draw = animate === true && S.anim, morph = animate === 'morph' && S.anim;
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(${x(r.i)},0)`);
+    const grow = (sel, key) => {
+      const fy = (r) => y(r[key] || 0), fh = (r) => y(0) - y(r[key] || 0);
+      if (draw || morph) sel.attr('y', y(0)).attr('height', 0).transition().delay((r, i) => draw ? i * 45 : 0).duration(draw ? 700 : 500).ease(d3.easeCubicOut).attr('y', fy).attr('height', fh);
+      else sel.attr('y', fy).attr('height', fh);
+    };
+    grow(g.append('rect').attr('width', bw).attr('rx', Math.min(6, bw / 4)).style('fill', 'var(--s1)').style('opacity', 0.22), 'p');
+    grow(g.filter((r) => r.v != null).append('rect').attr('x', bw * 0.18).attr('width', bw * 0.64).attr('rx', Math.min(5, bw / 5)).style('fill', 'var(--s1)').style('opacity', (r) => r.cur || !rows.some((q) => q.cur) ? 1 : 0.55), 'v');
+    const dec = slot < 44 * k0 ? 1 : 2, yd = slot < 40 * k0 ? 0 : 1;
+    g.filter((r) => r.v != null).append('text').attr('x', bw / 2).attr('y', (r) => y(Math.max(r.v, r.p || 0)) - 5).attr('text-anchor', 'middle')
+      .style('font-size', `${12 * k0}px`).style('font-weight', 600).style('fill', 'var(--fg)').text((r) => (r.v / 1e6).toFixed(dec));
+    g.append('text').attr('x', bw / 2).attr('y', H - m.b + 16 * k0).attr('text-anchor', 'middle').style('font-size', `${12 * k0}px`)
+      .style('font-weight', (r) => r.cur ? 700 : 400).style('fill', (r) => r.cur ? 'var(--fg)' : 'var(--muted)').text((r) => mlab(r.i));
+    g.append('text').attr('x', bw / 2).attr('y', H - m.b + 33 * k0).attr('text-anchor', 'middle').style('font-size', `${12 * k0}px`).style('font-weight', 600)
+      .style('fill', (r) => r.yoy == null ? 'var(--muted)' : r.yoy >= 0 ? 'var(--green)' : 'var(--red)').text((r) => r.yoy == null ? '' : (r.yoy >= 0 ? '+' : '−') + Math.abs(r.yoy).toFixed(yd) + '%');
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.style.opacity = '0'; el.append(tip);
+    g.append('rect').attr('x', -bw * 0.09).attr('width', bw * 1.18).attr('y', 0).attr('height', H).style('fill', 'transparent')
+      .on('pointerenter pointermove pointerdown', (ev, r) => {
+        tip.innerHTML = `<b>${esc(mlab(r.i) + ' ' + Math.floor(r.i / 12))}</b>` + (r.v == null ? '<div>No data yet</div>' : `<div>Passengers: <strong>${esc(f0(r.v))}</strong></div>`) +
+          `<div>${esc(mlab(r.i) + ' ' + Math.floor((r.i - 12) / 12))}: <strong>${r.p == null ? '—' : esc(f0(r.p))}</strong>${r.yoy == null ? '' : ` (${esc(pct(r.yoy))})`}</div>`;
+        tip.style.opacity = '1';
+        const [px] = d3.pointer(ev, el), tw = tip.offsetWidth;
+        let left = px + 14; if (left + tw > W) left = px - tw - 14;
+        tip.style.left = Math.max(0, left) + 'px'; tip.style.top = m.t + 'px';
+      })
+      .on('pointerleave pointercancel', () => { tip.style.opacity = '0'; });
   }
 
   function airlineRows(w) {
@@ -2007,7 +2471,12 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const wide = W >= 460, nameW = Math.round((wide ? 168 : 112) * k0), colW = Math.round(66 * k0);
     const fit = Math.max(2, Math.min(5, Math.floor((W - nameW) / colW)));
     let all, span, colName, colSub;
-    if (f.lens === 'r12') {
+    if (f.lens === 'mo') {
+      const m0 = win(f).e;
+      all = []; for (let k = 5; k >= 0; k--) if (m0 - 12 * k >= D.first) all.push(m0 - 12 * k);
+      span = (e0) => [e0, e0];
+      colName = (e0) => mlabY(e0); colSub = () => 'month';
+    } else if (f.lens === 'r12') {
       all = []; for (let k = 5; k >= 0; k--) if (D.last - 12 * k - 11 >= D.first) all.push(D.last - 12 * k);
       span = (e0) => [e0 - 11, e0];
       colName = (e0) => mlabY(e0); colSub = () => '12M to';
@@ -2018,7 +2487,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       colSub = (y) => { const [s0, e0] = span(y); return e0 - s0 < 11 ? 'to ' + esc(mlab(e0)) : '&nbsp;'; };
     }
     const years = all.slice(-fit), before = all.length > years.length ? all[all.length - years.length - 1] : null;
-    const r12 = f.lens === 'r12';
+    const r12 = f.lens === 'r12' || f.lens === 'mo';
     const head = `<colgroup><col style="width:${nameW}px">${years.map(() => '<col>').join('')}</colgroup><thead><tr><th scope="col"></th>` +
       years.map((y) => r12 ? `<th scope="col"><small>${colSub(y)}</small>${esc(colName(y))}</th>` : `<th scope="col">${esc(colName(y))}<small>${colSub(y)}</small></th>`).join('') + '</tr></thead>';
     const body = defs.map((d, i) => {
@@ -2039,29 +2508,36 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     el.innerHTML = defs.length ? `<table class="ygrid">${head}<tbody>${body}</tbody></table>${wide ? '' : more}` : '<p class="empty" style="color:var(--muted)">No data.</p>';
   }
 
-  function renderAirlinesTab(anim) {
+  function renderRouteDetail(anim) {
     const f = S.f, w = win(f), D = S.D;
-    lensSync();
-    $('#alPeriod').innerHTML = periodText(w);
     // Load factor by country and city
     const base = D.recs.filter((r) => match(r, f));
     const mk = (rs) => cmpRow(agg(rs, w.s, w.e), agg(rs, w.ps, w.pe));
     const byPax = (a, b) => b.R.pax - a.R.pax || b.R.prev - a.R.prev;
     const lfRight = (R) => `<span class="row-r"><span class="row-v">${esc(lfs(R.lf))}</span>${pill(pts(R.pp), tone(R.pp, 0.3))}</span>`;
     let html = '', i = 0;
-    for (const [co, rs] of [...groupBy(base, 'co')].map(([k, rs]) => [k, rs]).sort((a, b) => agg(b[1], w.s, w.e).pax - agg(a[1], w.s, w.e).pax)) {
-      const R = mk(rs);
-      if (!R.pax && !R.prev) continue;
-      html += `<div class="row has-av grp" style="--i:${i++}" data-k="co:${esc(co)}">${geoAv(co)}<span class="row-main"><span class="row-t"><span><b>${esc(nice(co))}</b></span></span><span class="row-s">${esc(short(R.pax))} passengers · LF last year ${esc(lfs(R.lfPrev))}</span></span>${lfRight(R)}<span></span></div>`;
+    const coList = [...groupBy(base, 'co')].map(([k, rs]) => ({k, rs, R: mk(rs)})).filter((x) => x.R.pax || x.R.prev).sort(byPax);
+    if (f.country) S.lfOpen.add(f.country);
+    const LIMC = 8, coShow = S.lfAll ? coList : coList.slice(0, LIMC);
+    for (const {k: co, rs, R} of coShow) {
       const cis = [...groupBy(rs, 'ci')].map(([k, list]) => ({k, list, R: mk(list)})).filter((x) => x.R.pax).sort(byPax);
+      const open = S.lfOpen.has(co);
+      html += `<button type="button" class="row tap has-av grp" style="--i:${i++}" data-k="co:${esc(co)}" data-lfco="${esc(co)}" aria-expanded="${open}">${geoAv(co)}<span class="row-main"><span class="row-t"><span><b>${esc(nice(co))}</b></span></span><span class="row-s">${cis.length} cit${cis.length === 1 ? 'y' : 'ies'} · ${esc(short(R.pax))} passengers · LF last year ${esc(lfs(R.lfPrev))}</span></span>${lfRight(R)}${ic('chev', 'chev' + (open ? ' open' : ''))}</button>`;
+      if (!open) continue;
       for (const c of cis) {
         const nA = new Set(c.list.filter((r) => r.i >= w.s && r.i <= w.e && r.pax > 0).map((r) => r.a)).size;
         html += `<button type="button" class="row tap has-av sub1${c.k === f.focus ? ' sel' : ''}" style="--i:${i++}" data-k="ci:${esc(c.k)}" data-city="${esc(c.k)}"><span class="av geo sm" aria-hidden="true">${ic('pin')}</span><span class="row-main"><span class="row-t"><span>${esc(nice(c.k))}</span></span><span class="row-s">${nA} airline${nA === 1 ? '' : 's'} · ${esc(short(c.R.pax))} passengers</span></span>${lfRight(c.R)}${ic('chev', 'chev')}</button>`;
       }
     }
+    if (coList.length > LIMC) html += `<button type="button" class="more-btn tap" data-lfall aria-expanded="${!!S.lfAll}">${ic('chev')}${S.lfAll ? 'Show the top ' + LIMC + ' countries' : `Show all ${coList.length} countries`}</button>`;
     flipList($('#lfGeoList'), html || '<p class="empty" style="color:var(--muted)">No load factor data for this selection.</p>');
     // Network dumbbell
-    const rows = airlineRows(w);
+    const allRows = airlineRows(w).filter((r) => r.pax >= 1000 && r.lf != null), LIMA = 12;
+    const rows = S.dbAll ? allRows : allRows.slice(0, LIMA).concat(allRows.slice(LIMA).filter((r) => r.a === f.airline));
+    $('#dbMore').hidden = allRows.length <= LIMA;
+    $('#dbMore').setAttribute('aria-expanded', String(!!S.dbAll));
+    $('#dbMore').innerHTML = ic('chev') + (S.dbAll ? `Show the ${LIMA} biggest airlines` : `Show all ${allRows.length} airlines`);
+    $('#dbNote').textContent = (S.dbAll ? `All ${allRows.length} airlines` : `The ${Math.min(LIMA, allRows.length)} airlines with the most passengers`) + ', sorted by load factor. Airlines with under 1,000 passengers in the period are left off.';
     const nm = w.r12 ? 'Last 12 months' : w.name, cn = w.r12 ? 'Previous 12 months' : w.cname;
     $('#dbLegend').innerHTML = `<span><i class="dotc" style="background:var(--blue)"></i>${esc(nm)}</span><span><i class="ringdot"></i>${esc(cn)}</span><span><i style="background:var(--green)"></i>Fuller</span><span><i style="background:var(--red)"></i>Emptier</span>`;
     mount($('#dbChart'), (a) => drawDumbbell($('#dbChart'), rows, a));
@@ -2069,8 +2545,13 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     // Network by year
     const recent = S.D.recs.filter((r) => r.i > D.last - 24);
     const airs = [...groupBy(recent, 'a')].map(([a, rs]) => [a, rs.reduce((t2, r) => t2 + r.pax, 0)]).filter((x) => x[1] >= 2000).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+    const LIMN = 10;
+    $('#netMore').hidden = airs.length <= LIMN;
+    $('#netMore').setAttribute('aria-expanded', String(!!S.netAll));
+    $('#netMore').innerHTML = ic('chev') + (S.netAll ? `Show the ${LIMN} biggest airlines` : `Show all ${airs.length} airlines`);
+    const airsShow = S.netAll ? airs : airs.slice(0, LIMN).concat(airs.slice(LIMN).filter((a) => a === f.airline));
     const defs = [{label: 'All airlines in file', lead: `<span class="av geo sm" aria-hidden="true">${ic('globe')}</span>`, rs: base, cls: 'avg'}]
-      .concat(airs.map((a) => ({label: nice(a), lead: avatar(a).replace('class="av"', 'class="av sm"'), rs: S.D.recs.filter((r) => r.a === a && match(r, f, true)), cls: f.airline === a ? 'sel' : ''})));
+      .concat(airsShow.map((a) => ({label: nice(a), lead: avatar(a).replace('class="av"', 'class="av sm"'), rs: S.D.recs.filter((r) => r.a === a && match(r, f, true)), cls: f.airline === a ? 'sel' : ''})));
     mount($('#netYears'), () => yearGrid($('#netYears'), defs));
   }
 
@@ -2143,7 +2624,472 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     mount($('#ctChart'), (a) => lineChart($('#ctChart'), {x: months, tipX, label: 'Monthly load factor by airline', yFmt: (v) => v.toFixed(0) + '%', tipFmt: (v) => v.toFixed(1) + '%', series, xw: 56, height: Math.round(220 + 20 * fsK()), endLabels: true}, a));
   }
 
-  const RENDER = {overview: renderOverview, airlines: renderAirlinesTab};
+  // ======================= PLF & Capacity tab (v16) =======================
+  const hasCap = () => !!(S.D && S.D.cap);
+  // Seats: from the capacity file when loaded, otherwise passengers ÷ load factor from the traffic file.
+  const seatOf = (r) => hasCap() ? (r.seats || 0) : (okLf(r) ? r.pax / r.lf : 0);
+  // PLF follows the load factor in the traffic data (user's choice, v18): weighted as passengers ÷ (passengers ÷ LF).
+  const capAgg = (rs, s, e) => {
+    let seats = 0, pax = 0, ms = 0, mp = 0;
+    for (const r of rs) {
+      if (r.i < s || r.i > e) continue;
+      const st = seatOf(r);
+      pax += r.pax || 0; seats += st;
+      if (okLf(r)) { ms += r.pax / r.lf; mp += r.pax; }
+    }
+    return {seats, pax, plf: ms ? mp / ms * 100 : null};
+  };
+  const capCmp = (rs, w) => {
+    const c = capAgg(rs, w.s, w.e), q = capAgg(rs, w.ps, w.pe);
+    return {seats: c.seats, seatsP: q.seats, pax: c.pax, paxP: q.pax, plf: c.plf, plfP: q.plf,
+      cg: q.seats ? (c.seats / q.seats - 1) * 100 : null, pg: q.pax ? (c.pax / q.pax - 1) * 100 : null,
+      ppt: c.plf != null && q.plf != null ? c.plf - q.plf : null};
+  };
+  function monthSeries(rs, i0, i1) {
+    const n = i1 - i0 + 1, seats = new Float64Array(n), pax = new Float64Array(n), ms = new Float64Array(n), mp = new Float64Array(n);
+    for (const r of rs) {
+      const k = r.i - i0; if (k < 0 || k >= n) continue;
+      const st = seatOf(r);
+      seats[k] += st; pax[k] += r.pax || 0;
+      if (okLf(r)) { ms[k] += r.pax / r.lf; mp[k] += r.pax; }
+    }
+    return (i) => { const k = i - i0; return k < 0 || k >= n ? {seats: 0, pax: 0, plf: null} : {seats: seats[k], pax: pax[k], plf: ms[k] ? mp[k] / ms[k] * 100 : null}; };
+  }
+  const ppt = (v) => v == null || !isFinite(v) ? '—' : sgn(Math.round(v * 10) / 10) + Math.abs(v).toFixed(1) + ' ppt';
+  const CGRP = {
+    A: {name: 'Demand outpacing capacity', c: 'var(--green)', what: 'Passengers grew faster than seats and PLF rose. Points to strong demand and room for more flights.'},
+    B: {name: 'Capacity outpacing demand', c: 'var(--orange)', what: 'Seats grew faster than passengers and PLF fell. The new seats are not yet filled; demand-generation could help absorb them.'},
+    C: {name: 'Fewer seats, demand holding up', c: 'var(--s3)', what: 'Seats were cut but PLF rose or stayed high. Flights run full, which may make a case for restoring seats.'},
+    D: {name: 'Weakening demand', c: 'var(--red)', what: 'Passengers and PLF both fell, often with seats flat or up. Worth watching for softer demand.'},
+    E: {name: 'Stable / balanced', c: 'var(--ic-gray)', what: 'Seats and passengers moved together and PLF held steady.'},
+  };
+  const OTHER_AIR = /^other airlines?$/i;
+  function classify(x, tot) {
+    if (OTHER_AIR.test(String(x.a).trim())) return 'O';
+    if (!x.seatsP && x.seats) return 'N';
+    if (x.seatsP && !x.seats) return 'X';
+    if (!x.seats || x.seats / tot < 0.002 || x.cg == null || x.pg == null) return 'S';
+    const c = x.cg, p = x.pg, t = x.ppt == null ? 0 : x.ppt, g = p - c;
+    if (c < -2 && (t > 0.5 || (x.plf >= 80 && t >= -0.5))) return 'C';
+    if (p < -2 && t < -0.5) return 'D';
+    if (g > 2 && t > 0.5) return 'A';
+    if (g < -2 && t < -0.5 && c > 2) return 'B';
+    return 'E';
+  }
+  function obsOf(x) {
+    const c = pct(x.cg), p = pct(x.pg), t = ppt(x.ppt);
+    switch (x.g) {
+      case 'A': return `Passengers ${p} against seats ${c}, PLF ${t}. Demand is running ahead of seats; possible room to grow capacity.`;
+      case 'B': return `Seats ${c} but passengers ${p}, PLF ${t}. Added seats are not yet filled; may benefit from demand support.`;
+      case 'C': return `Seats ${c}, yet PLF ${lfs(x.plf)} (${t}). Flights stay full; a possible case for restoring seats.`;
+      case 'D': return `Passengers ${p} and PLF ${t}${x.cg >= -2 ? (x.cg > 2 ? ` while seats grew ${c}` : ' with seats steady') : ` as seats fell ${c}`}. Watch for weaker demand.`;
+      case 'E': return `Seats ${c} and passengers ${p} moved together; PLF steady (${t}).`;
+      case 'N': return 'Started flying since the comparison period.';
+      case 'X': return 'No seats in this period; flew in the comparison period.';
+      case 'O': return 'Many small airlines grouped as one line in the files; not assessed.';
+      default: return 'Too small to assess reliably (under 0.2% of seats).';
+    }
+  }
+  const gBadge = (g) => CGRP[g] ? `<span class="gb" style="--gc:${CGRP[g].c}" title="${esc(CGRP[g].name)}"><i>${g}</i>${esc(CGRP[g].name)}</span>` : `<span class="gb" style="--gc:var(--muted)"><i>–</i>${esc({N: 'New', X: 'Stopped', O: 'Grouped', S: 'Small'}[g] || '')}</span>`;
+  const capName = (a) => OTHER_AIR.test(String(a).trim()) ? 'Other airlines (grouped)' : nice(a);
+  function capStats() {
+    const f = S.f, w = win(f), D = S.D;
+    const base = D.recs.filter((r) => match(r, f, true));
+    const M = capCmp(base, w);
+    const air = [...groupBy(base, 'a')].map(([a, rs]) => Object.assign({a, rs}, capCmp(rs, w))).filter((x) => x.seats || x.seatsP || x.pax || x.paxP);
+    air.forEach((x) => {
+      x.share = M.seats ? x.seats / M.seats * 100 : 0; x.g = classify(x, M.seats); x.obs = obsOf(x);
+      let best = '', bv = -1; for (const [co, rs] of groupBy(x.rs, 'co')) { const v = capAgg(rs, w.s, w.e).seats; if (v > bv) { bv = v; best = co; } } x.mainCo = best;
+    });
+    air.sort((a, b) => b.seats - a.seats || b.seatsP - a.seatsP);
+    const cos = [...groupBy(base, 'co')].map(([co, rs]) => Object.assign({co}, capCmp(rs, w))).filter((x) => x.seats).sort((a, b) => b.seats - a.seats);
+    return {w, base, M, air, cos};
+  }
+  S.capGrp = 'all'; S.capSort = {k: 'seats', d: -1}; S.capAll = false; S.capAir = ''; S.anomAll = false;
+
+  function renderCapTab(anim) {
+    const f = S.f, D = S.D;
+    lensSync();
+    const C = capStats(), {w, M, air, cos} = C;
+    const scope = f.country ? nice(f.country) : f.region;
+    $('#alPeriod').innerHTML = periodText(w) + (scope ? ` · <b>${esc(scope)}</b> only` : '');
+    const cap = D.cap, cmp = w.r12 ? 'vs previous 12M' : 'vs ' + w.cname;
+    $('#capBanner').hidden = !!cap && cap.last >= w.e;
+    $('#capBannerT').textContent = !cap ? 'No capacity file yet. Seats are worked out as passengers ÷ load factor from the traffic file (same result where load factor is filled in). Add the capacity file for full seat coverage.' : `The capacity file ends ${mlabY(cap.last)}, before this period ends, so seats are incomplete. Pick an earlier period.`;
+    $('#btnCapBanner').hidden = !!cap;
+    // 1. Overview
+    countUp($('#ckSeats'), M.seats, short);
+    $('#ckSeatsS').innerHTML = pill(pct(M.cg), tone(M.cg)) + `<span>${esc(cmp)} · ${esc(short(M.seatsP))}</span>`;
+    countUp($('#ckPax'), M.pax, short);
+    $('#ckPaxS').innerHTML = pill(pct(M.pg), tone(M.pg)) + `<span>${esc(cmp)} · ${esc(short(M.paxP))}</span>`;
+    countUp($('#ckPlf'), M.plf, lfs);
+    $('#ckPlfS').innerHTML = pill(ppt(M.ppt), tone(M.ppt, 0.3)) + `<span>was ${esc(lfs(M.plfP))}</span>`;
+    const both = air.filter((x) => x.seats && x.seatsP && x.g !== 'O');
+    const up = both.filter((x) => x.cg > 0).length, dn = both.filter((x) => x.cg < 0).length;
+    const pu = both.filter((x) => x.ppt != null && x.ppt > 0.5).length, pdn = both.filter((x) => x.ppt != null && x.ppt < -0.5).length;
+    const pfl = both.filter((x) => x.ppt != null).length - pu - pdn;
+    const vs = (a, b) => `<span style="color:var(--green)">${a}</span> <span style="color:var(--muted);font-weight:500;font-size:.6em">vs</span> <span style="color:var(--red)">${b}</span>`;
+    $('#ckUp').innerHTML = vs(up, dn);
+    $('#ckUpS').innerHTML = `<span>of ${both.length} airlines flying in both periods</span>`;
+    $('#ckPl').innerHTML = vs(pu, pdn);
+    $('#ckPlS').innerHTML = `<span>by over 0.5 ppt · ${pfl} about the same</span>`;
+    const gap = M.pg != null && M.cg != null ? M.pg - M.cg : null;
+    const st = gap == null ? null : gap > 1 ? ['Demand is outpacing capacity', 'var(--green)'] : gap < -1 ? ['Capacity is outpacing demand', 'var(--orange)'] : ['Demand is keeping pace with capacity', 'var(--blue)'];
+    $('#capAssess').style.setProperty('--ac', st ? st[1] : 'var(--blue)');
+    $('#capAssess').innerHTML = st ? `<b class="h">${st[0]}</b><p>Seats ${esc(pct(M.cg))} and passengers ${esc(pct(M.pg))} ${esc(cmp)}, so weighted PLF moved ${esc(ppt(M.ppt))} to ${esc(lfs(M.plf))}. ${up} airlines added seats and ${dn} cut them; PLF rose at ${pu} and fell at ${pdn}.</p>` : '<p>Not enough data in this period to compare.</p>';
+    // 2. Quadrant
+    const qpts = air.filter((x) => 'ABCDE'.includes(x.g)).slice(0, 30);
+    $('#quadLegend').innerHTML = `<span><i class="dotc" style="background:var(--green)"></i>PLF up</span><span><i class="dotc" style="background:var(--red)"></i>PLF down</span><span><i class="dotc" style="background:var(--ic-gray)"></i>Within ±0.5 ppt</span><span>${qpts.length} biggest airlines</span>`;
+    mount($('#quadChart'), (a) => drawQuad($('#quadChart'), qpts, a));
+    // 3. Capacity vs demand lists
+    const grp = air.filter((x) => 'ABCDE'.includes(x.g));
+    const cats = [
+      {t: 'Demand growing faster than seats', c: 'var(--green)', f: (x) => x.pg - x.cg > 2, m: 'More of each flight is being filled. Can signal strong demand or cautious seat growth; worth asking whether more capacity would be welcome.'},
+      {t: 'Seats growing faster than demand', c: 'var(--orange)', f: (x) => x.pg - x.cg < -2 && x.cg > 0, m: 'New seats are arriving faster than passengers. Common while new routes build up; a lasting gap can put pressure on fares or the route.'},
+      {t: 'Seats and demand both shrinking', c: 'var(--red)', f: (x) => x.cg < -2 && x.pg < -2, m: 'The airline is pulling back and passengers fall with it. Worth checking whether demand dropped first or followed the cut.'},
+      {t: 'Fewer seats, demand holding up', c: 'var(--s3)', f: (x) => x.g === 'C', m: 'The cut looks like a supply choice (fleet, aircraft, network) rather than weak demand. A possible case to restore seats.'},
+      {t: 'Balanced', c: 'var(--ic-gray)', f: (x) => Math.abs(x.pg - x.cg) <= 2, m: 'Seats and passengers moving together, PLF steady.'},
+    ];
+    $('#cvList').innerHTML = cats.map((k) => {
+      const list = grp.filter(k.f);
+      const names = list.slice(0, 5).map((x) => `${esc(capName(x.a))} <span style="color:var(--muted)">(${esc(pct(x.cg))} seats, ${esc(pct(x.pg))} pax)</span>`).join(' · ');
+      return `<div class="cv-row"><div class="t"><span style="display:flex;align-items:center;gap:8px"><i class="rg-dot" style="background:${k.c}"></i>${esc(k.t)}</span>${pill(list.length + (list.length === 1 ? ' airline' : ' airlines'))}</div>` +
+        `<div class="n">${names || '<span style="color:var(--muted)">None in this period</span>'}${list.length > 5 ? ` <span style="color:var(--muted)">+${list.length - 5} more</span>` : ''}</div><div class="m">${esc(k.m)}</div></div>`;
+    }).join('');
+    // 4. Table
+    renderAirTable(air);
+    // Trend
+    const opts = air.filter((x) => x.seats > 0).slice(0, 80);
+    if (S.capAir && !air.some((x) => x.a === S.capAir)) S.capAir = '';
+    const sel = $('#trAir');
+    sel.innerHTML = `<option value="">All airlines${scope ? ' · ' + esc(scope) : ''}</option>` + opts.map((x) => `<option value="${esc(x.a)}">${esc(capName(x.a))}</option>`).join('');
+    sel.value = S.capAir;
+    renderCapTrend(C);
+    // Rankings
+    renderRanks(air);
+    // Anomalies, PD, summary, notes
+    const anoms = findAnoms(C);
+    renderAnoms(anoms);
+    renderPD(C, anoms);
+    renderExec(C, anoms, {up, dn, pu, pdn, st, cmp});
+    renderNotes(C);
+    renderRouteDetail(anim);
+  }
+
+  function renderAirTable(air) {
+    const gs = ['A', 'B', 'C', 'D', 'E'];
+    const cnt = (g) => g === 'all' ? air.length : g === 'other' ? air.filter((x) => !gs.includes(x.g)).length : air.filter((x) => x.g === g).length;
+    $('#grpChips').innerHTML = [['all', 'All', 'var(--blue)'], ...gs.map((g) => [g, CGRP[g].name, CGRP[g].c]), ['other', 'Not grouped', 'var(--muted)']]
+      .map(([g, l, c]) => `<button type="button" class="tap" data-g="${g}" aria-pressed="${S.capGrp === g}" style="--gc:${c}"><i>${g === 'all' ? '∑' : g === 'other' ? '–' : g}</i>${esc(l)} <small>${cnt(g)}</small></button>`).join('');
+    let rows = air.filter((x) => S.capGrp === 'all' || (S.capGrp === 'other' ? !gs.includes(x.g) : x.g === S.capGrp));
+    const k = S.capSort.k, d = S.capSort.d;
+    const val = (x) => k === 'name' ? capName(x.a) : k === 'g' ? (gs.indexOf(x.g) + 1 || 9) : x[k];
+    rows = rows.slice().sort((a, b) => { const va = val(a), vb = val(b); if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1; return (typeof va === 'string' ? va.localeCompare(vb) : va - vb) * d; });
+    const total = rows.length, LIM = 40;
+    if (!S.capAll) rows = rows.slice(0, LIM);
+    const more = total > LIM ? `<button type="button" class="txt-btn tap" data-more style="font-size:calc(14px * var(--fs));margin-top:6px">${S.capAll ? 'Show fewer' : `Show all ${total} airlines`}</button>` : '';
+    const sc = (v, t = 0.05) => `style="color:var(${v == null || Math.abs(v) < t ? '--muted' : v > 0 ? '--green' : '--red'})"`;
+    if (matchMedia('(min-width: 900px)').matches) {
+      const sb = (key, l) => `<button type="button" data-sort="${key}"${k === key ? ` aria-sort="${d > 0 ? 'ascending' : 'descending'}"` : ''}>${l}${k === key ? ic(d > 0 ? 'up' : 'chevd') : ''}</button>`;
+      const th2 = (k1, l1, k2, l2, cls) => `<th class="${cls || ''}">${sb(k1, l1)}${k2 ? `<span class="sep">·</span>${sb(k2, l2)}` : ''}</th>`;
+      const body = rows.map((x, i) => {
+        const sel = x.a === S.capAir ? ' sel' : '';
+        return `<tr class="mr${sel}" data-air="${esc(x.a)}" data-k="${esc(x.a)}" style="--i:${i}">` +
+          `<td><span class="who">${avatar(x.a).replace('class="av"', 'class="av sm"')}${esc(capName(x.a))}</span></td>` +
+          `<td style="text-align:left">${gBadge(x.g)}</td>` +
+          `<td title="${x.share.toFixed(1)}% of seats"><b>${esc(short(x.seats))}</b><small class="c" ${sc(x.cg)}>${esc(pct(x.cg))}</small></td>` +
+          `<td><b>${esc(lfs(x.plf))}</b><small class="c" ${sc(x.ppt, 0.3)}>${esc(ppt(x.ppt))}</small></td>` +
+          `<td><b>${esc(short(x.pax))}</b><small class="c" ${sc(x.pg)}>${esc(pct(x.pg))}</small></td></tr>` +
+          `<tr class="or${sel}" data-air="${esc(x.a)}" data-k="${esc(x.a)}#o" style="--i:${i}"><td colspan="5">${esc(x.obs)}</td></tr>`;
+      }).join('');
+      flipList($('#airTbl'), `<table class="ctbl atbl atbl2"><thead><tr>${th2('name', 'Airline', null, null, 'l')}${th2('g', 'Group', null, null, 'l')}${th2('seats', 'Seats', 'cg', 'YoY')}${th2('plf', 'PLF', 'ppt', 'change')}${th2('pax', 'Passengers', 'pg', 'YoY')}</tr></thead><tbody>${body}</tbody></table>${more}`);
+    } else {
+      flipList($('#airTbl'), rows.map((x, i) => `<button type="button" class="arow tap${x.a === S.capAir ? ' sel' : ''}" data-air="${esc(x.a)}" data-k="${esc(x.a)}" style="--i:${i}">` +
+        `<span class="top"><span class="who">${avatar(x.a).replace('class="av"', 'class="av sm"')}<span class="n">${esc(capName(x.a))}</span></span>${gBadge(x.g)}</span>` +
+        `<span class="nums"><span><small>Seats</small><b>${esc(short(x.seats))}</b> <span ${sc(x.cg)}>${esc(pct(x.cg))}</span></span><span><small>PLF</small><b>${esc(lfs(x.plf))}</b> <span ${sc(x.ppt, 0.3)}>${esc(ppt(x.ppt))}</span></span><span><small>Passengers</small><b>${esc(short(x.pax))}</b> <span ${sc(x.pg)}>${esc(pct(x.pg))}</span></span></span>` +
+        `<p class="obs">${esc(x.obs)}</p></button>`).join('') + more);
+    }
+  }
+
+  function drawQuad(el, pts0, animate) {
+    el.innerHTML = '';
+    const P = pts0.filter((x) => x.cg != null && x.pg != null);
+    if (!P.length) { emptyMsg(el, 'Not enough airlines with seats in both periods.'); return; }
+    const k0 = fsK(), W = Math.max(280, el.clientWidth || 600), H = Math.min(640, Math.max(Math.round(360 * k0 * dk()), Math.floor(el.clientHeight)));
+    const m = {l: Math.round(46 * k0), r: 14, t: 12, b: Math.round(38 * k0)};
+    const all = P.flatMap((x) => [x.cg, x.pg]).sort((a, b) => a - b);
+    let lo = Math.min(-10, d3.quantile(all, 0.07)), hi = Math.max(10, d3.quantile(all, 0.93));
+    const pad = (hi - lo) * 0.1; lo -= pad; hi += pad;
+    const cl = (v) => Math.max(lo, Math.min(hi, v));
+    const x = d3.scaleLinear().domain([lo, hi]).nice().range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([lo, hi]).nice().range([H - m.b, m.t]);
+    const rS = d3.scaleSqrt().domain([0, d3.max(P, (d) => d.seats)]).range([4, Math.max(14, Math.min(34, W / 18))]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Seat growth against passenger growth by airline: ' + P.slice(0, 12).map((d) => `${capName(d.a)} seats ${pct(d.cg)}, passengers ${pct(d.pg)}`).join('; '));
+    const xt = x.ticks(Math.max(3, Math.floor((W - m.l) / (70 * k0)))), yt = y.ticks(6);
+    svg.append('g').selectAll('line').data(xt).join('line').attr('x1', (t) => x(t)).attr('x2', (t) => x(t)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', (t) => t === 0 ? 'var(--ref)' : 'var(--grid)');
+    svg.append('g').selectAll('line').data(yt).join('line').attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).attr('x1', m.l).attr('x2', W - m.r).style('stroke', (t) => t === 0 ? 'var(--ref)' : 'var(--grid)');
+    svg.append('g').selectAll('text').data(xt).join('text').attr('x', (t) => x(t)).attr('y', H - m.b + 15 * k0).attr('text-anchor', 'middle').text((t) => t + '%');
+    svg.append('g').selectAll('text').data(yt).join('text').attr('x', m.l - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => t + '%');
+    svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 4).attr('text-anchor', 'middle').style('font-weight', 600).text('Seat growth →');
+    svg.append('text').attr('transform', `translate(${12 * k0},${(m.t + H - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').style('font-weight', 600).text('Passenger growth →');
+    const d0 = Math.max(x.domain()[0], y.domain()[0]), d1 = Math.min(x.domain()[1], y.domain()[1]);
+    svg.append('line').attr('x1', x(d0)).attr('y1', y(d0)).attr('x2', x(d1)).attr('y2', y(d1)).style('stroke', 'var(--fg)').style('opacity', 0.45).style('stroke-dasharray', '6 5');
+    svg.append('text').attr('x', x(d1) - 4).attr('y', y(d1) + 14 * k0).attr('text-anchor', 'end').style('fill', 'var(--fg2)').text('Same growth');
+    const corner = (tx, ax, ay, anc) => svg.append('text').attr('x', ax).attr('y', ay).attr('text-anchor', anc).style('fill', 'var(--muted)').style('font-weight', 600).text(tx);
+    if (W > 420) {
+      corner('Seats down, passengers up', x.range()[0] + 6, m.t + 14 * k0, 'start');
+      corner('Seats up, passengers down', x.range()[1] - 6, H - m.b - 8, 'end');
+      corner('Both shrinking', x.range()[0] + 6, H - m.b - 8, 'start');
+    }
+    const col = (d) => d.ppt == null || Math.abs(d.ppt) < 0.5 ? 'var(--ic-gray)' : d.ppt > 0 ? 'var(--green)' : 'var(--red)';
+    const op = (d) => d.ppt == null ? 0.4 : 0.32 + Math.min(0.45, Math.abs(d.ppt) / 12);
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.style.opacity = '0'; el.append(tip);
+    const big = new Set(P.slice(0, 12).map((d) => d.a));
+    const g = svg.append('g').selectAll('g').data([...P].sort((a, b) => b.seats - a.seats)).join('g')
+      .attr('transform', (d) => `translate(${x(cl(d.cg))},${y(cl(d.pg))})`).style('cursor', 'pointer')
+      .on('click', (ev, d) => pickCapAir(d.a))
+      .on('pointerenter pointermove', (ev, d) => {
+        const off = d.cg !== cl(d.cg) || d.pg !== cl(d.pg);
+        tip.innerHTML = `<b>${esc(capName(d.a))}</b><div>Seats <strong>${esc(short(d.seats))}</strong> (${esc(pct(d.cg))})</div><div>Passengers <strong>${esc(short(d.pax))}</strong> (${esc(pct(d.pg))})</div><div>PLF <strong>${esc(lfs(d.plf))}</strong> (${esc(ppt(d.ppt))})</div>${off ? '<div style="color:var(--muted)">Off the chart edge, shown at the border</div>' : ''}`;
+        tip.style.opacity = '1';
+        const [px, py] = d3.pointer(ev, el), tw = tip.offsetWidth;
+        let left = px + 14; if (left + tw > W) left = px - tw - 14;
+        tip.style.left = Math.max(0, left) + 'px'; tip.style.top = Math.max(0, py - 10) + 'px';
+      })
+      .on('pointerleave', () => { tip.style.opacity = '0'; });
+    const c = g.append('circle').style('fill', col).style('fill-opacity', op).style('stroke', col)
+      .style('stroke-width', (d) => d.a === S.capAir ? 3 : 1.3).style('stroke-opacity', 0.95);
+    if (animate === true && S.anim) c.attr('r', 0).transition().delay((d, i) => 100 + i * 25).duration(600).ease(d3.easeBackOut.overshoot(1.4)).attr('r', (d) => rS(d.seats));
+    else c.attr('r', (d) => rS(d.seats));
+    g.filter((d) => big.has(d.a) || d.a === S.capAir).append('text').attr('x', (d) => rS(d.seats) >= 13 * k0 ? 0 : rS(d.seats) + 3).attr('dy', '0.34em')
+      .attr('text-anchor', (d) => rS(d.seats) >= 13 * k0 ? 'middle' : 'start').style('font-weight', 700).style('fill', 'var(--fg)').style('pointer-events', 'none').text((d) => codeOf(d.a));
+  }
+
+  function renderCapTrend(C) {
+    const D = S.D, L = C.w.e, i0 = L - 23;
+    const rs = S.capAir ? C.base.filter((r) => r.a === S.capAir) : C.base;
+    const ser = monthSeries(rs, i0 - 13, L);
+    const rows = []; for (let i = i0; i <= L; i++) { const a = ser(i), b = ser(i - 12); rows.push({i, seats: a.seats, seatsP: b.seats, plf: a.plf, plfP: b.plf, pax: a.pax, paxP: b.pax}); }
+    $('#trLegend').innerHTML = `<span><i style="background:var(--s1)"></i>Seats</span><span><i style="background:var(--s1);opacity:.25"></i>Seats a year before</span><span><i style="background:var(--s2)"></i>PLF</span><span><i class="dash"></i>PLF a year before</span>`;
+    mount($('#trChart'), (a) => drawCapTrend($('#trChart'), rows, a));
+    const a = ser(L), b = ser(L - 1), a0 = ser(L - 12), b0 = ser(L - 13);
+    const who = S.capAir ? capName(S.capAir) : 'All airlines';
+    if (a.plf != null && b.plf != null && a0.plf != null && b0.plf != null) {
+      const mm = a.plf - b.plf, mm0 = a0.plf - b0.plf;
+      const seasonal = Math.abs(mm - mm0) <= 2;
+      $('#trNote').innerHTML = `<b>${esc(who)}</b>, ${esc(mlabY(L))}: PLF ${esc(lfs(a.plf))}, ${esc(ppt(mm))} on ${esc(mlab(L - 1))}. A year before the same step was ${esc(ppt(mm0))}, so ${seasonal ? 'this looks like the usual season.' : 'this is more than the usual seasonal move.'}`;
+    } else $('#trNote').textContent = '';
+  }
+  function drawCapTrend(el, rows, animate) {
+    el.innerHTML = '';
+    if (!rows.some((r) => r.seats)) { emptyMsg(el, 'No seats in these months.'); return; }
+    const k0 = fsK(), W = Math.max(280, el.clientWidth || 600), H = Math.min(520, Math.max(Math.round(260 * k0 * dk()), Math.floor(el.clientHeight)));
+    const m = {l: Math.round(46 * k0), r: Math.round(42 * k0), t: 12, b: Math.round(24 * k0)};
+    const x = d3.scaleBand().domain(rows.map((r) => r.i)).range([m.l, W - m.r]).padding(0.18);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.seats, r.seatsP)) * 1.06]).nice().range([H - m.b, m.t]);
+    const pl = rows.flatMap((r) => [r.plf, r.plfP]).filter((v) => v != null);
+    const y2 = d3.scaleLinear().domain(pl.length ? [Math.max(0, d3.min(pl) - 6), Math.min(110, d3.max(pl) + 4)] : [0, 100]).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Seats and PLF by month for the last 24 months');
+    svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--grid)');
+    svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x', m.l - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text(tick);
+    svg.append('g').selectAll('text').data(y2.ticks(4)).join('text').attr('x', W - m.r + 6).attr('y', (t) => y2(t)).attr('dy', '0.32em').style('fill', 'var(--s2)').text((t) => t + '%');
+    const bw = x.bandwidth(), draw = animate === true && S.anim;
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(${x(r.i)},0)`);
+    const grow = (sel, key) => { const fy = (r) => y(r[key] || 0), fh = (r) => y(0) - y(r[key] || 0); if (draw) sel.attr('y', y(0)).attr('height', 0).transition().delay((r, i) => i * 25).duration(600).ease(d3.easeCubicOut).attr('y', fy).attr('height', fh); else sel.attr('y', fy).attr('height', fh); };
+    grow(g.append('rect').attr('width', bw).attr('rx', Math.min(4, bw / 4)).style('fill', 'var(--s1)').style('opacity', 0.2), 'seatsP');
+    grow(g.append('rect').attr('x', bw * 0.18).attr('width', bw * 0.64).attr('rx', Math.min(3, bw / 5)).style('fill', 'var(--s1)').style('opacity', 0.85), 'seats');
+    const cx = (r) => x(r.i) + bw / 2;
+    const ln = (k) => d3.line().defined((r) => r[k] != null).x(cx).y((r) => y2(r[k])).curve(d3.curveMonotoneX);
+    svg.append('path').attr('d', ln('plfP')(rows)).style('fill', 'none').style('stroke', 'var(--muted)').style('stroke-width', 1.6).style('stroke-dasharray', '5 4');
+    const p = svg.append('path').attr('d', ln('plf')(rows)).style('fill', 'none').style('stroke', 'var(--s2)').style('stroke-width', 2.6).style('stroke-linecap', 'round');
+    if (draw) { const len = p.node().getTotalLength(); p.attr('stroke-dasharray', len + ' ' + len).attr('stroke-dashoffset', len).transition().delay(300).duration(900).attr('stroke-dashoffset', 0).on('end', () => p.attr('stroke-dasharray', null)); }
+    svg.append('g').selectAll('circle').data(rows.filter((r) => r.plf != null)).join('circle').attr('cx', cx).attr('cy', (r) => y2(r.plf)).attr('r', 2.6).style('fill', 'var(--s2)');
+    const step = Math.ceil(rows.length / Math.max(4, Math.floor((W - m.l - m.r) / (46 * k0))));
+    const shown = rows.filter((r, k) => k % step === 0);
+    svg.append('g').selectAll('text').data(shown).join('text').attr('x', cx).attr('y', H - 6).attr('text-anchor', 'middle').text((r, k) => k === 0 || Math.floor(r.i / 12) !== Math.floor(shown[k - 1].i / 12) ? mlabY(r.i) : mlab(r.i));
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.style.opacity = '0'; el.append(tip);
+    g.append('rect').attr('x', -bw * 0.09).attr('width', bw * 1.18).attr('y', 0).attr('height', H).style('fill', 'transparent')
+      .on('pointerenter pointermove pointerdown', (ev, r) => {
+        const sg = r.seatsP ? (r.seats / r.seatsP - 1) * 100 : null;
+        tip.innerHTML = `<b>${esc(mlab(r.i) + ' ' + Math.floor(r.i / 12))}</b><div>Seats <strong>${esc(f0(r.seats))}</strong> (${esc(pct(sg))} on a year before)</div><div>PLF <strong>${esc(lfs(r.plf))}</strong> (${esc(ppt(r.plf != null && r.plfP != null ? r.plf - r.plfP : null))})</div><div>Passengers <strong>${esc(f0(r.pax))}</strong></div>`;
+        tip.style.opacity = '1';
+        const [px] = d3.pointer(ev, el), tw = tip.offsetWidth;
+        let left = px + 14; if (left + tw > W) left = px - tw - 14;
+        tip.style.left = Math.max(0, left) + 'px'; tip.style.top = m.t + 'px';
+      })
+      .on('pointerleave pointercancel', () => { tip.style.opacity = '0'; });
+  }
+
+  function renderRanks(air) {
+    const el = air.filter((x) => x.share >= 0.5 && x.seatsP && x.g !== 'O');
+    const lists = [
+      ['Most seats', (x) => x.seats, (x) => short(x.seats), (x) => pct(x.cg) + ' YoY', 'var(--s1)', false],
+      ['Fastest seat growth', (x) => x.cg, (x) => pct(x.cg), (x) => short(x.seats) + ' seats', 'var(--s1)', true],
+      ['Fastest passenger growth', (x) => x.pg, (x) => pct(x.pg), (x) => short(x.pax) + ' pax', 'var(--s3)', true],
+      ['Highest PLF', (x) => x.plf, (x) => lfs(x.plf), (x) => ppt(x.ppt), 'var(--s2)', false],
+      ['Biggest PLF gain', (x) => x.ppt, (x) => ppt(x.ppt), (x) => 'now ' + lfs(x.plf), 'var(--green)', true, (x) => x.ppt > 0],
+      ['Biggest PLF drop', (x) => -x.ppt, (x) => ppt(x.ppt), (x) => 'now ' + lfs(x.plf), 'var(--red)', true, (x) => x.ppt < 0],
+    ];
+    $('#rankGrid').innerHTML = el.length ? lists.map(([t, key, vf, sf, c, signed, keep]) => {
+      const rows = el.filter((x) => key(x) != null && (!keep || keep(x))).sort((a, b) => key(b) - key(a)).slice(0, 5);
+      const mx = d3.max(rows, (x) => Math.abs(key(x))) || 1;
+      return `<div class="rank"><h3>${esc(t)}</h3>${rows.map((x) => `<div class="rr">${avatar(x.a).replace('class="av"', 'class="av sm"')}<span class="nm">${esc(capName(x.a))}</span><span><b>${esc(vf(x))}</b> <small>${esc(sf(x))}</small></span><span class="bar"><i style="--w:${(Math.abs(key(x)) / mx * 100).toFixed(1)}%;--bc:${signed && key(x) < 0 && t !== 'Biggest PLF drop' ? 'var(--red)' : c}"></i></span></div>`).join('') || '<p class="foot-note">None in this period.</p>'}</div>`;
+    }).join('') : '<p class="foot-note">No airline has 0.5% of seats in both periods.</p>';
+  }
+
+  function findAnoms(C) {
+    const D = S.D, L = C.w.e, out = [];
+    const ser12 = monthSeries(C.base, L - 11, L); let tot12 = 0; for (let i = L - 11; i <= L; i++) tot12 += ser12(i).seats;
+    for (const [a, rs] of groupBy(C.base, 'a')) {
+      if (OTHER_AIR.test(String(a).trim())) continue;
+      const s = monthSeries(rs, L - 25, L);
+      let my = 0; for (let i = L - 11; i <= L; i++) my += s(i).seats;
+      if (!tot12 || my / tot12 < 0.003) continue;
+      const nm = capName(a), cur = s(L), py = s(L - 12), pm = s(L - 1), pmy = s(L - 13);
+      const add = (tag, title, text) => out.push({a, nm, tag, title, text, size: my});
+      if (Math.max(cur.seats, py.seats) >= 15000 && py.seats && cur.seats) {
+        const ch = (cur.seats / py.seats - 1) * 100;
+        if (Math.abs(ch) >= 30) add('info', `${nm}: seats ${ch > 0 ? 'up' : 'down'} sharply`, `${mlabY(L)} seats ${short(cur.seats)}, ${pct(ch)} on ${mlabY(L - 12)} (${short(py.seats)}).`);
+      } else if (!py.seats && cur.seats >= 15000) add('info', `${nm}: new seats`, `${short(cur.seats)} seats in ${mlabY(L)}, none a year before.`);
+      if (cur.plf != null && py.plf != null && Math.abs(cur.plf - py.plf) >= 6) {
+        const dd = cur.plf - py.plf;
+        add(dd > 0 ? 'good' : 'watch', `${nm}: PLF ${dd > 0 ? 'jump' : 'drop'}`, `${mlabY(L)} PLF ${lfs(cur.plf)}, ${ppt(dd)} on the same month a year before.`);
+      }
+      if (cur.plf != null && pm.plf != null && py.plf != null && pmy.plf != null) {
+        const mm = cur.plf - pm.plf, mm0 = py.plf - pmy.plf;
+        if (Math.abs(mm) >= 6) {
+          if (Math.abs(mm - mm0) <= 3) add('seas', `${nm}: seasonal PLF swing`, `PLF ${ppt(mm)} on ${mlab(L - 1)}, about the same as a year before (${ppt(mm0)}). Likely the usual season.`);
+          else add(mm > 0 ? 'good' : 'watch', `${nm}: PLF moved more than usual`, `PLF ${ppt(mm)} on ${mlab(L - 1)}; a year before the same step was ${ppt(mm0)}.`);
+        }
+      }
+      let s3 = 0, s3p = 0, p3 = 0, p3p = 0; for (let i = L - 2; i <= L; i++) { s3 += s(i).seats; s3p += s(i - 12).seats; p3 += s(i).pax; p3p += s(i - 12).pax; }
+      if (s3p && p3p) { const sg = (s3 / s3p - 1) * 100, pg = (p3 / p3p - 1) * 100; if (sg >= 10 && pg <= sg - 8) add('watch', `${nm}: seats added, passengers lagging`, `Last 3 months seats ${pct(sg)}, passengers ${pct(pg)} on a year before.`); }
+      let upN = 0, dnN = 0, seen = 0; for (let k = 0; k < 6; k++) { const q = s(L - k), q0 = s(L - k - 12); if (q.plf == null || q0.plf == null) continue; seen++; const dd = q.plf - q0.plf; if (dd > 0.5) upN++; else if (dd < -0.5) dnN++; }
+      if (seen >= 5 && upN >= 5) add('good', `${nm}: steady PLF improvement`, `PLF above a year before in ${upN} of the last ${seen} months.`);
+      if (seen >= 5 && dnN >= 5) add('watch', `${nm}: steady PLF decline`, `PLF below a year before in ${dnN} of the last ${seen} months.`);
+    }
+    if (hasCap()) {
+      let over = 0, noPax = 0;
+      for (const r of C.base) { if (r.i < C.w.s || r.i > C.w.e) continue; if (r.seats > 0 && r.pax / r.seats > 1.02) over++; if (r.seats > 0 && !r.pax) noPax++; }
+      if (over) out.push({a: '', nm: '', tag: 'data', title: 'More passengers than seats', text: `${over} route-months in this period carry more passengers than seats (PLF over 100%). Check those rows; ones above 150% are left out of PLF.`, size: 0});
+      if (noPax) out.push({a: '', nm: '', tag: 'data', title: 'Seats with no passengers', text: `${noPax} route-months have seats but no passengers in the traffic file. Their seats count in totals but not in PLF.`, size: 0});
+    }
+    const ord = {watch: 0, good: 1, info: 2, data: 3, seas: 4};
+    return out.sort((p, q) => ord[p.tag] - ord[q.tag] || q.size - p.size);
+  }
+  const TAGN = {watch: 'Watch', good: 'Good sign', info: 'Big change', data: 'Data check', seas: 'Seasonal'};
+  function mergeAnoms(list) {
+    const out = [], by = new Map();
+    for (const x of list) {
+      if (!x.a) { out.push({a: '', nm: x.title, tags: [x.tag], lines: [x.text], size: 0, tag: x.tag}); continue; }
+      let m = by.get(x.a);
+      if (!m) { m = {a: x.a, nm: x.nm, tags: [], lines: [], size: x.size, tag: x.tag}; by.set(x.a, m); out.push(m); }
+      if (!m.tags.includes(x.tag)) m.tags.push(x.tag);
+      m.lines.push(x.title.replace(x.nm + ': ', '').replace(/^./, (c) => c.toUpperCase()) + '. ' + x.text);
+    }
+    return out;
+  }
+  function renderAnoms(list0) {
+    const list = mergeAnoms(list0);
+    $('#anomSub').textContent = `Latest month ${mlabY(win(S.f).e)}, checked against the same month a year before, so normal seasonal swings are labelled as such. Airlines with 0.3% of seats or more.`;
+    const LIM = 10, rows = S.anomAll ? list : list.slice(0, LIM);
+    $('#anomList').innerHTML = (rows.map((x) => `<div class="anom">${x.a ? avatar(x.a).replace('class="av"', 'class="av sm"') : `<span class="av geo sm" aria-hidden="true">${ic('help')}</span>`}<span class="tx"><b>${esc(x.nm)} ${x.tags.map((t) => `<span class="tag ${t}">${TAGN[t]}</span>`).join(' ')}</b>${x.lines.map((l) => `<span>${esc(l)}</span>`).join('')}</span></div>`).join('') || '<p class="foot-note">Nothing unusual in the latest month.</p>') +
+      (list.length > LIM ? `<button type="button" class="txt-btn tap" data-anom-more style="font-size:calc(14px * var(--fs))">${S.anomAll ? 'Show fewer' : `Show all ${list.length}`}</button>` : '');
+  }
+  function renderPD(C, anoms) {
+    const {air, cos} = C;
+    const by = (g) => air.filter((x) => x.g === g);
+    const A = by('A'), B = by('B').sort((a, b) => (b.seats - b.seatsP) - (a.seats - a.seatsP)), Cg = by('C'), Dg = by('D');
+    const an = (x) => `<b>${esc(capName(x.a))}</b>`;
+    const mk = (x) => `<b>${esc(nice(x.co))}</b>`;
+    const growMk = cos.filter((x) => x.pg != null && x.cg != null && x.pg - x.cg > 2 && x.plf >= 75 && x.seats >= 0.005 * C.M.seats).slice(0, 3);
+    const strongMk = cos.filter((x) => x.plf != null && (x.plf >= 85 || (x.ppt >= 1.5 && x.cg <= 2)) && x.seats >= 0.005 * C.M.seats).slice(0, 4);
+    const weakMk = cos.filter((x) => x.pg != null && x.pg < -2 && x.ppt != null && x.ppt < -0.5 && x.seats >= 0.005 * C.M.seats).slice(0, 4);
+    const names = (arr) => arr.map((x) => esc(capName(x.a))).join(', ');
+    const mkts = (arr) => [...new Set(arr.map((x) => x.mainCo))].slice(0, 3).map((c) => esc(nice(c))).join(', ');
+    const secs = [
+      ['Room to grow demand', 'chart', 'var(--green)', [...A.slice(0, 4).map((x) => `${an(x)}: passengers ${esc(pct(x.pg))} vs seats ${esc(pct(x.cg))}, PLF ${esc(lfs(x.plf))}.`), ...growMk.map((x) => `${mk(x)} market: passengers ${esc(pct(x.pg))} vs seats ${esc(pct(x.cg))}, PLF ${esc(lfs(x.plf))}.`)]],
+      ['Adding seats that may need demand support', 'plane', 'var(--orange)', B.slice(0, 5).map((x) => `${an(x)}: +${esc(short(x.seats - x.seatsP))} seats (${esc(pct(x.cg))}), passengers ${esc(pct(x.pg))}, PLF ${esc(lfs(x.plf))} (${esc(ppt(x.ppt))}). Main market ${esc(nice(x.mainCo))}.`)],
+      ['Demand strong for the seats on offer', 'gauge', 'var(--s3)', [...Cg.slice(0, 3).map((x) => `${an(x)}: seats ${esc(pct(x.cg))} yet PLF ${esc(lfs(x.plf))} (${esc(ppt(x.ppt))}).`), ...strongMk.map((x) => `${mk(x)} market: PLF ${esc(lfs(x.plf))} (${esc(ppt(x.ppt))}), seats ${esc(pct(x.cg))}.`)]],
+      ['Worth monitoring', 'help', 'var(--red)', [...Dg.slice(0, 4).map((x) => `${an(x)}: passengers ${esc(pct(x.pg))}, PLF ${esc(ppt(x.ppt))}, seats ${esc(pct(x.cg))}.`), ...weakMk.map((x) => `${mk(x)} market: passengers ${esc(pct(x.pg))}, PLF ${esc(ppt(x.ppt))}.`), ...anoms.filter((x) => x.tag === 'watch').slice(0, 2).map((x) => `${esc(x.title)}. ${esc(x.text)}`)]],
+      ['Ideas for engagement', 'spark', 'var(--blue)', [
+        (A.length || Cg.length) && `<b>Airlines:</b> talk with ${names([...A, ...Cg].sort((a, b) => b.seats - a.seats).slice(0, 3))} about adding or restoring seats where flights run full.`,
+        B.length && `<b>Tourism partners and travel trade:</b> campaigns in ${mkts(B)} could help fill new seats from ${names(B.slice(0, 3))}.`,
+        (Dg.length || weakMk.length) && `<b>Travel trade:</b> check booking trends and stimulus options for ${Dg.length ? mkts(Dg) : weakMk.map((x) => esc(nice(x.co))).join(', ')}.`,
+        'Treat these as leads to check with airlines and partners; the figures show patterns, not their causes.',
+      ].filter(Boolean)],
+    ];
+    $('#pdList').innerHTML = secs.map(([t, icn, c, items]) => `<div class="pd-sec" style="--pc:${c}"><h3>${ic(icn)}${esc(t)}</h3>${items.length ? `<ul>${items.map((li) => `<li>${li}</li>`).join('')}</ul>` : '<p class="foot-note">Nothing stands out in this period.</p>'}</div>`).join('');
+  }
+  function renderExec(C, anoms, o) {
+    const {M, air} = C;
+    const chg = air.filter((x) => x.seats && x.seatsP && x.g !== 'O').sort((a, b) => Math.abs(b.seats - b.seatsP) - Math.abs(a.seats - a.seatsP)).slice(0, 2);
+    const strong = air.filter((x) => x.g === 'A' || x.g === 'C').slice(0, 3), press = air.filter((x) => x.g === 'D' || x.g === 'B').slice(0, 3);
+    const one = (x) => `<b>${esc(capName(x.a))}</b> (seats ${esc(pct(x.cg))}, passengers ${esc(pct(x.pg))}, PLF ${esc(ppt(x.ppt))})`;
+    const picks = [];
+    const firstOf = (g) => air.find((x) => x.g === g);
+    const a0 = firstOf('A'), b0 = air.filter((x) => x.g === 'B').sort((a, b) => (b.seats - b.seatsP) - (a.seats - a.seatsP))[0], d0 = firstOf('D'), c0 = firstOf('C');
+    if (a0) picks.push(`<li><span class="tag good">Opportunity</span> ${one(a0)}: demand running ahead of seats; scope to grow capacity.</li>`);
+    if (b0) picks.push(`<li><span class="tag watch">Risk</span> ${one(b0)}: new seats not yet filled; candidate for demand-generation support.</li>`);
+    if (d0) picks.push(`<li><span class="tag watch">Risk</span> ${one(d0)}: passengers and PLF both down; monitor demand.</li>`);
+    if (picks.length < 3 && c0) picks.push(`<li><span class="tag good">Opportunity</span> ${one(c0)}: flights full after seat cuts; case to restore seats.</li>`);
+    anoms.filter((x) => x.tag === 'watch').forEach((x) => { if (picks.length < 3) picks.push(`<li><span class="tag watch">Watch</span> <b>${esc(x.title)}</b>. ${esc(x.text)}</li>`); });
+    const q = (t, a) => `<li><span class="q">${t}</span>${a}</li>`;
+    $('#execList').innerHTML = [
+      q('What is happening to overall capacity?', `Seats ${esc(short(M.seats))} (${esc(pct(M.cg))}) ${esc(o.cmp)}. ${o.up} airlines added seats and ${o.dn} cut them.${chg.length ? ' Biggest moves: ' + chg.map((x) => `${esc(capName(x.a))} ${esc(sshort(x.seats - x.seatsP))}`).join(', ') + '.' : ''}`),
+      q('What is happening to passenger demand?', `Passengers ${esc(short(M.pax))} (${esc(pct(M.pg))}), actual counts from the traffic file. Weighted PLF ${esc(lfs(M.plf))} (${esc(ppt(M.ppt))}).`),
+      q('Is demand keeping pace with capacity?', o.st ? `${esc(o.st[0])}: passengers ${esc(pct(M.pg))} against seats ${esc(pct(M.cg))}. PLF rose at ${o.pu} airlines and fell at ${o.pdn}.` : 'Not enough data to say.'),
+      q('Strongest performers, and who is under pressure?', `Strongest: ${strong.length ? strong.map(one).join('; ') : 'none stand out'}. Under pressure: ${press.length ? press.map(one).join('; ') : 'none stand out'}.`),
+      q('Top 3 for Passenger Development to watch', picks.length ? `<ul class="top3">${picks.slice(0, 3).join('')}</ul>` : 'Nothing stands out in this period.'),
+    ].join('');
+  }
+  function renderNotes(C) {
+    const D = S.D, cap = D.cap, w = C.w;
+    // Do the two files agree? Compare capacity seats with passengers ÷ load factor on the same route-months.
+    let mis = '';
+    if (cap) {
+      let sc = 0, si = 0; const diff = new Set();
+      for (const r of C.base) { if (r.i < w.s || r.i > w.e || !(r.seats > 0) || !okLf(r)) continue; const imp = r.pax / r.lf; sc += r.seats; si += imp; if (Math.abs(r.seats - imp) > 1) diff.add(capKey(r.a, r.co, r.ci)); }
+      const gapS = si ? (sc / si - 1) * 100 : 0, tl = totalAgg(w.s, w.e).lf;
+      if (Math.abs(gapS) >= 1) mis = `<b>Seats and load factor do not fully agree.</b> On ${diff.size} routes, the ${cap.combined ? 'capacity columns have' : 'capacity file has'} ${gapS > 0 ? 'more' : 'fewer'} seats than passengers ÷ load factor implies (${pct(gapS)} overall in this period). PLF here follows the load factor (${lfs(C.M.plf)}); working it out from these seats instead would give ${lfs(C.M.plf != null && gapS ? C.M.plf / (1 + gapS / 100) : null)}. Seat totals and seat growth use the capacity figures. Year-on-year changes are like for like either way.`;
+    }
+    const n = [
+      `Traffic file: ${esc(D.name)}, ${esc(mlabY(D.first))} to ${esc(mlabY(D.last))}.`,
+      D.partial ? (S.inclPartial ? `${esc(mlab(D.partial.i))} ${Math.floor(D.partial.i / 12)} is included, but looks incomplete (passengers ${D.partial.vsYear.toFixed(0)}% of the same month a year before).` : `${esc(mlab(D.partial.i))} ${Math.floor(D.partial.i / 12)} looks incomplete (passengers ${D.partial.vsYear.toFixed(0)}% of the same month a year before, ${D.partial.vsPrev.toFixed(0)}% of the month before), so it is left out. Settings › File can include it.`) : '',
+      D.targets.none ? 'This file has no targets (no Instructions tab), so the Overview tab shows traffic without targets.' : '',
+      cap ? (cap.combined ? `Seats come from the “${esc(cap.label || 'capacity')}” columns in the same file, ${esc(mlabY(cap.first))} to ${esc(mlabY(cap.last))}, ${cap.routes.toLocaleString()} routes.` : `Capacity file: ${esc(cap.name)}, ${esc(mlabY(cap.first))} to ${esc(mlabY(cap.last))}, ${cap.routes.toLocaleString()} routes.`) : 'No capacity file: seats are worked out as passengers ÷ load factor from the traffic file. Route-months without a load factor have no seats.',
+      mis,
+      'Passengers are actual counts from the traffic file, not estimates.',
+      'PLF is the load factor (with transit) from the traffic data, weighted by each route\'s passengers ÷ load factor, not a simple average of airline PLFs. Load factors above 150% are treated as bad data and left out. Seats (capacity) are shown separately from the capacity figures.',
+      'PLF changes are in percentage points (ppt); seat and passenger changes are in %.',
+      `Both periods use the same months: ${esc(w.r12 ? w.range + ' vs ' + w.crange : w.mo ? w.name + ' vs ' + w.cname : w.name + ' ' + w.range + ' vs the same months of ' + w.cname)}.`,
+      cap && cap.beyond ? `${cap.beyond.toLocaleString()} seat route-months fall after ${esc(mlabY(D.last))}, the last month used. They are left out so seats and passengers cover the same months.` : '',
+      cap && cap.extra ? `${cap.extra.toLocaleString()} capacity route-months have no matching traffic row; their seats count in seat totals but not in PLF.` : '',
+      cap && cap.multi ? `${cap.multi} multi-stop flights show identical seats on two cities, so an airline's seat total counts those seats twice. The traffic file's load factors follow the same rule, so PLF is consistent.` : '',
+      'Groups: A, passengers grow over 2 points faster than seats with PLF up over 0.5 ppt. B, seats grow over 2 points faster than passengers, seats up, PLF down over 0.5 ppt. C, seats down over 2% with PLF up, or still 80%+. D, passengers down over 2% with PLF down over 0.5 ppt. E, everything else. Airlines under 0.2% of seats, new or stopped airlines, and the grouped "Other airlines" line are not grouped.',
+      'These are patterns in the data, not causes. Seasonal checks compare each month with the same month a year before.',
+    ].filter(Boolean);
+    $('#noteList').innerHTML = n.map((t) => `<li>${t}</li>`).join('');
+  }
+  function pickCapAir(a) {
+    S.capAir = S.capAir === a ? '' : a;
+    haptic();
+    renderTab('morph');
+    if (S.capAir) toast('Showing ' + capName(a));
+  }
+  $('#grpChips').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (!b) return; S.capGrp = b.dataset.g; S.capAll = false; haptic(); MODE = 'morph'; try { renderAirTable(capStats().air); } finally { MODE = false; } });
+  $('#airTbl').addEventListener('click', (e) => {
+    const sb = e.target.closest('[data-sort]');
+    if (sb) { const k = sb.dataset.sort; S.capSort = S.capSort.k === k ? {k, d: -S.capSort.d} : {k, d: k === 'name' || k === 'g' ? 1 : -1}; MODE = 'morph'; try { renderAirTable(capStats().air); } finally { MODE = false; } return; }
+    if (e.target.closest('[data-more]')) { S.capAll = !S.capAll; renderAirTable(capStats().air); return; }
+    const r = e.target.closest('[data-air]'); if (r) { pickCapAir(r.dataset.air); setTimeout(() => scrollToCard('trendCapCard'), 50); }
+  });
+  $('#trAir').addEventListener('change', (e) => { S.capAir = e.target.value; renderTab('morph'); });
+  $('#anomList').addEventListener('click', (e) => { if (e.target.closest('[data-anom-more]')) { S.anomAll = !S.anomAll; renderAnoms(findAnoms(capStats())); } });
+  try { matchMedia('(min-width: 900px)').addEventListener('change', () => { if (S.D && S.tab === 'airlines') renderAirTable(capStats().air); }); } catch (e) { /* old browsers */ }
+
+  const RENDER = {overview: renderOverview, airlines: renderCapTab};
   function fitPass() {
     $$('#tab-' + S.tab + ' .g2 > .card > .chart, #tab-' + S.tab + ' .stack > .card > .chart').forEach((el) => {
       const svg = el.querySelector(':scope > svg');
@@ -2191,8 +3137,8 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
 
   // ---------- Section tabs (jump to a part of the page) ----------
   const SECTIONS = {
-    overview: [['heroCard', 'Targets'], ['yearsCard', 'Across the years'], ['ctCard', 'Countries'], ['perfHead', 'Changi now'], ['ovTrendCard', 'By month'], ['geoCard', 'Regions']],
-    airlines: [['lfGeoCard', 'Country & city'], ['airCard', 'By airline'], ['cityCard', 'One city'], ['cityYearCard', 'By year'], ['cityTrendCard', 'Last 24 months'], ['netYearCard', 'Network by year']],
+    overview: [['heroCard', 'Targets'], ['yearsCard', 'Across the years'], ['rgCard', 'Regions'], ['monCard', 'By month'], ['perfHead', 'Changi now']],
+    airlines: [['capHead', 'Overview'], ['quadCard', 'Seats vs passengers'], ['tblCard', 'Airlines'], ['trendCapCard', 'Trends'], ['anomCard', 'Alerts'], ['pdCard', 'For PD'], ['execCard', 'Summary'], ['routeHead', 'Route detail'], ['cityCard', 'One city'], ['netYearCard', 'Network by year']],
   };
   let spyLock = 0;
   const topOffset = () => $('#topbar').getBoundingClientRect().bottom + 10;
@@ -2201,7 +3147,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       (SECTIONS[t] || []).map(([id, l], k) => `<button type="button" class="tap" data-sec="${id}" aria-current="${k === 0}">${esc(l)}</button>`).join('');
     requestAnimationFrame(() => setActiveSec((SECTIONS[t] || [[null]])[0][0], true));
   }
-  const SEC_EL = {perfHead: 'ovKpis'};
+  const SEC_EL = {perfHead: 'ovKpis', capHead: 'capKpis'};
   let lastSec = null;
   function setActiveSec(id, instant, pulse) {
     const nav = $('#secNav'), th = $('#secThumb');
@@ -2300,7 +3246,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     $$('#fBasis button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === f.basis)));
     placeThumb($('#fBasis'));
     lensSync();
-    $('#fYear').disabled = f.lens === 'r12'; $('#fCmp').disabled = f.lens === 'r12';
+    $('#fYear').disabled = f.lens === 'r12' || f.lens === 'mo'; $('#fCmp').disabled = f.lens === 'r12' || f.lens === 'mo';
     const {ys, minY} = yearRange(f.basis);
     fillSelect($('#fYear'), ys.map((y) => [y, yname(f.basis, y)]), f.year);
     const cs = []; for (let y = f.year - 1; y >= minY; y--) cs.push([y, yname(f.basis, y)]);
@@ -2316,12 +3262,14 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   $$('#fBasis button').forEach((b) => b.addEventListener('click', () => { if (S.f.basis !== b.dataset.v) setF({basis: b.dataset.v}); }));
   $('#fYear').addEventListener('change', (e) => { const y = +e.target.value; setF({year: y, cmp: y - 1}); });
   $('#fCmp').addEventListener('change', (e) => setF({cmp: +e.target.value}));
-  const LENS_MSG = {cy: 'Showing calendar year to date', fy: 'Showing financial year to date', r12: 'Showing the last 12 months'};
+  const LENS_MSG = {cy: 'Showing calendar year to date', fy: 'Showing financial year to date', r12: 'Showing the last 12 months', mo: 'Showing one month'};
+  ['#monSel', '#fMon'].forEach((id) => $(id).addEventListener('change', (e) => { const v = +e.target.value; setF({lens: 'mo', mon: v}, 'Showing ' + mlab(v) + ' ' + Math.floor(v / 12)); }));
   $$('.seg.lens').forEach((sg) => $$('button', sg).forEach((b) => b.addEventListener('click', () => {
     const v = b.dataset.v;
     if (S.f.lens === v) return;
     const patch = {lens: v};
-    if (v !== 'r12') { const basis = v === 'cy' ? 'CY' : 'FY', {maxY} = yearRange(basis); Object.assign(patch, {basis, year: maxY, cmp: maxY - 1}); }
+    if (v === 'mo') patch.mon = S.f.mon != null ? S.f.mon : S.D.last;
+    if (v === 'cy' || v === 'fy') { const basis = v === 'cy' ? 'CY' : 'FY', {maxY} = yearRange(basis); Object.assign(patch, {basis, year: maxY, cmp: maxY - 1}); }
     setF(patch, LENS_MSG[v]);
   })));
   $('#fRegion').addEventListener('change', (e) => setF({region: e.target.value, country: ''}));
@@ -2344,26 +3292,33 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const on = S.f.airline === a;
     setF({airline: on ? '' : a}, on ? 'Showing all airlines' : 'Showing ' + nice(a) + ' only');
   };
-  $('#geoList').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-toggle]'); if (!b) return;
-    const k = b.dataset.toggle;
-    if (S.open.has(k)) S.open.delete(k); else S.open.add(k);
-    haptic();
-    MODE = 'morph'; try { renderGeo(win(S.f), totalAgg(win(S.f).s, win(S.f).e).pax); } finally { MODE = false; }
-  });
   $('#ctList').addEventListener('click', (e) => {
     const b = e.target.closest('[data-country]'); if (!b) return;
-    const key = b.dataset.country.toUpperCase(), names = [key, ...(ALIAS[key] || [])];
-    const r = S.D.recs.find((x) => names.includes(x.co)); if (!r) return;
-    S.open.add(r.co);
-    setF({region: r.rg, country: r.co}, 'Showing ' + nice(r.co));
-    setTimeout(() => $('#geoCard').scrollIntoView({behavior: S.anim ? 'smooth' : 'auto', block: 'start'}), 60);
+    const r = S.D.recs.find((x) => x.co === b.dataset.country); if (!r) return;
+    haptic();
+    S.rg = r.rg;
+    MODE = 'morph'; try { renderRegions(); } finally { MODE = false; }
+    scrollToCard('rgCard');
   });
+  $('#rgList').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rg]'); if (!b || !b.dataset.rg) return;
+    haptic(); S.rg = b.dataset.rg;
+    MODE = 'morph'; try { renderRegions(); } finally { MODE = false; }
+  });
+  $('#rgBack').addEventListener('click', () => { haptic(); S.rg = ''; MODE = 'morph'; try { renderRegions(); } finally { MODE = false; } });
   const goCity = (v) => {
     setF({focus: v});
     setTimeout(() => $('#cityCard').scrollIntoView({behavior: S.anim ? 'smooth' : 'auto', block: 'start'}), 60);
   };
-  $('#lfGeoList').addEventListener('click', (e) => { const b = e.target.closest('[data-city]'); if (b) goCity(b.dataset.city); });
+  const reRoute = () => { haptic(); MODE = 'morph'; try { renderRouteDetail('morph'); } finally { MODE = false; } };
+  $('#lfGeoList').addEventListener('click', (e) => {
+    const co = e.target.closest('[data-lfco]');
+    if (co) { const k = co.dataset.lfco; if (S.lfOpen.has(k)) S.lfOpen.delete(k); else S.lfOpen.add(k); reRoute(); return; }
+    if (e.target.closest('[data-lfall]')) { S.lfAll = !S.lfAll; reRoute(); return; }
+    const b = e.target.closest('[data-city]'); if (b) goCity(b.dataset.city);
+  });
+  $('#dbMore').addEventListener('click', () => { S.dbAll = !S.dbAll; reRoute(); });
+  $('#netMore').addEventListener('click', () => { S.netAll = !S.netAll; reRoute(); });
   $('#cityChips').addEventListener('click', (e) => { const b = e.target.closest('[data-city]'); if (b) setF({focus: b.dataset.city}); });
   $('#ctLegend').addEventListener('click', (e) => {
     const b = e.target.closest('[data-series]'); if (!b) return;
@@ -2418,7 +3373,12 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     syncFs();
     const c = store.get('crp.file');
     $('#btnForget').hidden = !c;
-    $('#fileMeta').textContent = S.D ? `${S.D.name} · ${S.D.recs.length.toLocaleString()} route-months · ${mlabY(S.D.first)} to ${mlabY(S.D.last)}` : 'No file loaded';
+    $('#btnCapSetL').textContent = S.cap ? 'Change capacity file' : 'Add capacity file';
+    $('#btnCapDel').hidden = !S.cap;
+    const pt = S.D && S.D.partial;
+    $('#partRow').hidden = !pt;
+    if (pt) { $('#partLbl').textContent = `Include ${mlab(pt.i)} ${Math.floor(pt.i / 12)} (looks incomplete)`; $('#partSw').checked = !!S.inclPartial; }
+    $('#fileMeta').textContent = (S.D ? `${S.D.name} · ${S.D.recs.filter((r) => !r.capOnly).length.toLocaleString()} route-months · ${mlabY(S.D.first)} to ${mlabY(S.D.last)}` : 'No file loaded') + (S.cap ? ` · Capacity: ${S.cap.name}` : '');
   }
   $$('#apSeg button').forEach((b) => b.addEventListener('click', () => {
     S.ap = b.dataset.v; applyLook(); saveSettings(); syncSettings(); haptic();
@@ -2519,16 +3479,14 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   function cacheFile(name) {
     const D = S.D;
     const t = JSON.parse(JSON.stringify(D.targets));
-    const ok = store.set('crp.file', {v: 1, name, at: Date.now(), recs: D.recs.map((r) => [r.a, r.co, r.ci, r.i, r.pax, r.lf]), total: [...D.total], totalLf: [...D.totalLf], hasGrand: D.hasGrand, targets: t});
+    const ok = store.set('crp.file', {v: 1, name, at: Date.now(), recs: D.recs.filter((r) => !r.capOnly).map((r) => [r.a, r.co, r.ci, r.i, r.pax, r.lf]), total: [...D.total], totalLf: [...D.totalLf], hasGrand: D.hasGrand, targets: t});
     if (!ok) store.del('crp.file');
   }
   function fromCache(c) {
     const recs = c.recs.map(([a, co, ci, i, pax, lf]) => ({a, co, ci, rg: regionOf(co), i, pax, lf}));
     const total = new Map(c.total), totalLf = new Map(c.totalLf || []);
-    let last = 0, first = Infinity;
-    for (const [i, v] of total) if (v > 0) { last = Math.max(last, i); first = Math.min(first, i); }
     const t = c.targets; t.bands.forEach((b) => { if (b.min == null) b.min = -Infinity; });
-    buildState({recs, total, totalLf, last, first, hasGrand: c.hasGrand}, t, c.name);
+    buildState(Object.assign({recs, total, totalLf, hasGrand: c.hasGrand}, monthSpan(total)), t, c.name);
   }
   async function enterDashboard(msg) {
     S.view = 'dash';
@@ -2543,31 +3501,69 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     setTab(startTab);
     if (msg) toast(msg);
   }
-  function loadBuffer(buf, name) {
-    if (!window.XLSX) throw new Error('The Excel reader did not load. Check your internet connection and reload the page.');
-    const wb = XLSX.read(buf, {type: 'array'});
-    const parsed = parseRoutes(wb);
-    const targets = parseTargets(wb);
+  function loadParsed(parsed, targets, name, sepCap) {
     buildState(parsed, targets, name);
+    if (sepCap) S.cap = sepCap;
+    else if (parsed.capRows) { S.cap = {name, rows: parsed.capRows, first: parsed.capFirst, last: parsed.capLast, combined: true, label: parsed.capLabel}; cacheCap(S.cap); }
+    applyCapacity(S.D, S.cap);
     cacheFile(name);
     updateLast();
   }
-  async function handleFile(file) {
-    if (!file) return;
-    if (!/\.(xlsx|xls)$/i.test(file.name)) { upState('idle', 'That is not an Excel file. Choose a file ending in .xlsx.'); return; }
-    if (S.view === 'dash') { showUpload(); }
-    upState('busy');
+  function loadWb(wb, name, sepCap) { loadParsed(parseRoutes(wb), parseTargets(wb), name, sepCap); }
+  function loadBuffer(buf, name) {
+    if (!window.XLSX) throw new Error('The Excel reader did not load. Check your internet connection and reload the page.');
+    loadWb(XLSX.read(buf, {type: 'array'}), name);
+  }
+  // Capacity file is kept in this browser on its own, so it pairs with the next traffic file too.
+  function cacheCap(cap) {
+    if (!cap) { store.del('crp.cap'); return; }
+    if (!store.set('crp.cap', {v: 1, name: cap.name, at: Date.now(), first: cap.first, last: cap.last, rows: cap.rows, combined: !!cap.combined, label: cap.label || ''})) store.del('crp.cap');
+  }
+  function capFromCache() { const c = store.get('crp.cap'); return c && Array.isArray(c.rows) ? {name: c.name, first: c.first, last: c.last, rows: c.rows, combined: !!c.combined, label: c.label || ''} : null; }
+  S.cap = capFromCache();
+  function syncSlots() {
+    const t = $('#slotT'), c = $('#slotC');
+    t.classList.toggle('ok', !!S.D); $('#slotTn').textContent = S.D ? S.D.name + ' ✓' : 'Needed · .xlsx or .csv';
+    c.classList.toggle('ok', !!S.cap); $('#slotCn').textContent = S.cap ? (S.cap.combined ? 'In the traffic file ✓' : S.cap.name + ' ✓') : 'Optional · or in the same file';
+    $('#btnChooseT').textContent = S.D ? 'Change' : 'Choose'; $('#btnChooseC').textContent = S.cap ? 'Change' : 'Choose';
+  }
+  async function readAny(file) {
+    const buf = await file.arrayBuffer();
+    if (!/\.(xlsx|xls)$/i.test(file.name)) {
+      const rows = splitDelimited(decodeText(buf));
+      return looksTraffic(rows) ? {kind: 'traffic', rows, name: file.name} : {kind: 'cap', cap: Object.assign(parseCapacity(rows), {name: file.name})};
+    }
+    const wb = XLSX.read(buf, {type: 'array'});
+    let t = isTrafficBook(wb);
+    if (t == null) t = !/capac|seat/i.test(file.name);
+    return t ? {kind: 'traffic', wb, name: file.name} : {kind: 'cap', cap: capFromWb(wb, file.name)};
+  }
+  async function handleFiles(list) {
+    const files = [...(list || [])].filter(Boolean);
+    if (!files.length) return;
+    const dash = S.view === 'dash';
+    const fail = (msg) => { if (dash) toast(msg); else upState('idle', msg); };
+    const bad = files.find((f) => !/\.(xlsx|xls|csv|tsv|txt)$/i.test(f.name));
+    if (bad) return fail(`${bad.name} is not an Excel or CSV file.`);
+    if (!window.XLSX) return fail('The Excel reader did not load. Check your internet connection and reload the page.');
+    if (!dash) upState('busy');
     await wait(60);
-    try {
-      const buf = await file.arrayBuffer();
-      loadBuffer(buf, file.name);
-      upState('done');
-      await wait(S.anim ? 750 : 0);
-      upState('idle');
-      enterDashboard('Loaded ' + file.name);
-    } catch (err) {
-      console.error(err);
-      upState('idle', err && err.message ? err.message : 'Could not read this file.');
+    let got = [];
+    try { for (const f of files) got.push(await readAny(f)); }
+    catch (err) { console.error(err); return fail(err && err.message ? err.message : 'Could not read this file.'); }
+    const tr = got.find((g) => g.kind === 'traffic'), cp = got.find((g) => g.kind === 'cap');
+    if (cp) { S.cap = cp.cap; cacheCap(S.cap); }
+    S.inclPartial = false;
+    if (tr) {
+      if (dash) { showUpload(); upState('busy'); }
+      try { if (tr.wb) loadWb(tr.wb, tr.name, cp && cp.cap); else loadParsed(parseRouteRows(tr.rows), parseTargets(null), tr.name, cp && cp.cap); } catch (err) { console.error(err); upState('idle', err && err.message ? err.message : 'Could not read this file.'); syncSlots(); return; }
+      syncSlots();
+      upState('done'); await wait(S.anim ? 750 : 0); upState('idle');
+      enterDashboard('Loaded ' + tr.name + (S.D.cap ? ' with capacity' : ''));
+    } else if (cp) {
+      if (dash && S.D) { applyCapacity(S.D, S.cap); SR.index = null; renderTab('morph'); toast('Capacity added: ' + cp.cap.name); }
+      else { upState('idle'); toast('Capacity file ready. Now choose the traffic file.'); }
+      syncSlots();
     }
   }
   function showUpload() {
@@ -2580,17 +3576,35 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     updateLast();
   }
   $('#btnChoose').addEventListener('click', () => { haptic(); $('#fileInput').value = ''; $('#fileInput').click(); });
-  $('#fileInput').addEventListener('change', (e) => handleFile(e.target.files[0]));
+  $('#btnChooseT').addEventListener('click', () => { haptic(); $('#fileInput').value = ''; $('#fileInput').click(); });
+  const pickCap = () => { haptic(); $('#capInput').value = ''; $('#capInput').click(); };
+  $('#btnChooseC').addEventListener('click', pickCap);
+  $('#btnCapBanner').addEventListener('click', pickCap);
+  $('#btnCapSet').addEventListener('click', () => { closeSheets(); pickCap(); });
+  $('#partSw').addEventListener('change', (e) => {
+    const pt = S.D && S.D.partial; if (!pt) return;
+    S.inclPartial = e.target.checked;
+    S.D.last = S.inclPartial ? pt.i : pt.i - 1;
+    applyCapacity(S.D, S.cap);
+    const {maxY} = yearRange(S.f.basis); if (S.f.lens !== 'r12' && S.f.lens !== 'mo') { S.f.year = maxY; S.f.cmp = maxY - 1; }
+    if (S.f.lens === 'mo') S.f.mon = S.D.last;
+    $('#fileName').innerHTML = `<span class="fn">${esc(S.D.name)} · </span><span class="stamp">Data to ${esc(mlab(S.D.last))} ${Math.floor(S.D.last / 12)}</span>`;
+    SR.index = null;
+    setF({}, S.inclPartial ? `Including ${mlab(pt.i)} ${Math.floor(pt.i / 12)}` : `Leaving out ${mlab(pt.i)} ${Math.floor(pt.i / 12)}`);
+  });
+  $('#btnCapDel').addEventListener('click', () => { S.cap = null; cacheCap(null); if (S.D) { applyCapacity(S.D, null); renderTab('morph'); } syncSettings(); syncSlots(); toast('Capacity file removed'); });
+  $('#fileInput').addEventListener('change', (e) => handleFiles(e.target.files));
+  $('#capInput').addEventListener('change', (e) => handleFiles(e.target.files));
   const dz = $('#dropZone');
   ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('over'); }));
   ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('over'); }));
-  dz.addEventListener('drop', (e) => handleFile(e.dataTransfer.files[0]));
+  dz.addEventListener('drop', (e) => handleFiles(e.dataTransfer.files));
   window.addEventListener('dragover', (e) => e.preventDefault());
-  window.addEventListener('drop', (e) => { e.preventDefault(); if (S.view === 'dash' && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+  window.addEventListener('drop', (e) => { e.preventDefault(); if (S.view === 'dash' && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files); });
   $('#btnLast').addEventListener('click', async () => {
     const c = store.get('crp.file'); if (!c) return;
     haptic();
-    try { fromCache(c); upState('done'); await wait(S.anim ? 600 : 0); upState('idle'); enterDashboard('Opened ' + c.name); }
+    try { fromCache(c); applyCapacity(S.D, S.cap); syncSlots(); upState('done'); await wait(S.anim ? 600 : 0); upState('idle'); enterDashboard('Opened ' + c.name); }
     catch (e) { store.del('crp.file'); updateLast(); upState('idle', 'The saved copy could not be read. Choose the file again.'); }
   });
 
@@ -2602,11 +3616,16 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     {sel: ['#btnHelp'], title: 'Help', text: 'Tap the question mark any time to see this guide again.'},
   ];
   const TOUR_DASH = [
-    {sel: ['#tabbar', '#tabsTop'], title: 'Two views', text: 'Overview: targets and how Changi is doing. Airlines: load factors by country, city and airline.'},
-    {sel: ['#lensTop', '#lensBtn'], title: 'Pick the period', text: 'Calendar YTD (January to now), Financial YTD (April to now) or Rolling 12M. Every section follows it. Targets always use the financial year.'},
+    {sel: ['#tabbar', '#tabsTop'], title: 'Two views', text: 'Overview: targets and how Changi is doing. PLF & Capacity: seats, passenger load factor and passengers by airline, read together, plus route detail.'},
+    {sel: ['#lensTop', '#lensBtn'], title: 'Pick the period', text: 'Calendar YTD (January to now), Financial YTD (April to now), Rolling 12M, or Month (one month on its own, pick which beside the section names). Every section follows it. Targets always use the financial year.'},
     {sel: ['#secNav'], title: 'Jump to a section', text: 'Tap a name to go there; a thin blue outline marks where you are. Copy summary, beside it, copies a short, full or email-ready summary. The picture button on any card copies that card as an image.'},
     {tab: 'overview', sel: ['#heroCard'], title: 'Targets', text: 'Traffic so far against the target to date, and the gap to each level PL 1 to PL 5. Switch to Projected full year for a forecast. The ↗ button on any card opens it bigger.'},
-    {tab: 'overview', sel: ['#geoCard'], title: 'Regions and countries', text: 'Year on year and share of all Changi passengers. Tap a country to see its cities.'},
+    {tab: 'overview', sel: ['#rgCard'], title: 'Share by region', text: 'Each region\'s share of all Changi passengers, with passengers and year on year. Tap a region to see its countries.'},
+    {tab: 'overview', sel: ['#monCard'], title: 'Month by month', text: 'Every month of the year against the same month a year before. Follows the period switch.'},
+    {tab: 'airlines', sel: ['#capKpis'], title: 'Seats, PLF and passengers', text: 'Seats from the capacity file, actual passengers from the traffic file, and weighted PLF, all for the same months. The box below says whether demand is keeping pace.'},
+    {tab: 'airlines', sel: ['#quadCard'], title: 'Seats vs passengers', text: 'Each bubble is an airline. Above the dashed line, passengers grew faster than seats. Tap one to see its monthly trend.'},
+    {tab: 'airlines', sel: ['#tblCard'], title: 'Airline groups', text: 'Every airline is put in a group A to E, with what it suggests. Tap a group to filter, a column to sort.'},
+    {tab: 'airlines', sel: ['#execCard'], title: 'Executive summary', text: 'Five answers for management, plus the top three opportunities or risks for Passenger Development.'},
     {tab: 'airlines', sel: ['#cityCard'], title: 'One city, every airline', text: 'Pick a city to compare its airlines. Status flags who is below the city average and for how long. The black tick is the city average.'},
     {sel: ['#btnSearch'], title: 'Search', text: 'Find any city, country or airline and jump straight to it. On a computer press / to search; Settings lists all keyboard shortcuts.'},
     {sel: ['#btnSettings'], title: 'Settings', text: 'Light, Dark or Auto, Compact or Comfortable, text size, animations, your own airline logos, and open a different file.'},
@@ -2862,9 +3881,9 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     if (!r) return;
     $('#srch').hidden = true;
     if (r.kind === 0) { setTab('airlines'); setF({focus: r.key}, 'Showing ' + r.name); scrollToCard('cityCard'); }
-    else if (r.kind === 1) { setTab('airlines'); setF({airline: r.key}, 'Highlighting ' + r.name); scrollToCard('airCard'); }
-    else if (String(r.key).startsWith('T:')) { setTab('overview'); const d = $('#ctList details.more'); if (d) d.open = true; scrollToCard('ctCard'); }
-    else { const rec = S.D.recs.find((x) => x.co === r.key); setTab('overview'); S.open.add(r.key); setF({region: rec ? rec.rg : '', country: r.key}, 'Showing ' + r.name); scrollToCard('geoCard'); }
+    else if (r.kind === 1) { setTab('airlines'); S.capAir = r.key; setF({airline: r.key}, 'Highlighting ' + r.name); scrollToCard('tblCard'); }
+    else if (String(r.key).startsWith('T:')) { setTab('overview'); $$('#ctList details.more').forEach((d) => { d.open = true; }); scrollToCard('heroCard'); }
+    else { const rec = S.D.recs.find((x) => x.co === r.key); setTab('overview'); S.open.add(r.key); S.rg = rec ? rec.rg : ''; setF({region: rec ? rec.rg : '', country: r.key}, 'Showing ' + r.name); scrollToCard('rgCard'); }
   }
   $('#btnSearch').addEventListener('click', openSearch);
   $('#srchBack').addEventListener('click', closeSearch);
@@ -3098,7 +4117,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       const j0 = Math.min(list.length - 1, Math.max(0, i0 + (k === 'ArrowRight' ? 1 : -1)));
       if (j0 !== i0) { e.preventDefault(); goSection(list[j0][0]); }
     }
-    else if (k === 'c' || k === 'f' || k === 'r') { const b = $('#lensTop [data-v="' + {c: 'cy', f: 'fy', r: 'r12'}[k] + '"]'); if (b) b.click(); }
+    else if (k === 'c' || k === 'f' || k === 'r' || k === 'm') { const b = $('#lensTop [data-v="' + {c: 'cy', f: 'fy', r: 'r12', m: 'mo'}[k] + '"]'); if (b) b.click(); }
     else if (k === 'e') { const c = lastSec && !SEC_EL[lastSec] ? $('#' + lastSec) : null; if (c && c.classList.contains('card')) openExpand(c); }
     else if (k === '?') tourStart();
   });
@@ -3106,7 +4125,8 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   // ---------- Start ----------
   updateLast();
   upState('idle');
-  window.CRP = {loadBuffer: (buf, name) => { loadBuffer(buf, name); enterDashboard(); }, setTab, tourStart, state: S};
+  syncSlots();
+  window.CRP = {loadBuffer: (buf, name, capBuf, capName) => { if (capBuf) S.cap = readCapacity(capBuf, capName); if (/\.(xlsx|xls)$/i.test(name)) loadBuffer(buf, name); else loadParsed(parseRouteRows(splitDelimited(decodeText(buf))), parseTargets(null), name); syncSlots(); enterDashboard(); }, setTab, tourStart, state: S};
 })();
 </script>
 
