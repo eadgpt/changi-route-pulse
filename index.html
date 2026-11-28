@@ -7,7 +7,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Changi Route Pulse</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="app-version" content="v19">
+<meta name="app-version" content="v20">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -725,6 +725,18 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
 .ctbl tr.bad td { background: color-mix(in srgb, var(--red) 6%, transparent); }
 .ctbl .who { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
 .ctbl .lfc { display: flex; align-items: center; gap: 10px; min-width: 190px; }
+.ctbl2 .lfc { min-width: 0; }
+.ctbl2 td { vertical-align: middle; }
+.ctbl2 td small { display: block; color: var(--muted); font-size: calc(12px * var(--fs)); margin-top: 2px; }
+.ctbl2 .who > span { display: grid; gap: 3px; justify-items: start; }
+.ctbl2 .nm2 { white-space: normal; }
+.ctbl2 .status { font-size: calc(11.5px * var(--fs)); padding: 1px 7px; }
+.ctbl2 th:nth-child(2), .ctbl2 td:nth-child(2) { width: 34%; }
+#cityList { min-width: 0; }
+.arow { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; }
+.arow .top { flex-wrap: wrap; min-width: 0; }
+.arow .gb { white-space: normal; }
+.arow .nums > span { min-width: 0; overflow-wrap: anywhere; }
 .ctbl .lfc .lf-track { flex: 1; margin-top: 0; }
 /* quick search */
 .srch { position: fixed; inset: 0; z-index: 75; display: grid; justify-items: center; align-items: start; padding: max(70px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); }
@@ -921,7 +933,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
           <p class="up-err" id="upErr" hidden></p>
           <button type="button" class="btn btn-plain" id="btnLast" hidden><span data-ic="clock"></span><span>Open last file</span><small id="lastName"></small></button>
           <p class="up-note"><span data-ic="lock"></span>The file stays on this device. Nothing is sent anywhere.</p>
-          <p class="up-note" style="margin-top:-6px">Version 19 · 29 Nov 2026</p>
+          <p class="up-note" style="margin-top:-6px">Version 20 · 29 Nov 2026</p>
         </div>
       </div>
     </section>
@@ -1167,7 +1179,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
         <button type="button" class="set-btn danger" id="btnForget" hidden><span class="set-ic" style="background:#ff3b30"><span data-ic="trash"></span></span>Forget saved file</button>
       </div>
       <p class="set-note">Settings and the last file are kept in this browser only.</p>
-      <p class="set-note">Changi Route Pulse <b>v19</b> · 29 Nov 2026</p>
+      <p class="set-note">Changi Route Pulse <b>v20</b> · 29 Nov 2026</p>
     </div>
   </div>
 
@@ -1349,7 +1361,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   const ALIAS = {'KOREA': ['SOUTH KOREA', 'REPUBLIC OF KOREA'], 'VIETNAM': ['VIET NAM'], 'HONG KONG': ['HONG KONG SAR']};
 
   // ---------- State ----------
-  const S = {D: null, f: null, tab: 'overview', ap: 'auto', anim: true, view: 'upload', hidden: new Set(), open: new Set(), rg: '', lfOpen: new Set(), lfAll: false, dbAll: false, netAll: false};
+  const S = {D: null, f: null, tab: 'overview', ap: 'auto', anim: true, view: 'upload', hidden: new Set(), open: new Set(), rg: '', cityAll: false, lfOpen: new Set(), lfAll: false, dbAll: false, netAll: false};
   const st0 = store.get('crp.settings') || {};
   S.ap = ['light', 'dark', 'auto'].includes(st0.ap) ? st0.ap : 'auto';
   S.anim = st0.anim !== false;
@@ -2555,19 +2567,22 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     mount($('#netYears'), () => yearGrid($('#netYears'), defs));
   }
 
+  // v20: five columns that fit the card; small operators folded away behind one tap.
   function cityTable(C, f, avg) {
-    const rows = C.list.map((r, i) => {
+    const big = C.list.filter((r) => r.status !== 'Small operator'), small = C.list.filter((r) => r.status === 'Small operator');
+    const list = S.cityAll ? C.list : big;
+    const rows = list.map((r, i) => {
       const c = r.status === 'Persistent weakness' ? 'var(--red)' : r.status === 'Recent dip' ? 'var(--orange)' : r.status === 'Stronger' ? 'var(--green)' : 'var(--blue)';
+      const gapC = r.gap == null ? '--muted' : r.gap >= 0 ? '--green' : '--red';
       return `<tr class="${r.sc === 'st-bad' ? 'bad' : ''}" data-k="${esc(f.focus + ':' + r.a)}" style="--i:${i}">` +
-        `<td><span class="who">${avatar(r.a).replace('class="av"', 'class="av sm"')}${esc(nice(r.a))}</span></td>` +
-        `<td class="l"><div class="lfc"><div class="lf-track" style="--w:${Math.min(100, r.lf || 0).toFixed(1)}%;--avg:${Math.min(100, avg || 0).toFixed(1)}%;--c:${c};--i:${i}" role="img" aria-label="Load factor ${lfs(r.lf)} against city average ${lfs(avg)}"><i></i><b></b></div><b>${esc(lfs(r.lf))}</b></div></td>` +
-        `<td style="color:var(${r.gap == null ? '--muted' : r.gap >= 0 ? '--green' : '--red'})">${esc(pts(r.gap))}</td>` +
+        `<td><span class="who">${avatar(r.a).replace('class="av"', 'class="av sm"')}<span><span class="nm2">${esc(nice(r.a))}</span><span class="status ${r.sc}">${esc(r.status)}</span></span></span></td>` +
+        `<td class="l"><div class="lfc"><div class="lf-track" style="--w:${Math.min(100, r.lf || 0).toFixed(1)}%;--avg:${Math.min(100, avg || 0).toFixed(1)}%;--c:${c};--i:${i}" role="img" aria-label="Load factor ${lfs(r.lf)} against city average ${lfs(avg)}"><i></i><b></b></div><b>${esc(lfs(r.lf))}</b></div><small style="color:var(${gapC})">${esc(pts(r.gap))} vs city average</small></td>` +
         `<td>${r.pp == null ? '—' : pill(pts(r.pp), tone(r.pp, 0.3))}</td>` +
-        `<td>${r.share.toFixed(1)}%</td><td>${esc(short(r.pax))} ${r.pct == null ? '' : pill(pct(r.pct), tone(r.pct))}</td>` +
-        `<td>${r.seen ? (r.below >= 9 ? '<b>' : '') + r.below + ' of ' + r.seen + (r.below >= 9 ? '</b>' : '') : '—'}</td>` +
-        `<td><span class="status ${r.sc}">${esc(r.status)}</span></td></tr>`;
+        `<td><b>${esc(short(r.pax))}</b> ${r.pct == null ? '' : pill(pct(r.pct), tone(r.pct))}<small>${r.share.toFixed(1)}% of the city</small></td>` +
+        `<td>${r.seen ? (r.below >= 9 ? '<b>' : '') + r.below + ' of ' + r.seen + (r.below >= 9 ? '</b>' : '') : '—'}</td></tr>`;
     }).join('');
-    return `<div class="ctbl-wrap"><table class="ctbl"><thead><tr><th>Airline</th><th class="l">Load factor <small>(tick = city average)</small></th><th>vs city avg</th><th>vs last year</th><th>Share</th><th>Passengers</th><th>Months below avg</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    const more = small.length ? `<button type="button" class="more-btn tap" data-citymore aria-expanded="${!!S.cityAll}">${ic('chev')}${S.cityAll ? 'Hide small operators' : `Show ${small.length} small operator${small.length === 1 ? '' : 's'} (under 2% of the city)`}</button>` : '';
+    return `<table class="ctbl ctbl2"><thead><tr><th>Airline</th><th class="l">Load factor <small>(tick = city average)</small></th><th>vs last year</th><th>Passengers</th><th>Months below average</th></tr></thead><tbody>${rows}</tbody></table>${more}`;
   }
   try { matchMedia('(min-width: 900px)').addEventListener('change', () => { if (S.D && S.tab === 'airlines') renderTab(false); }); } catch (e) { /* old browsers */ }
 
@@ -3318,6 +3333,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const b = e.target.closest('[data-city]'); if (b) goCity(b.dataset.city);
   });
   $('#dbMore').addEventListener('click', () => { S.dbAll = !S.dbAll; reRoute(); });
+  $('#cityList').addEventListener('click', (e) => { if (e.target.closest('[data-citymore]')) { S.cityAll = !S.cityAll; reRoute(); } });
   $('#netMore').addEventListener('click', () => { S.netAll = !S.netAll; reRoute(); });
   $('#cityChips').addEventListener('click', (e) => { const b = e.target.closest('[data-city]'); if (b) setF({focus: b.dataset.city}); });
   $('#ctLegend').addEventListener('click', (e) => {
