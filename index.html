@@ -7,7 +7,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Changi Route Pulse</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="app-version" content="v20">
+<meta name="app-version" content="v23">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -427,7 +427,8 @@ select option { color: var(--fg); background: var(--card); }
 .arow .nums b { font-variant-numeric: tabular-nums; }
 .arow .obs { font-size: calc(13px * var(--fs)); color: var(--fg2); margin: 0; }
 .arow.sel { background: var(--blue-soft); border-radius: 12px; padding-left: 8px; padding-right: 8px; }
-.rank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 20px; }
+.rank-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 24px; }
+@media (max-width: 899px) { .rank-grid { grid-template-columns: minmax(0, 1fr); } }
 .rank h3 { margin: 0 0 6px; font-size: calc(14px * var(--fs)); font-weight: 700; }
 .rank .rr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 4px 0; font-size: calc(13.5px * var(--fs)); }
 .rank .rr .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -733,6 +734,53 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
 .ctbl2 .status { font-size: calc(11.5px * var(--fs)); padding: 1px 7px; }
 .ctbl2 th:nth-child(2), .ctbl2 td:nth-child(2) { width: 34%; }
 #cityList { min-width: 0; }
+/* v21: four views inside the PLF & Capacity tab */
+.csub { display: grid; gap: 16px; min-width: 0; }
+:root.compact .csub { gap: 10px; }
+.capsub { margin: 2px 0 0; min-width: 0; }
+/* v22: switches 30% slimmer; file name never cut off */
+.tabs-top button, .tb-actions .seg.lens button { height: 25px; padding: 0 12px; }
+:root.compact .tabs-top button, :root.compact .tb-actions .seg.lens button { height: 23px; }
+.tabs-top .seg-thumb, .tb-actions .seg.lens .seg-thumb { border-radius: 7px; }
+.tb-sub { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
+.tb-sub .fn, .tb-sub .stamp { display: block; overflow-wrap: anywhere; }
+.tb-title .tb-name { white-space: nowrap; }
+.capsub .sm { display: none; }
+@media (max-width: 560px) { .capsub .lg { display: none; } .capsub .sm { display: inline; } .capsub button { padding: 0 6px; } }
+.capsub button { font-size: calc(14px * var(--fs)); height: 28px; }
+:root.compact .capsub button { height: 24px; font-size: calc(13px * var(--fs)); }
+.sub-intro { margin: 0 4px; }
+.grp-row { display: grid; gap: 5px; width: 100%; text-align: left; padding: 12px 0; border-top: .5px solid var(--sep); border-radius: 0; }
+.grp-row:first-child { border-top: 0; padding-top: 2px; }
+.grp-row > span { display: block; }
+.grp-row .gh { display: flex; align-items: center; gap: 8px; }
+.grp-row .gh .pill { margin-left: auto; }
+.grp-row .gh .chev { width: 16px; height: 16px; color: var(--muted-line); stroke-width: 2.4; }
+.grp-row .gw { font-size: calc(13px * var(--fs)); color: var(--muted); }
+.grp-row .gn { font-size: calc(13.5px * var(--fs)); color: var(--fg2); }
+.grp-row .gn .m, .grp-row .gm .m { color: var(--muted); }
+.grp-row .gm { font-size: calc(13px * var(--fs)); color: var(--fg2); }
+.grp-row .lbl { font-weight: 700; color: var(--fg); margin-right: 4px; }
+.grp-row .gpd { font-size: calc(13px * var(--fs)); color: var(--fg2); padding: 4px 0 4px 10px; border-left: 3px solid var(--gc); background: color-mix(in srgb, var(--gc) 7%, transparent); border-radius: 0 8px 8px 0; }
+.grp-row:hover .gh .chev { color: var(--blue); }
+.dn-fold summary { padding-top: 0; }
+.ap-box { width: min(760px, 100%); }
+.ap-box .pic-head h2 { display: flex; align-items: center; gap: 10px; font-size: calc(19px * var(--fs)); }
+.ap-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ap-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ap-nums > div { background: var(--fill); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; }
+.ap-nums small { font-size: calc(12px * var(--fs)); color: var(--muted); }
+.ap-nums b { font-family: var(--font-d); font-size: calc(22px * var(--fs)); font-variant-numeric: tabular-nums; }
+.ap-obs { margin: 0; font-size: calc(14.5px * var(--fs)); color: var(--fg2); }
+.ap-mk { display: grid; gap: 4px; font-size: calc(13.5px * var(--fs)); }
+.ap-mk h3, .ap-al h3 { margin: 4px 0 2px; font-size: calc(14px * var(--fs)); }
+.ap-mk .r { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; color: var(--fg2); }
+.ap-mk .r b { color: var(--fg); min-width: 110px; }
+.ap-al .anom { padding: 6px 0; }
+.ap-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.ap-btns button { color: var(--blue); font-weight: 600; font-size: calc(14px * var(--fs)); padding: 7px 14px; border-radius: 999px; background: var(--blue-soft); }
+.atbl2 tr.mr td { border-bottom: .5px solid var(--sep); padding-bottom: 9px; }
+.arow .obs { display: none; }
 .arow { grid-template-columns: minmax(0, 1fr); min-width: 0; max-width: 100%; }
 .arow .top { flex-wrap: wrap; min-width: 0; }
 .arow .gb { white-space: normal; }
@@ -862,7 +910,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
 @media (min-width: 900px) {
   .tb-inner { min-height: 60px; }
   .tabs-top { margin: 0 auto; }
-  .tb-title { flex: 0 1 280px; }
+  .tb-title { flex: 0 1 300px; min-width: 170px; }
   .tab-wide { grid-column: 1 / -1; }
   .g2.hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
   .card { padding: 22px; }
@@ -933,7 +981,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
           <p class="up-err" id="upErr" hidden></p>
           <button type="button" class="btn btn-plain" id="btnLast" hidden><span data-ic="clock"></span><span>Open last file</span><small id="lastName"></small></button>
           <p class="up-note"><span data-ic="lock"></span>The file stays on this device. Nothing is sent anywhere.</p>
-          <p class="up-note" style="margin-top:-6px">Version 20 · 29 Nov 2026</p>
+          <p class="up-note" style="margin-top:-6px">Version 23 · 30 Nov 2026</p>
         </div>
       </div>
     </section>
@@ -995,7 +1043,13 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       <div class="sec-head" id="capHead">
         <div class="sec-text"><h2 class="sec-title">Seats, PLF and passengers, read together</h2><p class="period" id="alPeriod"></p></div>
       </div>
+      <div class="seg seg-full capsub" id="capSubSeg" role="tablist" aria-label="Views in this tab"><span class="seg-thumb"></span><button type="button" data-v="sum" aria-pressed="true">Summary</button><button type="button" data-v="air" aria-pressed="false">Airlines</button><button type="button" data-v="trend" aria-pressed="false"><span class="lg">Trends &amp; alerts</span><span class="sm">Trends</span></button><button type="button" data-v="route" aria-pressed="false"><span class="lg">Route detail</span><span class="sm">Routes</span></button></div>
       <div class="cap-banner" id="capBanner" hidden><span id="capBannerT"></span><button type="button" class="tap" id="btnCapBanner">Add capacity file</button></div>
+      <div class="csub" data-sub="sum">
+      <article class="card exec" id="execCard" style="--d:7">
+        <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-indigo)"><span data-ic="doc"></span></span><h2>Executive summary</h2><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+        <ol id="execList"></ol>
+      </article>
       <div class="kpis k5" id="capKpis">
         <div class="kpi" style="--d:0"><div class="kpi-l">Seats (capacity)</div><div class="kpi-v" id="ckSeats">—</div><div class="kpi-s" id="ckSeatsS"></div></div>
         <div class="kpi" style="--d:1"><div class="kpi-l">Passengers <span class="est" id="ckPaxSrc">actual</span></div><div class="kpi-v" id="ckPax">—</div><div class="kpi-s" id="ckPaxS"></div></div>
@@ -1010,16 +1064,24 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
           <div class="legend" id="quadLegend"></div>
           <div class="chart" id="quadChart"></div>
         </article>
-        <article class="card" id="cvCard" style="--d:1">
-          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-teal)"><span data-ic="list"></span></span><h2>Is demand keeping pace with seats?</h2><p>Airlines sorted by how passenger growth compares with seat growth, and what the gap could mean.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
-          <div class="cv-list" id="cvList"></div>
+        <article class="card" id="grpCard" style="--d:1">
+          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-teal)"><span data-ic="list"></span></span><h2>Groups, and what PD can do</h2><p>Every airline sits in one group, based on its seats, passengers and PLF. Tap a group to see its airlines.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+          <div id="grpList"></div>
         </article>
       </div>
+      </div>
+      <div class="csub" data-sub="air" hidden>
       <article class="card" id="tblCard" style="--d:2">
-        <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-blue)"><span data-ic="plane"></span></span><h2>Airline by airline</h2><p>Seats, PLF and passengers side by side, with a group and what it suggests. Tap a group to filter, a column to sort, an airline to see its trend.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+        <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-blue)"><span data-ic="plane"></span></span><h2>Airline by airline</h2><p>Seats, PLF and passengers side by side, with each airline's group. Tap an airline for its full story, a group to filter, a column to sort.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
         <div class="gchips" id="grpChips"></div>
         <div id="airTbl"></div>
       </article>
+        <article class="card" id="rankCard" style="--d:4">
+          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-green)"><span data-ic="list"></span></span><h2>Rankings</h2><p>One row each for seats, passengers and PLF. Airlines with at least 0.5% of seats in the period.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+          <div class="rank-grid" id="rankGrid"></div>
+        </article>
+      </div>
+      <div class="csub" data-sub="trend" hidden>
       <div class="g2">
         <article class="card" id="trendCapCard" style="--d:3">
           <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-pink)"><span data-ic="chart"></span></span><h2>Monthly seats and PLF</h2><p>Last 24 months. Bars are seats, the line is PLF. The faint bars and dashed line are the same month a year before, so seasonal swings stand out from real change.</p></header>
@@ -1028,31 +1090,18 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
           <div class="chart" id="trChart"></div>
           <p class="foot-note" id="trNote"></p>
         </article>
-        <article class="card" id="rankCard" style="--d:4">
-          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-green)"><span data-ic="list"></span></span><h2>Rankings</h2><p>Airlines with at least 0.5% of seats in the period.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
-          <div class="rank-grid" id="rankGrid"></div>
-        </article>
-      </div>
-      <div class="g2">
         <article class="card" id="anomCard" style="--d:5">
           <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-orange)"><span data-ic="help"></span></span><h2>Trends and unusual moves</h2><p id="anomSub">Checked against the same month a year before, so normal seasonal swings are labelled as such.</p></header>
           <div id="anomList"></div>
         </article>
-        <article class="card" id="pdCard" style="--d:6">
-          <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-teal)"><span data-ic="spark"></span></span><h2>What this means for Passenger Development</h2><p>Leads to look into, not conclusions. The data shows patterns, not their causes.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
-          <div id="pdList"></div>
-        </article>
       </div>
-      <article class="card exec" id="execCard" style="--d:7">
-        <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-indigo)"><span data-ic="doc"></span></span><h2>Executive summary</h2><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
-        <ol id="execList"></ol>
-      </article>
       <article class="card dnotes" id="noteCard" style="--d:8">
         <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-gray)"><span data-ic="help"></span></span><h2>Data notes</h2><p>How the numbers are worked out, and what to keep in mind.</p></header>
-        <ul id="noteList"></ul>
+        <details class="more dn-fold"><summary><span data-ic="chev"></span>Show how the numbers are worked out</summary><ul id="noteList"></ul></details>
       </article>
-
-      <h2 class="sub-sec-title" id="routeHead">Route detail</h2>
+      </div>
+      <div class="csub" data-sub="route" hidden>
+      <p class="foot-note sub-intro" id="routeHead">Load factor by country, city and airline, for digging into single routes.</p>
       <div class="g2">
         <article class="card" id="lfGeoCard" style="--d:0">
           <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-teal)"><span data-ic="globe"></span></span><h2>Load factor by country and city</h2><p>How full flights are, and the change on last year. Tap a country to see its cities, a city to compare its airlines.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
@@ -1092,6 +1141,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
         <div class="ygrid-wrap" id="netYears"></div>
         <button type="button" class="more-btn tap" id="netMore" aria-expanded="false" hidden></button>
       </article>
+      </div>
     </section>
   </main>
 
@@ -1179,7 +1229,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
         <button type="button" class="set-btn danger" id="btnForget" hidden><span class="set-ic" style="background:#ff3b30"><span data-ic="trash"></span></span>Forget saved file</button>
       </div>
       <p class="set-note">Settings and the last file are kept in this browser only.</p>
-      <p class="set-note">Changi Route Pulse <b>v20</b> · 29 Nov 2026</p>
+      <p class="set-note">Changi Route Pulse <b>v23</b> · 30 Nov 2026</p>
     </div>
   </div>
 
@@ -1220,6 +1270,15 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     <div class="pic-head"><h2 id="picTitle">Picture of this card</h2><button type="button" class="xbtn" id="picClose" aria-label="Close" data-tip="Close" data-tip-end><span data-ic="x"></span></button></div>
     <p class="pic-note" id="picNote">Copying pictures is blocked in this view. Right-click (or long-press on a phone) the picture to copy or save it.</p>
     <div class="pic-img" id="picImg"></div>
+  </div></div>
+
+  <div class="xmodal" id="airPop" hidden><div class="xm-back" id="apBack"></div><div class="pic-box ap-box" role="dialog" aria-modal="true" aria-labelledby="apTitle">
+    <div class="pic-head"><h2 id="apTitle"></h2><button type="button" class="xbtn" id="apClose" aria-label="Close" data-tip="Close" data-tip-end><span data-ic="x"></span></button></div>
+    <div id="apBody"></div>
+    <div class="legend" id="apLegend"></div>
+    <div class="chart" id="apChart"></div>
+    <p class="foot-note" id="apNote"></p>
+    <div id="apMore"></div>
   </div></div>
 
   <div class="lens-menu" id="lensMenu" role="menu" hidden>
@@ -1371,7 +1430,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   S.dense = st0.layout ? st0.layout === 'compact' : true;
   const dk = () => S.dense ? 0.8 : 1;
   S.heroMode = st0.heroMode === 'proj' ? 'proj' : 'actual';
-  const saveSettings = () => store.set('crp.settings', {ap: S.ap, anim: S.anim, tab: S.tab, fsi: S.fsi, layout: S.dense ? 'compact' : 'roomy', heroMode: S.heroMode});
+  const saveSettings = () => store.set('crp.settings', {ap: S.ap, anim: S.anim, tab: S.tab, fsi: S.fsi, layout: S.dense ? 'compact' : 'roomy', heroMode: S.heroMode, capSub: S.capSub});
   const applyLook = () => {
     document.documentElement.dataset.ap = S.ap;
     document.documentElement.style.setProperty('--fs', String(FS[S.fsi]));
@@ -2756,21 +2815,8 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const qpts = air.filter((x) => 'ABCDE'.includes(x.g)).slice(0, 30);
     $('#quadLegend').innerHTML = `<span><i class="dotc" style="background:var(--green)"></i>PLF up</span><span><i class="dotc" style="background:var(--red)"></i>PLF down</span><span><i class="dotc" style="background:var(--ic-gray)"></i>Within ±0.5 ppt</span><span>${qpts.length} biggest airlines</span>`;
     mount($('#quadChart'), (a) => drawQuad($('#quadChart'), qpts, a));
-    // 3. Capacity vs demand lists
-    const grp = air.filter((x) => 'ABCDE'.includes(x.g));
-    const cats = [
-      {t: 'Demand growing faster than seats', c: 'var(--green)', f: (x) => x.pg - x.cg > 2, m: 'More of each flight is being filled. Can signal strong demand or cautious seat growth; worth asking whether more capacity would be welcome.'},
-      {t: 'Seats growing faster than demand', c: 'var(--orange)', f: (x) => x.pg - x.cg < -2 && x.cg > 0, m: 'New seats are arriving faster than passengers. Common while new routes build up; a lasting gap can put pressure on fares or the route.'},
-      {t: 'Seats and demand both shrinking', c: 'var(--red)', f: (x) => x.cg < -2 && x.pg < -2, m: 'The airline is pulling back and passengers fall with it. Worth checking whether demand dropped first or followed the cut.'},
-      {t: 'Fewer seats, demand holding up', c: 'var(--s3)', f: (x) => x.g === 'C', m: 'The cut looks like a supply choice (fleet, aircraft, network) rather than weak demand. A possible case to restore seats.'},
-      {t: 'Balanced', c: 'var(--ic-gray)', f: (x) => Math.abs(x.pg - x.cg) <= 2, m: 'Seats and passengers moving together, PLF steady.'},
-    ];
-    $('#cvList').innerHTML = cats.map((k) => {
-      const list = grp.filter(k.f);
-      const names = list.slice(0, 5).map((x) => `${esc(capName(x.a))} <span style="color:var(--muted)">(${esc(pct(x.cg))} seats, ${esc(pct(x.pg))} pax)</span>`).join(' · ');
-      return `<div class="cv-row"><div class="t"><span style="display:flex;align-items:center;gap:8px"><i class="rg-dot" style="background:${k.c}"></i>${esc(k.t)}</span>${pill(list.length + (list.length === 1 ? ' airline' : ' airlines'))}</div>` +
-        `<div class="n">${names || '<span style="color:var(--muted)">None in this period</span>'}${list.length > 5 ? ` <span style="color:var(--muted)">+${list.length - 5} more</span>` : ''}</div><div class="m">${esc(k.m)}</div></div>`;
-    }).join('');
+    // 3. Groups, with what PD can do
+    renderGroups(C);
     // 4. Table
     renderAirTable(air);
     // Trend
@@ -2785,10 +2831,10 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     // Anomalies, PD, summary, notes
     const anoms = findAnoms(C);
     renderAnoms(anoms);
-    renderPD(C, anoms);
     renderExec(C, anoms, {up, dn, pu, pdn, st, cmp});
     renderNotes(C);
     renderRouteDetail(anim);
+    setCapSub(S.capSub, true);
   }
 
   function renderAirTable(air) {
@@ -2800,7 +2846,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const k = S.capSort.k, d = S.capSort.d;
     const val = (x) => k === 'name' ? capName(x.a) : k === 'g' ? (gs.indexOf(x.g) + 1 || 9) : x[k];
     rows = rows.slice().sort((a, b) => { const va = val(a), vb = val(b); if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1; return (typeof va === 'string' ? va.localeCompare(vb) : va - vb) * d; });
-    const total = rows.length, LIM = 40;
+    const total = rows.length, LIM = 20;
     if (!S.capAll) rows = rows.slice(0, LIM);
     const more = total > LIM ? `<button type="button" class="txt-btn tap" data-more style="font-size:calc(14px * var(--fs));margin-top:6px">${S.capAll ? 'Show fewer' : `Show all ${total} airlines`}</button>` : '';
     const sc = (v, t = 0.05) => `style="color:var(${v == null || Math.abs(v) < t ? '--muted' : v > 0 ? '--green' : '--red'})"`;
@@ -2815,7 +2861,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
           `<td title="${x.share.toFixed(1)}% of seats"><b>${esc(short(x.seats))}</b><small class="c" ${sc(x.cg)}>${esc(pct(x.cg))}</small></td>` +
           `<td><b>${esc(lfs(x.plf))}</b><small class="c" ${sc(x.ppt, 0.3)}>${esc(ppt(x.ppt))}</small></td>` +
           `<td><b>${esc(short(x.pax))}</b><small class="c" ${sc(x.pg)}>${esc(pct(x.pg))}</small></td></tr>` +
-          `<tr class="or${sel}" data-air="${esc(x.a)}" data-k="${esc(x.a)}#o" style="--i:${i}"><td colspan="5">${esc(x.obs)}</td></tr>`;
+          '';
       }).join('');
       flipList($('#airTbl'), `<table class="ctbl atbl atbl2"><thead><tr>${th2('name', 'Airline', null, null, 'l')}${th2('g', 'Group', null, null, 'l')}${th2('seats', 'Seats', 'cg', 'YoY')}${th2('plf', 'PLF', 'ppt', 'change')}${th2('pax', 'Passengers', 'pg', 'YoY')}</tr></thead><tbody>${body}</tbody></table>${more}`);
     } else {
@@ -2863,7 +2909,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const big = new Set(P.slice(0, 12).map((d) => d.a));
     const g = svg.append('g').selectAll('g').data([...P].sort((a, b) => b.seats - a.seats)).join('g')
       .attr('transform', (d) => `translate(${x(cl(d.cg))},${y(cl(d.pg))})`).style('cursor', 'pointer')
-      .on('click', (ev, d) => pickCapAir(d.a))
+      .on('click', (ev, d) => openAirPop(d.a))
       .on('pointerenter pointermove', (ev, d) => {
         const off = d.cg !== cl(d.cg) || d.pg !== cl(d.pg);
         tip.innerHTML = `<b>${esc(capName(d.a))}</b><div>Seats <strong>${esc(short(d.seats))}</strong> (${esc(pct(d.cg))})</div><div>Passengers <strong>${esc(short(d.pax))}</strong> (${esc(pct(d.pg))})</div><div>PLF <strong>${esc(lfs(d.plf))}</strong> (${esc(ppt(d.ppt))})</div>${off ? '<div style="color:var(--muted)">Off the chart edge, shown at the border</div>' : ''}`;
@@ -2881,11 +2927,21 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       .attr('text-anchor', (d) => rS(d.seats) >= 13 * k0 ? 'middle' : 'start').style('font-weight', 700).style('fill', 'var(--fg)').style('pointer-events', 'none').text((d) => codeOf(d.a));
   }
 
+  function trendRows(rs, L) {
+    const i0 = L - 23, ser = monthSeries(rs, i0 - 13, L), rows = [];
+    for (let i = i0; i <= L; i++) { const a = ser(i), b = ser(i - 12); rows.push({i, seats: a.seats, seatsP: b.seats, plf: a.plf, plfP: b.plf, pax: a.pax, paxP: b.pax}); }
+    return {rows, ser};
+  }
+  const seasonNote = (ser, L, who) => {
+    const a = ser(L), b = ser(L - 1), a0 = ser(L - 12), b0 = ser(L - 13);
+    if (a.plf == null || b.plf == null || a0.plf == null || b0.plf == null) return '';
+    const mm = a.plf - b.plf, mm0 = a0.plf - b0.plf, seasonal = Math.abs(mm - mm0) <= 2;
+    return `<b>${esc(who)}</b>, ${esc(mlabY(L))}: PLF ${esc(lfs(a.plf))}, ${esc(ppt(mm))} on ${esc(mlab(L - 1))}. A year before the same step was ${esc(ppt(mm0))}, so ${seasonal ? 'this looks like the usual season.' : 'this is more than the usual seasonal move.'}`;
+  };
   function renderCapTrend(C) {
     const D = S.D, L = C.w.e, i0 = L - 23;
     const rs = S.capAir ? C.base.filter((r) => r.a === S.capAir) : C.base;
-    const ser = monthSeries(rs, i0 - 13, L);
-    const rows = []; for (let i = i0; i <= L; i++) { const a = ser(i), b = ser(i - 12); rows.push({i, seats: a.seats, seatsP: b.seats, plf: a.plf, plfP: b.plf, pax: a.pax, paxP: b.pax}); }
+    const {rows, ser} = trendRows(rs, L);
     $('#trLegend').innerHTML = `<span><i style="background:var(--s1)"></i>Seats</span><span><i style="background:var(--s1);opacity:.25"></i>Seats a year before</span><span><i style="background:var(--s2)"></i>PLF</span><span><i class="dash"></i>PLF a year before</span>`;
     mount($('#trChart'), (a) => drawCapTrend($('#trChart'), rows, a));
     const a = ser(L), b = ser(L - 1), a0 = ser(L - 12), b0 = ser(L - 13);
@@ -2940,8 +2996,11 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const el = air.filter((x) => x.share >= 0.5 && x.seatsP && x.g !== 'O');
     const lists = [
       ['Most seats', (x) => x.seats, (x) => short(x.seats), (x) => pct(x.cg) + ' YoY', 'var(--s1)', false],
-      ['Fastest seat growth', (x) => x.cg, (x) => pct(x.cg), (x) => short(x.seats) + ' seats', 'var(--s1)', true],
-      ['Fastest passenger growth', (x) => x.pg, (x) => pct(x.pg), (x) => short(x.pax) + ' pax', 'var(--s3)', true],
+      ['Fastest seat growth', (x) => x.cg, (x) => pct(x.cg), (x) => short(x.seats) + ' seats', 'var(--s1)', true, (x) => x.cg > 0],
+      ['Biggest seat cuts', (x) => -x.cg, (x) => pct(x.cg), (x) => short(x.seats) + ' seats', 'var(--red)', true, (x) => x.cg < 0],
+      ['Most passengers', (x) => x.pax, (x) => short(x.pax), (x) => pct(x.pg) + ' YoY', 'var(--s3)', false],
+      ['Fastest passenger growth', (x) => x.pg, (x) => pct(x.pg), (x) => short(x.pax) + ' pax', 'var(--s3)', true, (x) => x.pg > 0],
+      ['Biggest passenger drop', (x) => -x.pg, (x) => pct(x.pg), (x) => short(x.pax) + ' pax', 'var(--red)', true, (x) => x.pg < 0],
       ['Highest PLF', (x) => x.plf, (x) => lfs(x.plf), (x) => ppt(x.ppt), 'var(--s2)', false],
       ['Biggest PLF gain', (x) => x.ppt, (x) => ppt(x.ppt), (x) => 'now ' + lfs(x.plf), 'var(--green)', true, (x) => x.ppt > 0],
       ['Biggest PLF drop', (x) => -x.ppt, (x) => ppt(x.ppt), (x) => 'now ' + lfs(x.plf), 'var(--red)', true, (x) => x.ppt < 0],
@@ -2949,7 +3008,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     $('#rankGrid').innerHTML = el.length ? lists.map(([t, key, vf, sf, c, signed, keep]) => {
       const rows = el.filter((x) => key(x) != null && (!keep || keep(x))).sort((a, b) => key(b) - key(a)).slice(0, 5);
       const mx = d3.max(rows, (x) => Math.abs(key(x))) || 1;
-      return `<div class="rank"><h3>${esc(t)}</h3>${rows.map((x) => `<div class="rr">${avatar(x.a).replace('class="av"', 'class="av sm"')}<span class="nm">${esc(capName(x.a))}</span><span><b>${esc(vf(x))}</b> <small>${esc(sf(x))}</small></span><span class="bar"><i style="--w:${(Math.abs(key(x)) / mx * 100).toFixed(1)}%;--bc:${signed && key(x) < 0 && t !== 'Biggest PLF drop' ? 'var(--red)' : c}"></i></span></div>`).join('') || '<p class="foot-note">None in this period.</p>'}</div>`;
+      return `<div class="rank"><h3>${esc(t)}</h3>${rows.map((x) => `<div class="rr">${avatar(x.a).replace('class="av"', 'class="av sm"')}<span class="nm">${esc(capName(x.a))}</span><span><b>${esc(vf(x))}</b> <small>${esc(sf(x))}</small></span><span class="bar"><i style="--w:${(Math.abs(key(x)) / mx * 100).toFixed(1)}%;--bc:${c}"></i></span></div>`).join('') || '<p class="foot-note">None in this period.</p>'}</div>`;
     }).join('') : '<p class="foot-note">No airline has 0.5% of seats in both periods.</p>';
   }
 
@@ -3008,34 +3067,41 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   function renderAnoms(list0) {
     const list = mergeAnoms(list0);
     $('#anomSub').textContent = `Latest month ${mlabY(win(S.f).e)}, checked against the same month a year before, so normal seasonal swings are labelled as such. Airlines with 0.3% of seats or more.`;
-    const LIM = 10, rows = S.anomAll ? list : list.slice(0, LIM);
+    const LIM = 5, rows = S.anomAll ? list : list.slice(0, LIM);
     $('#anomList').innerHTML = (rows.map((x) => `<div class="anom">${x.a ? avatar(x.a).replace('class="av"', 'class="av sm"') : `<span class="av geo sm" aria-hidden="true">${ic('help')}</span>`}<span class="tx"><b>${esc(x.nm)} ${x.tags.map((t) => `<span class="tag ${t}">${TAGN[t]}</span>`).join(' ')}</b>${x.lines.map((l) => `<span>${esc(l)}</span>`).join('')}</span></div>`).join('') || '<p class="foot-note">Nothing unusual in the latest month.</p>') +
       (list.length > LIM ? `<button type="button" class="txt-btn tap" data-anom-more style="font-size:calc(14px * var(--fs))">${S.anomAll ? 'Show fewer' : `Show all ${list.length}`}</button>` : '');
   }
-  function renderPD(C, anoms) {
-    const {air, cos} = C;
-    const by = (g) => air.filter((x) => x.g === g);
-    const A = by('A'), B = by('B').sort((a, b) => (b.seats - b.seatsP) - (a.seats - a.seatsP)), Cg = by('C'), Dg = by('D');
-    const an = (x) => `<b>${esc(capName(x.a))}</b>`;
-    const mk = (x) => `<b>${esc(nice(x.co))}</b>`;
-    const growMk = cos.filter((x) => x.pg != null && x.cg != null && x.pg - x.cg > 2 && x.plf >= 75 && x.seats >= 0.005 * C.M.seats).slice(0, 3);
-    const strongMk = cos.filter((x) => x.plf != null && (x.plf >= 85 || (x.ppt >= 1.5 && x.cg <= 2)) && x.seats >= 0.005 * C.M.seats).slice(0, 4);
-    const weakMk = cos.filter((x) => x.pg != null && x.pg < -2 && x.ppt != null && x.ppt < -0.5 && x.seats >= 0.005 * C.M.seats).slice(0, 4);
-    const names = (arr) => arr.map((x) => esc(capName(x.a))).join(', ');
-    const mkts = (arr) => [...new Set(arr.map((x) => x.mainCo))].slice(0, 3).map((c) => esc(nice(c))).join(', ');
-    const secs = [
-      ['Room to grow demand', 'chart', 'var(--green)', [...A.slice(0, 4).map((x) => `${an(x)}: passengers ${esc(pct(x.pg))} vs seats ${esc(pct(x.cg))}, PLF ${esc(lfs(x.plf))}.`), ...growMk.map((x) => `${mk(x)} market: passengers ${esc(pct(x.pg))} vs seats ${esc(pct(x.cg))}, PLF ${esc(lfs(x.plf))}.`)]],
-      ['Adding seats that may need demand support', 'plane', 'var(--orange)', B.slice(0, 5).map((x) => `${an(x)}: +${esc(short(x.seats - x.seatsP))} seats (${esc(pct(x.cg))}), passengers ${esc(pct(x.pg))}, PLF ${esc(lfs(x.plf))} (${esc(ppt(x.ppt))}). Main market ${esc(nice(x.mainCo))}.`)],
-      ['Demand strong for the seats on offer', 'gauge', 'var(--s3)', [...Cg.slice(0, 3).map((x) => `${an(x)}: seats ${esc(pct(x.cg))} yet PLF ${esc(lfs(x.plf))} (${esc(ppt(x.ppt))}).`), ...strongMk.map((x) => `${mk(x)} market: PLF ${esc(lfs(x.plf))} (${esc(ppt(x.ppt))}), seats ${esc(pct(x.cg))}.`)]],
-      ['Worth monitoring', 'help', 'var(--red)', [...Dg.slice(0, 4).map((x) => `${an(x)}: passengers ${esc(pct(x.pg))}, PLF ${esc(ppt(x.ppt))}, seats ${esc(pct(x.cg))}.`), ...weakMk.map((x) => `${mk(x)} market: passengers ${esc(pct(x.pg))}, PLF ${esc(ppt(x.ppt))}.`), ...anoms.filter((x) => x.tag === 'watch').slice(0, 2).map((x) => `${esc(x.title)}. ${esc(x.text)}`)]],
-      ['Ideas for engagement', 'spark', 'var(--blue)', [
-        (A.length || Cg.length) && `<b>Airlines:</b> talk with ${names([...A, ...Cg].sort((a, b) => b.seats - a.seats).slice(0, 3))} about adding or restoring seats where flights run full.`,
-        B.length && `<b>Tourism partners and travel trade:</b> campaigns in ${mkts(B)} could help fill new seats from ${names(B.slice(0, 3))}.`,
-        (Dg.length || weakMk.length) && `<b>Travel trade:</b> check booking trends and stimulus options for ${Dg.length ? mkts(Dg) : weakMk.map((x) => esc(nice(x.co))).join(', ')}.`,
-        'Treat these as leads to check with airlines and partners; the figures show patterns, not their causes.',
-      ].filter(Boolean)],
-    ];
-    $('#pdList').innerHTML = secs.map(([t, icn, c, items]) => `<div class="pd-sec" style="--pc:${c}"><h3>${ic(icn)}${esc(t)}</h3>${items.length ? `<ul>${items.map((li) => `<li>${li}</li>`).join('')}</ul>` : '<p class="foot-note">Nothing stands out in this period.</p>'}</div>`).join('');
+  const PD_ACT = {
+    A: 'Talk with these airlines about adding seats; tourism partners can build on the demand in these markets.',
+    B: 'Candidates for demand support: joint campaigns with tourism partners and travel trade could help fill the new seats.',
+    C: 'A case to ask these airlines about restoring seats, since their flights run full.',
+    D: 'Monitor closely; check booking trends and whether stimulus or travel-trade support could help.',
+  };
+  function renderGroups(C) {
+    const {air, cos, M} = C;
+    const big = (x) => x.seats >= 0.005 * M.seats;
+    const mkts = {
+      A: cos.filter((x) => x.pg != null && x.cg != null && x.pg - x.cg > 2 && x.plf >= 75 && big(x)),
+      B: cos.filter((x) => x.pg != null && x.cg != null && x.cg - x.pg > 2 && x.cg > 2 && big(x)),
+      C: cos.filter((x) => x.plf != null && (x.plf >= 85 || (x.ppt >= 1.5 && x.cg <= 2)) && big(x)),
+      D: cos.filter((x) => x.pg != null && x.pg < -2 && x.ppt != null && x.ppt < -0.5 && big(x)),
+    };
+    const nums = (x) => `<span class="m">(seats ${esc(pct(x.cg))}, pax ${esc(pct(x.pg))}, PLF ${esc(ppt(x.ppt))})</span>`;
+    const rows = ['A', 'B', 'C', 'D', 'E'].map((g) => {
+      let list = air.filter((x) => x.g === g);
+      if (g === 'B') list = list.slice().sort((p, q) => (q.seats - q.seatsP) - (p.seats - p.seatsP));
+      const names = list.slice(0, 4).map((x) => `<b>${esc(capName(x.a))}</b> ${nums(x)}`).join(' · ');
+      const mk = (mkts[g] || []).slice(0, 3);
+      return `<button type="button" class="grp-row tap" data-gojump="${g}" style="--gc:${CGRP[g].c}">` +
+        `<span class="gh">${gBadge(g)}${pill(list.length + (list.length === 1 ? ' airline' : ' airlines'))}${ic('chev', 'chev')}</span>` +
+        `<span class="gw">${esc(CGRP[g].what)}</span>` +
+        `<span class="gn">${list.length ? names + (list.length > 4 ? ` <span class="m">+${list.length - 4} more</span>` : '') : '<span class="m">None in this period</span>'}</span>` +
+        (mk.length ? `<span class="gm"><span class="lbl">Markets</span>${mk.map((x) => `${esc(nice(x.co))} <span class="m">(pax ${esc(pct(x.pg))}, seats ${esc(pct(x.cg))}, PLF ${esc(lfs(x.plf))})</span>`).join(' · ')}</span>` : '') +
+        (list.length && PD_ACT[g] ? `<span class="gpd"><b>For PD:</b> ${esc(PD_ACT[g])}</span>` : '') + '</button>';
+    }).join('');
+    const both = air.filter((x) => 'ABCDE'.includes(x.g) && x.cg < -2 && x.pg < -2);
+    const notG = air.filter((x) => !'ABCDE'.includes(x.g)).length;
+    $('#grpList').innerHTML = rows + `<p class="foot-note" style="margin-top:8px">Seats and passengers both down: ${both.length} airline${both.length === 1 ? '' : 's'}${both.length ? ' (' + both.slice(0, 4).map((x) => esc(capName(x.a))).join(', ') + (both.length > 4 ? ' and more' : '') + ')' : ''}. ${notG} airlines are not grouped (new, stopped, very small, or the grouped "Other airlines" line).</p>`;
   }
   function renderExec(C, anoms, o) {
     const {M, air} = C;
@@ -3087,6 +3153,82 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     ].filter(Boolean);
     $('#noteList').innerHTML = n.map((t) => `<li>${t}</li>`).join('');
   }
+  // ---------- Four views inside the tab (v21) ----------
+  S.capSub = ['sum', 'air', 'trend', 'route'].includes(st0.capSub) ? st0.capSub : 'sum';
+  function setCapSub(k, quiet) {
+    if (!['sum', 'air', 'trend', 'route'].includes(k)) k = 'sum';
+    const changed = S.capSub !== k;
+    S.capSub = k;
+    $$('#tab-airlines .csub').forEach((el) => { el.hidden = el.dataset.sub !== k; });
+    $$('#capSubSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === k)));
+    placeThumb($('#capSubSeg'));
+    if (S.tab === 'airlines') setActiveSec('sub:' + k, quiet);
+    saveSettings();
+    if (!quiet && changed) {
+      haptic();
+      const seg = $('#capSubSeg'), y = seg.getBoundingClientRect().top + window.scrollY - topOffset() - 4;
+      if (window.scrollY > y) window.scrollTo({top: Math.max(0, y), behavior: 'auto'});
+      const sec = $('#tab-airlines .csub[data-sub="' + k + '"]');
+      if (S.anim && sec) { sec.classList.remove('enter-r'); void sec.offsetWidth; sec.classList.add('enter-r'); }
+      $$('.card, .kpi', sec).forEach((c) => c.classList.add('reveal'));
+    }
+    // Charts drawn while their view was hidden get redrawn at the real width straight away.
+    const redraw = () => $$('#tab-airlines .csub:not([hidden]) .chart, #tab-airlines .csub:not([hidden]) .ygrid-wrap').forEach((el) => { const cw = Math.round(el.clientWidth); if (el._render && cw && cw !== el._w) { el._w = cw; el._render(false); } });
+    if (S.tab === 'airlines') redraw();
+    requestAnimationFrame(() => requestAnimationFrame(() => { redraw(); fitPass(); }));
+    setTimeout(() => { redraw(); fitPass(); }, 120);
+  }
+  $('#capSubSeg').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) setCapSub(b.dataset.v); });
+  $('#grpList').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-gojump]'); if (!b) return;
+    S.capGrp = b.dataset.gojump; S.capAll = false;
+    setCapSub('air');
+    renderAirTable(capStats().air);
+  });
+
+  // ---------- One airline, the full story (pop-up) ----------
+  function openAirPop(a) {
+    const C = capStats(), x = C.air.find((y) => y.a === a); if (!x) return;
+    S.capAir = a;
+    $$('#airTbl [data-air]').forEach((r) => r.classList.toggle('sel', r.dataset.air === a));
+    const w = C.w, sc = (v, t = 0.05) => `color:var(${v == null || Math.abs(v) < t ? '--muted' : v > 0 ? '--green' : '--red'})`;
+    $('#apTitle').innerHTML = `${avatar(a)}<span>${esc(capName(a))}</span>`;
+    const mk = [...groupBy(x.rs, 'co')].map(([co, rs]) => Object.assign({co}, capCmp(rs, w))).filter((y) => y.seats).sort((p, q) => q.seats - p.seats);
+    const per = w.mo ? w.name : w.r12 ? 'Last 12 months' : `${w.name} ${w.range}`;
+    $('#apBody').innerHTML = `<div class="ap-top">${gBadge(x.g)}<span class="pill">${esc(per)} · vs ${esc(w.r12 ? 'previous 12 months' : w.cname)}</span></div>` +
+      `<div class="ap-nums"><div><small>Seats · ${x.share.toFixed(1)}% of all</small><b>${esc(short(x.seats))}</b><span style="${sc(x.cg)}">${esc(pct(x.cg))}</span></div>` +
+      `<div><small>PLF</small><b>${esc(lfs(x.plf))}</b><span style="${sc(x.ppt, 0.3)}">${esc(ppt(x.ppt))}</span></div>` +
+      `<div><small>Passengers</small><b>${esc(short(x.pax))}</b><span style="${sc(x.pg)}">${esc(pct(x.pg))}</span></div></div>` +
+      `<p class="ap-obs">${esc(x.obs)}</p>` +
+      (mk.length ? `<div class="ap-mk"><h3>Main markets</h3>${mk.slice(0, 5).map((y) => `<div class="r"><b>${flag(y.co)} ${esc(nice(y.co))}</b><span>seats ${esc(short(y.seats))} <span style="${sc(y.cg)}">${esc(pct(y.cg))}</span></span><span>PLF ${esc(lfs(y.plf))} <span style="${sc(y.ppt, 0.3)}">${esc(ppt(y.ppt))}</span></span><span>pax <span style="${sc(y.pg)}">${esc(pct(y.pg))}</span></span></div>`).join('')}${mk.length > 5 ? `<span class="foot-note">+${mk.length - 5} more countries</span>` : ''}</div>` : '') +
+      '<h3 style="margin:6px 0 0;font-size:calc(14px * var(--fs))">Monthly seats and PLF, last 24 months</h3>';
+    const m = $('#airPop');
+    m.hidden = false; document.documentElement.classList.add('xm-open');
+    requestAnimationFrame(() => m.classList.add('show'));
+    const {rows, ser} = trendRows(x.rs, w.e);
+    $('#apLegend').innerHTML = `<span><i style="background:var(--s1)"></i>Seats</span><span><i style="background:var(--s1);opacity:.25"></i>A year before</span><span><i style="background:var(--s2)"></i>PLF</span><span><i class="dash"></i>PLF a year before</span>`;
+    mount($('#apChart'), (an) => drawCapTrend($('#apChart'), rows, an));
+    $('#apNote').innerHTML = seasonNote(ser, w.e, capName(a));
+    const al = mergeAnoms(findAnoms(C)).find((y) => y.a === a);
+    $('#apMore').innerHTML = (al ? `<div class="ap-al"><h3>Alerts</h3><div class="anom"><span class="tx"><b>${al.tags.map((t) => `<span class="tag ${t}">${TAGN[t]}</span>`).join(' ')}</b>${al.lines.map((l) => `<span>${esc(l)}</span>`).join('')}</span></div></div>` : '') +
+      `<div class="ap-btns"><button type="button" class="tap" data-ap="route">See its routes in Route detail</button><button type="button" class="tap" data-ap="trend">Open in Trends &amp; alerts</button></div>`;
+    $('.ap-box', m).scrollTop = 0;
+    $('#apClose').focus({preventScroll: true});
+    haptic();
+  }
+  function closeAirPop() {
+    const m = $('#airPop'); if (m.hidden) return;
+    m.classList.remove('show'); m.hidden = true;
+    document.documentElement.classList.remove('xm-open');
+  }
+  $('#apBack').addEventListener('click', closeAirPop);
+  $('#apClose').addEventListener('click', closeAirPop);
+  $('#apMore').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ap]'); if (!b) return;
+    const a = S.capAir; closeAirPop();
+    if (b.dataset.ap === 'route') { setCapSub('route'); setF({airline: a}, 'Highlighting ' + capName(a)); scrollToCard('airCard'); }
+    else { setCapSub('trend'); renderTab('morph'); scrollToCard('trendCapCard'); }
+  });
   function pickCapAir(a) {
     S.capAir = S.capAir === a ? '' : a;
     haptic();
@@ -3098,7 +3240,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const sb = e.target.closest('[data-sort]');
     if (sb) { const k = sb.dataset.sort; S.capSort = S.capSort.k === k ? {k, d: -S.capSort.d} : {k, d: k === 'name' || k === 'g' ? 1 : -1}; MODE = 'morph'; try { renderAirTable(capStats().air); } finally { MODE = false; } return; }
     if (e.target.closest('[data-more]')) { S.capAll = !S.capAll; renderAirTable(capStats().air); return; }
-    const r = e.target.closest('[data-air]'); if (r) { pickCapAir(r.dataset.air); setTimeout(() => scrollToCard('trendCapCard'), 50); }
+    const r = e.target.closest('[data-air]'); if (r) openAirPop(r.dataset.air);
   });
   $('#trAir').addEventListener('change', (e) => { S.capAir = e.target.value; renderTab('morph'); });
   $('#anomList').addEventListener('click', (e) => { if (e.target.closest('[data-anom-more]')) { S.anomAll = !S.anomAll; renderAnoms(findAnoms(capStats())); } });
@@ -3153,20 +3295,20 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   // ---------- Section tabs (jump to a part of the page) ----------
   const SECTIONS = {
     overview: [['heroCard', 'Targets'], ['yearsCard', 'Across the years'], ['rgCard', 'Regions'], ['monCard', 'By month'], ['perfHead', 'Changi now']],
-    airlines: [['capHead', 'Overview'], ['quadCard', 'Seats vs passengers'], ['tblCard', 'Airlines'], ['trendCapCard', 'Trends'], ['anomCard', 'Alerts'], ['pdCard', 'For PD'], ['execCard', 'Summary'], ['routeHead', 'Route detail'], ['cityCard', 'One city'], ['netYearCard', 'Network by year']],
+    airlines: [['sub:sum', 'Summary'], ['sub:air', 'Airlines'], ['sub:trend', 'Trends & alerts'], ['sub:route', 'Route detail']],
   };
   let spyLock = 0;
   const topOffset = () => $('#topbar').getBoundingClientRect().bottom + 10;
   function buildSecNav(t) {
     $('#secNav').innerHTML = '<span class="secnav-thumb" id="secThumb"></span>' +
       (SECTIONS[t] || []).map(([id, l], k) => `<button type="button" class="tap" data-sec="${id}" aria-current="${k === 0}">${esc(l)}</button>`).join('');
-    requestAnimationFrame(() => setActiveSec((SECTIONS[t] || [[null]])[0][0], true));
+    requestAnimationFrame(() => setActiveSec(t === 'airlines' ? 'sub:' + S.capSub : (SECTIONS[t] || [[null]])[0][0], true));
   }
   const SEC_EL = {perfHead: 'ovKpis', capHead: 'capKpis'};
   let lastSec = null;
   function setActiveSec(id, instant, pulse) {
     const nav = $('#secNav'), th = $('#secThumb');
-    const target = id ? $('#' + (SEC_EL[id] || id)) : null;
+    const target = id && !String(id).startsWith('sub:') ? $('#' + (SEC_EL[id] || id)) : null;
     $$('.sec-on').forEach((x) => { if (x !== target) x.classList.remove('sec-on'); });
     if (target && S.view === 'dash') {
       target.classList.add('sec-on');
@@ -3182,7 +3324,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       nav.scrollTo({left: Math.max(0, on.offsetLeft - 24), behavior: S.anim && !instant ? 'smooth' : 'auto'});
   }
   function spy() {
-    if (S.view !== 'dash' || Date.now() < spyLock) return;
+    if (S.view !== 'dash' || Date.now() < spyLock || S.tab === 'airlines') return;
     const list = SECTIONS[S.tab] || [];
     if (!list.length) return;
     const lim = topOffset() + 48;
@@ -3192,6 +3334,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     setActiveSec(cur);
   }
   function goSection(id) {
+    if (String(id).startsWith('sub:')) return setCapSub(id.slice(4));
     const el = $('#' + id); if (!el) return;
     const y = el.getBoundingClientRect().top + window.scrollY - topOffset();
     spyLock = Date.now() + (S.anim ? 900 : 50);
@@ -3204,7 +3347,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     haptic();
   }
   $('#secNav').addEventListener('click', (e) => { const b = e.target.closest('[data-sec]'); if (b) goSection(b.dataset.sec); });
-  $('#toTop').addEventListener('click', () => { haptic(); spyLock = Date.now() + (S.anim ? 900 : 50); setActiveSec((SECTIONS[S.tab] || [[null]])[0][0]); window.scrollTo({top: 0, behavior: S.anim ? 'smooth' : 'auto'}); });
+  $('#toTop').addEventListener('click', () => { haptic(); spyLock = Date.now() + (S.anim ? 900 : 50); setActiveSec(S.tab === 'airlines' ? 'sub:' + S.capSub : (SECTIONS[S.tab] || [[null]])[0][0]); window.scrollTo({top: 0, behavior: S.anim ? 'smooth' : 'auto'}); });
   window.addEventListener('resize', () => { spy(); });
 
   // ---------- Tabs ----------
@@ -3323,7 +3466,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   $('#rgBack').addEventListener('click', () => { haptic(); S.rg = ''; MODE = 'morph'; try { renderRegions(); } finally { MODE = false; } });
   const goCity = (v) => {
     setF({focus: v});
-    setTimeout(() => $('#cityCard').scrollIntoView({behavior: S.anim ? 'smooth' : 'auto', block: 'start'}), 60);
+    scrollToCard('cityCard');
   };
   const reRoute = () => { haptic(); MODE = 'morph'; try { renderRouteDetail('morph'); } finally { MODE = false; } };
   $('#lfGeoList').addEventListener('click', (e) => {
@@ -3508,7 +3651,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     S.view = 'dash';
     $('#app').classList.remove('view-upload');
     $('#upload').hidden = true;
-    $('#fileName').innerHTML = `<span class="fn">${esc(S.D.name)} · </span><span class="stamp">Data to ${esc(mlab(S.D.last))} ${Math.floor(S.D.last / 12)}</span>`;
+    $('#fileName').innerHTML = `<span class="fn">${esc(S.D.name)}</span><span class="stamp">Data to ${esc(mlab(S.D.last))} ${Math.floor(S.D.last / 12)}</span>`;
     renderChips();
     syncFilterSheet();
     const h = location.hash.slice(1);
@@ -3604,7 +3747,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     applyCapacity(S.D, S.cap);
     const {maxY} = yearRange(S.f.basis); if (S.f.lens !== 'r12' && S.f.lens !== 'mo') { S.f.year = maxY; S.f.cmp = maxY - 1; }
     if (S.f.lens === 'mo') S.f.mon = S.D.last;
-    $('#fileName').innerHTML = `<span class="fn">${esc(S.D.name)} · </span><span class="stamp">Data to ${esc(mlab(S.D.last))} ${Math.floor(S.D.last / 12)}</span>`;
+    $('#fileName').innerHTML = `<span class="fn">${esc(S.D.name)}</span><span class="stamp">Data to ${esc(mlab(S.D.last))} ${Math.floor(S.D.last / 12)}</span>`;
     SR.index = null;
     setF({}, S.inclPartial ? `Including ${mlab(pt.i)} ${Math.floor(pt.i / 12)}` : `Leaving out ${mlab(pt.i)} ${Math.floor(pt.i / 12)}`);
   });
@@ -3638,11 +3781,10 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     {tab: 'overview', sel: ['#heroCard'], title: 'Targets', text: 'Traffic so far against the target to date, and the gap to each level PL 1 to PL 5. Switch to Projected full year for a forecast. The ↗ button on any card opens it bigger.'},
     {tab: 'overview', sel: ['#rgCard'], title: 'Share by region', text: 'Each region\'s share of all Changi passengers, with passengers and year on year. Tap a region to see its countries.'},
     {tab: 'overview', sel: ['#monCard'], title: 'Month by month', text: 'Every month of the year against the same month a year before. Follows the period switch.'},
-    {tab: 'airlines', sel: ['#capKpis'], title: 'Seats, PLF and passengers', text: 'Seats from the capacity file, actual passengers from the traffic file, and weighted PLF, all for the same months. The box below says whether demand is keeping pace.'},
-    {tab: 'airlines', sel: ['#quadCard'], title: 'Seats vs passengers', text: 'Each bubble is an airline. Above the dashed line, passengers grew faster than seats. Tap one to see its monthly trend.'},
-    {tab: 'airlines', sel: ['#tblCard'], title: 'Airline groups', text: 'Every airline is put in a group A to E, with what it suggests. Tap a group to filter, a column to sort.'},
-    {tab: 'airlines', sel: ['#execCard'], title: 'Executive summary', text: 'Five answers for management, plus the top three opportunities or risks for Passenger Development.'},
-    {tab: 'airlines', sel: ['#cityCard'], title: 'One city, every airline', text: 'Pick a city to compare its airlines. Status flags who is below the city average and for how long. The black tick is the city average.'},
+    {tab: 'airlines', sel: ['#capSubSeg'], title: 'Four views', text: 'Summary gives the answer first. Airlines has the full table, Trends & alerts the monthly picture and unusual moves, Route detail load factors by city. The bar at the top switches them too.'},
+    {tab: 'airlines', sub: 'sum', sel: ['#execCard'], title: 'Answer first', text: 'Five answers for management and the top three things for Passenger Development to watch.'},
+    {tab: 'airlines', sub: 'sum', sel: ['#grpCard'], title: 'Groups and what PD can do', text: 'Every airline sits in group A to E, with what it means and a suggested PD action. Tap a group to see its airlines.'},
+    {tab: 'airlines', sub: 'air', sel: ['#tblCard'], title: 'Tap an airline', text: 'Tap any airline (or bubble) for its full story: numbers, main markets, monthly trend and alerts, in one pop-up.'},
     {sel: ['#btnSearch'], title: 'Search', text: 'Find any city, country or airline and jump straight to it. On a computer press / to search; Settings lists all keyboard shortcuts.'},
     {sel: ['#btnSettings'], title: 'Settings', text: 'Light, Dark or Auto, Compact or Comfortable, text size, animations, your own airline logos, and open a different file.'},
   ];
@@ -3667,6 +3809,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const st = T.steps[k];
     if (!st) return tourEnd();
     if (st.tab && st.tab !== S.tab) { setTab(st.tab, {keepScroll: false}); await wait(S.anim ? 420 : 40); }
+    if (st.sub && st.sub !== S.capSub) { setCapSub(st.sub, true); await wait(S.anim ? 200 : 30); }
     const el = st.sel.map((q) => $(q)).find(visible);
     if (!el) return tourShow(k + 1);
     const r0 = el.getBoundingClientRect();
@@ -3735,7 +3878,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   $('#tourClose').addEventListener('click', tourEnd);
   window.addEventListener('resize', () => { if (!$('#tour').hidden) tourPlace(); placeThumb($('#tabsTop')); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { if (!$('#picPrev').hidden) closePic(); else if (!$('#copyMenu').hidden) $('#copyMenu').hidden = true; else if (!$('#srch').hidden) closeSearch(); else if (!$('#lensMenu').hidden) $('#lensMenu').hidden = true; else if (!$('#tour').hidden) tourEnd(); else if (XM.card) closeExpand(); else closeSheets(); }
+    if (e.key === 'Escape') { if (!$('#airPop').hidden) closeAirPop(); else if (!$('#picPrev').hidden) closePic(); else if (!$('#copyMenu').hidden) $('#copyMenu').hidden = true; else if (!$('#srch').hidden) closeSearch(); else if (!$('#lensMenu').hidden) $('#lensMenu').hidden = true; else if (!$('#tour').hidden) tourEnd(); else if (XM.card) closeExpand(); else closeSheets(); }
     if (!$('#tour').hidden && e.key === 'ArrowRight') tourShow(T.k + 1);
     if (!$('#tour').hidden && e.key === 'ArrowLeft' && T.k > 0) tourShow(T.k - 1);
   });
@@ -3892,12 +4035,12 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     haptic();
   }
   function closeSearch() { $('#srch').hidden = true; $('#btnSearch').focus({preventScroll: true}); }
-  const scrollToCard = (id) => setTimeout(() => { const el = $('#' + id); if (el) { const y = el.getBoundingClientRect().top + window.scrollY - topOffset(); window.scrollTo({top: Math.max(0, y), behavior: S.anim ? 'smooth' : 'auto'}); setActiveSec(id, false, true); } }, 90);
+  const scrollToCard = (id) => setTimeout(() => { const el = $('#' + id); const sv = el && el.closest('.csub'); if (sv && sv.hidden) setCapSub(sv.dataset.sub, true); if (el) { const y = el.getBoundingClientRect().top + window.scrollY - topOffset(); window.scrollTo({top: Math.max(0, y), behavior: S.anim ? 'smooth' : 'auto'}); setActiveSec(id, false, true); } }, 90);
   function actSearch(r) {
     if (!r) return;
     $('#srch').hidden = true;
     if (r.kind === 0) { setTab('airlines'); setF({focus: r.key}, 'Showing ' + r.name); scrollToCard('cityCard'); }
-    else if (r.kind === 1) { setTab('airlines'); S.capAir = r.key; setF({airline: r.key}, 'Highlighting ' + r.name); scrollToCard('tblCard'); }
+    else if (r.kind === 1) { setTab('airlines'); setCapSub('air', true); setF({airline: r.key}, 'Highlighting ' + r.name); setTimeout(() => openAirPop(r.key), 120); }
     else if (String(r.key).startsWith('T:')) { setTab('overview'); $$('#ctList details.more').forEach((d) => { d.open = true; }); scrollToCard('heroCard'); }
     else { const rec = S.D.recs.find((x) => x.co === r.key); setTab('overview'); S.open.add(r.key); S.rg = rec ? rec.rg : ''; setF({region: rec ? rec.rg : '', country: r.key}, 'Showing ' + r.name); scrollToCard('rgCard'); }
   }
@@ -4122,7 +4265,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     if (S.view !== 'dash' || e.metaKey || e.ctrlKey || e.altKey) return;
     const tg = e.target;
     if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.tagName === 'SELECT' || tg.isContentEditable)) return;
-    if (!$('#srch').hidden || !$('#tour').hidden || XM.card || $$('.sheet').some((x) => !x.hidden)) return;
+    if (!$('#srch').hidden || !$('#tour').hidden || !$('#airPop').hidden || XM.card || $$('.sheet').some((x) => !x.hidden)) return;
     const k = e.key;
     if (k === '/') { e.preventDefault(); openSearch(); }
     else if (k === '1') setTab('overview');
