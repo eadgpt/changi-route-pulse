@@ -7,7 +7,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Changi Route Pulse</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="app-version" content="v23">
+<meta name="app-version" content="v25">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -921,6 +921,39 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   .stat { padding: 0 6px; }
   .tb-name { font-size: calc(17px * var(--fs)); }
 }
+
+/* ---- Country view (v25) ---- */
+.cv-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+.cv-pick label { display: grid; gap: 2px; background: var(--card); border-radius: 14px; padding: 8px 12px; box-shadow: var(--shadow); min-width: 0; }
+.cv-pick label span { font-size: calc(12px * var(--fs)); color: var(--muted); font-weight: 600; }
+.cv-pick select { text-align: left; text-align-last: left; padding-left: 0; font-weight: 600; }
+.kpis.k3 { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .kpis.k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.card .kpis.k3 .kpi { box-shadow: none; background: var(--fill); }
+.cvrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 7px 2px; min-height: 0; border-top: 1px solid var(--sep); text-align: left; width: 100%; color: inherit; }
+.cvrow:first-child { border-top: 0; }
+.cvrow .who { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; font-weight: 600; font-size: calc(15px * var(--fs)); }
+.cvrow .who .nm { min-width: 0; overflow-wrap: anywhere; }
+.cvrow .num { text-align: right; display: grid; gap: 2px; justify-items: end; }
+.cvrow .num b { font-size: calc(16px * var(--fs)); font-variant-numeric: tabular-nums; }
+.cvrow .num small, .cvrow .sub { font-size: calc(12.5px * var(--fs)); color: var(--muted); font-variant-numeric: tabular-nums; }
+.cvrow .sub { grid-column: 1 / -1; }
+.cvrow.tot { background: var(--fill); border-radius: 12px; padding: 10px 12px; border-top: 0; margin-bottom: 4px; }
+.cvrow.grp .who { font-weight: 700; }
+.cvrow[data-air] { cursor: pointer; }
+.cvdot { width: 12px; height: 12px; border-radius: 4px; flex: none; display: inline-block; }
+.cv-cols { display: grid; gap: 14px; }
+@media (min-width: 700px) { .cv-cols { grid-template-columns: 1fr 1fr; } }
+.cv-cols h3 { margin: 0 0 4px; font-size: calc(14px * var(--fs)); }
+.cv-ins { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; font-size: calc(15px * var(--fs)); line-height: 1.45; }
+.cv-ins li::marker { font-weight: 700; color: var(--muted); }
+.cv-ins .q { display: block; font-weight: 700; }
+.cv-flags { display: grid; gap: 8px; }
+.cv-flag { border-left: 4px solid var(--fc); background: color-mix(in srgb, var(--fc) 10%, transparent); border-radius: 10px; padding: 8px 12px; font-size: calc(14px * var(--fs)); line-height: 1.4; }
+.cv-flag b { display: block; color: var(--fc); }
+.cv-tog { display: flex; gap: 6px; flex-wrap: wrap; }
+.cv-tog button { padding: 4px 12px; border-radius: 999px; background: var(--fill); font-size: calc(13px * var(--fs)); font-weight: 600; color: var(--fg2); }
+.cv-tog button[aria-pressed="true"] { background: var(--blue-soft); color: var(--blue); box-shadow: inset 0 0 0 1.5px var(--blue); }
 </style>
 
 </head>
@@ -962,12 +995,13 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       <div class="up-card">
         <div class="up-icon"><span data-ic="doc"></span></div>
         <h1>Open your files</h1>
-        <p>The traffic file (.xlsx or .csv) builds the dashboard. If seats come in their own file, add it as Capacity; if they are in the same file, one file is enough. You can pick or drop both at once.</p>
+        <p>The traffic file (.xlsx or .csv) builds the dashboard. If seats come in their own file, add it as Capacity; if they are in the same file, one file is enough. Targets come from an Excel file with an Instructions tab; it is kept in this browser and used with every new traffic file.</p>
         <div class="drop" id="dropZone">
           <div id="upIdle" style="display:grid;gap:12px;justify-items:center;width:100%">
             <div class="slots">
               <div class="slot" id="slotT"><span data-ic="doc"></span><span><b>Traffic</b><small id="slotTn">Needed · .xlsx or .csv</small></span><button type="button" class="sbtn tap" id="btnChooseT">Choose</button></div>
               <div class="slot" id="slotC"><span data-ic="plane"></span><span><b>Capacity</b><small id="slotCn">Optional · or in the same file</small></span><button type="button" class="sbtn tap" id="btnChooseC">Choose</button></div>
+              <div class="slot" id="slotG"><span data-ic="gauge"></span><span><b>Targets</b><small id="slotGn">Optional · Excel with an Instructions tab</small></span><button type="button" class="sbtn tap" id="btnChooseG">Choose</button></div>
             </div>
             <button type="button" class="btn btn-primary" id="btnChoose"><span data-ic="upload"></span>Choose files</button>
             <small id="dropHint">or drag one or both files here</small>
@@ -976,6 +1010,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
           <div id="upDone" hidden><svg class="done-mark" viewBox="0 0 64 64" aria-label="Loaded"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 17-19"/></svg></div>
           <input type="file" id="fileInput" multiple accept=".xlsx,.xls,.csv,.tsv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
           <input type="file" id="capInput" accept=".csv,.tsv,.txt,.xlsx,.xls,text/csv" hidden>
+          <input type="file" id="tgInput" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
         </div>
         <div class="up-extra" style="display:grid;gap:10px;justify-items:center;width:100%">
           <p class="up-err" id="upErr" hidden></p>
@@ -1043,7 +1078,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       <div class="sec-head" id="capHead">
         <div class="sec-text"><h2 class="sec-title">Seats, PLF and passengers, read together</h2><p class="period" id="alPeriod"></p></div>
       </div>
-      <div class="seg seg-full capsub" id="capSubSeg" role="tablist" aria-label="Views in this tab"><span class="seg-thumb"></span><button type="button" data-v="sum" aria-pressed="true">Summary</button><button type="button" data-v="air" aria-pressed="false">Airlines</button><button type="button" data-v="trend" aria-pressed="false"><span class="lg">Trends &amp; alerts</span><span class="sm">Trends</span></button><button type="button" data-v="route" aria-pressed="false"><span class="lg">Route detail</span><span class="sm">Routes</span></button></div>
+      <div class="seg seg-full capsub" id="capSubSeg" role="tablist" aria-label="Views in this tab"><span class="seg-thumb"></span><button type="button" data-v="sum" aria-pressed="true">Summary</button><button type="button" data-v="cty" aria-pressed="false"><span class="lg">Country view</span><span class="sm">Country</span></button><button type="button" data-v="air" aria-pressed="false">Airlines</button><button type="button" data-v="trend" aria-pressed="false"><span class="lg">Trends &amp; alerts</span><span class="sm">Trends</span></button><button type="button" data-v="route" aria-pressed="false"><span class="lg">Route detail</span><span class="sm">Routes</span></button></div>
       <div class="cap-banner" id="capBanner" hidden><span id="capBannerT"></span><button type="button" class="tap" id="btnCapBanner">Add capacity file</button></div>
       <div class="csub" data-sub="sum">
       <article class="card exec" id="execCard" style="--d:7">
@@ -1069,6 +1104,43 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
           <div id="grpList"></div>
         </article>
       </div>
+      </div>
+      <div class="csub" data-sub="cty" hidden id="cvRoot">
+      <div class="cv-pick">
+        <label><span>Region</span><select id="cvReg" aria-label="Region"></select></label>
+        <label><span>Country</span><select id="cvCo" aria-label="Country"></select></label>
+        <label><span>City</span><select id="cvCi" aria-label="City"></select></label>
+      </div>
+      <div class="gchips" id="cvGrp" aria-label="Carrier group"></div>
+      <article class="card" id="cvWkCard" style="--d:0">
+        <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-blue)"><span data-ic="plane"></span></span><h2 id="cvWkTitle">Weekly seats to Singapore</h2><p id="cvWkSub"></p></header>
+        <div class="kpis k3" id="cvWkKpis"></div>
+        <div class="cv-tog" id="cvStackTog"><button type="button" data-v="grp" aria-pressed="true">By carrier group</button><button type="button" data-v="air" aria-pressed="false">By airline</button></div>
+        <div class="legend" id="cvStackLegend"></div>
+        <div class="chart" id="cvStack"></div>
+        <div id="cvWkList"></div>
+        <p class="foot-note" id="cvWkNote"></p>
+      </article>
+      <article class="card" id="cvRecCard" style="--d:1">
+        <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-teal)"><span data-ic="chart"></span></span><h2>Seat recovery against 2019</h2><p id="cvRecSub">Each month's seats as a share of the same month in 2019. The dashed line at 100% is 2019.</p></header>
+        <div class="legend" id="cvRecLegend"></div>
+        <div class="chart" id="cvRecChart"></div>
+        <p class="foot-note" id="cvRecLine"></p>
+        <div class="cv-cols" id="cvGap"></div>
+      </article>
+      <article class="card" id="cvPlfCard" style="--d:2">
+        <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-pink)"><span data-ic="gauge"></span></span><h2>Passenger load factor (PLF)</h2><p>How full flights are, by carrier group and airline, against last year and 2019. Tap an airline for its full story.</p><span class="ptag" data-ptag="now" aria-live="polite"></span></header>
+        <div class="assess" id="cvAssess"></div>
+        <div id="cvPlfList"></div>
+        <div class="legend" id="cvPlfLegend"></div>
+        <div class="chart" id="cvPlfChart"></div>
+      </article>
+      <article class="card" id="cvInsCard" style="--d:3">
+        <header class="card-h with-ic"><span class="hic" style="--c:var(--ic-indigo)"><span data-ic="doc"></span></span><h2 id="cvInsTitle">Key market insights</h2><p>Short answers, then what it could mean for Changi.</p></header>
+        <ol class="cv-ins" id="cvIns"></ol>
+        <div class="cv-flags" id="cvFlags"></div>
+        <p class="foot-note" id="cvCaveat"></p>
+      </article>
       </div>
       <div class="csub" data-sub="air" hidden>
       <article class="card" id="tblCard" style="--d:2">
@@ -1226,10 +1298,12 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
         <div class="set-row" id="partRow" hidden><span class="lbl" id="partLbl">Include the latest month</span><label class="switch"><input type="checkbox" id="partSw" role="switch" aria-label="Include the latest month"><span></span></label></div>
         <button type="button" class="set-btn" id="btnCapSet"><span class="set-ic" style="background:var(--ic-teal)"><span data-ic="plane"></span></span><span id="btnCapSetL">Add capacity file</span></button>
         <button type="button" class="set-btn danger" id="btnCapDel" hidden><span class="set-ic" style="background:#ff3b30"><span data-ic="trash"></span></span>Remove capacity file</button>
+        <button type="button" class="set-btn" id="btnTgSet"><span class="set-ic" style="background:var(--ic-orange)"><span data-ic="gauge"></span></span><span id="btnTgSetL">Add targets file</span></button>
+        <button type="button" class="set-btn danger" id="btnTgDel" hidden><span class="set-ic" style="background:#ff3b30"><span data-ic="trash"></span></span>Remove targets file</button>
         <button type="button" class="set-btn danger" id="btnForget" hidden><span class="set-ic" style="background:#ff3b30"><span data-ic="trash"></span></span>Forget saved file</button>
       </div>
       <p class="set-note">Settings and the last file are kept in this browser only.</p>
-      <p class="set-note">Changi Route Pulse <b>v23</b> · 30 Nov 2026</p>
+      <p class="set-note">Changi Route Pulse <b>v25</b> · 30 Nov 2026</p>
     </div>
   </div>
 
@@ -1378,13 +1452,13 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
 
   // ---------- Reference data ----------
   const REGIONS = {
-    'North Asia': ['KOREA', 'SOUTH KOREA', 'REPUBLIC OF KOREA', 'JAPAN', 'CHINA', 'HONG KONG', 'TAIWAN', 'MACAU', 'MACAO', 'MONGOLIA'],
-    'Southeast Asia': ['PHILIPPINES', 'INDONESIA', 'MALAYSIA', 'THAILAND', 'VIETNAM', 'VIET NAM', 'CAMBODIA', 'MYANMAR', 'LAOS', 'BRUNEI', 'TIMOR-LESTE'],
+    'North Asia': ["PEOPLE'S REPUBLIC OF MONGOLIA", 'KOREA', 'SOUTH KOREA', 'REPUBLIC OF KOREA', 'JAPAN', 'CHINA', 'HONG KONG', 'TAIWAN', 'MACAU', 'MACAO', 'MONGOLIA'],
+    'Southeast Asia': ['TIMOR LESTE', 'PHILIPPINES', 'INDONESIA', 'MALAYSIA', 'THAILAND', 'VIETNAM', 'VIET NAM', 'CAMBODIA', 'MYANMAR', 'LAOS', 'BRUNEI', 'TIMOR-LESTE'],
     'South Asia': ['INDIA', 'SRI LANKA', 'BANGLADESH', 'NEPAL', 'MALDIVES', 'PAKISTAN'],
-    'Oceania': ['AUSTRALIA', 'NEW ZEALAND', 'FIJI', 'PAPUA NEW GUINEA'],
+    'Oceania': ['NEW CALEDONIA', 'GUAM', 'PALAU', 'SOLOMON ISLANDS', 'AUSTRALIA', 'NEW ZEALAND', 'FIJI', 'PAPUA NEW GUINEA'],
     'Middle East': ['UNITED ARAB EMIRATES', 'UAE', 'QATAR', 'SAUDI ARABIA', 'TURKEY', 'TURKIYE', 'OMAN', 'BAHRAIN', 'KUWAIT', 'ISRAEL'],
     'Europe': ['UNITED KINGDOM', 'UK', 'GERMANY', 'FRANCE', 'NETHERLANDS', 'SWITZERLAND', 'ITALY', 'SPAIN', 'DENMARK', 'FINLAND', 'SWEDEN', 'NORWAY', 'BELGIUM', 'AUSTRIA', 'POLAND', 'IRELAND', 'GREECE', 'PORTUGAL', 'RUSSIA'],
-    'Americas': ['UNITED STATES', 'USA', 'U.S.A.', 'CANADA', 'BRAZIL', 'MEXICO'],
+    'Americas': ['UNITED STATES OF AMERICA', 'UNITED STATES', 'USA', 'U.S.A.', 'CANADA', 'BRAZIL', 'MEXICO'],
     'Africa': ['SOUTH AFRICA', 'EGYPT', 'KENYA', 'ETHIOPIA', 'MAURITIUS'],
   };
   const REGION_OF = new Map(Object.entries(REGIONS).flatMap(([r, cs]) => cs.map((c) => [c, r])));
@@ -1395,6 +1469,8 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     'UNITED ARAB EMIRATES': 'AE', UAE: 'AE', QATAR: 'QA', 'SAUDI ARABIA': 'SA', TURKEY: 'TR', TURKIYE: 'TR', OMAN: 'OM', BAHRAIN: 'BH', KUWAIT: 'KW', ISRAEL: 'IL',
     'UNITED KINGDOM': 'GB', UK: 'GB', GERMANY: 'DE', FRANCE: 'FR', NETHERLANDS: 'NL', SWITZERLAND: 'CH', ITALY: 'IT', SPAIN: 'ES', DENMARK: 'DK', FINLAND: 'FI', SWEDEN: 'SE',
     NORWAY: 'NO', BELGIUM: 'BE', AUSTRIA: 'AT', POLAND: 'PL', IRELAND: 'IE', GREECE: 'GR', PORTUGAL: 'PT', RUSSIA: 'RU', 'UNITED STATES': 'US', USA: 'US', 'U.S.A.': 'US',
+    'UNITED STATES OF AMERICA': 'US', 'TIMOR LESTE': 'TL', "PEOPLE'S REPUBLIC OF MONGOLIA": 'MN', 'NEW CALEDONIA': 'NC', KAZAKHSTAN: 'KZ', BHUTAN: 'BT', UZBEKISTAN: 'UZ',
+    AZERBAIJAN: 'AZ', CYPRUS: 'CY', DJIBOUTI: 'DJ', 'EQUATORIAL GUINEA': 'GQ', GUAM: 'GU', MOZAMBIQUE: 'MZ', PALAU: 'PW', SEYCHELLES: 'SC', 'SOLOMON ISLANDS': 'SB', ZIMBABWE: 'ZW',
     CANADA: 'CA', BRAZIL: 'BR', MEXICO: 'MX', 'SOUTH AFRICA': 'ZA', EGYPT: 'EG', KENYA: 'KE', ETHIOPIA: 'ET', MAURITIUS: 'MU', 'REST OF WORLD': ''};
   const flagOf = (c) => { const k = ISO[String(c || '').toUpperCase().trim()]; return k ? String.fromCodePoint(...[...k].map((ch) => 127397 + ch.charCodeAt(0))) : ''; };
   const flag = (c) => { const f = flagOf(c); return f ? `<span class="flag" aria-hidden="true">${f}</span>` : ''; };
@@ -1850,6 +1926,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const vis = o.series.filter((s) => !s.hide);
     const all = vis.flatMap((s) => s.values).filter((v) => v != null);
     if (!all.length) { emptyMsg(el, o.empty || 'No data for this selection.'); return; }
+    if (o.ref != null) all.push(o.ref);
     let lo = o.zero ? 0 : d3.min(all), hi = d3.max(all);
     if (!o.zero) { const pad = (hi - lo) * 0.12 || Math.abs(hi) * 0.05 || 1; lo -= pad; hi += pad; }
     const y = d3.scaleLinear().domain([lo, hi]).nice();
@@ -1878,6 +1955,10 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const x = d3.scalePoint().domain(d3.range(n)).range([m.l + 12, W - m.r - 8]);
     svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t)).style('stroke', 'var(--grid)');
     svg.append('g').selectAll('text').data(ticks).join('text').attr('x', m.l - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end').text((t) => o.yFmt(t));
+    if (o.ref != null) {
+      svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(o.ref)).attr('y2', y(o.ref)).style('stroke', 'var(--fg)').style('opacity', 0.55).style('stroke-dasharray', '6 5').style('stroke-width', 1.5);
+      if (o.refLabel) svg.append('text').attr('x', m.l + 6).attr('y', y(o.ref) - 6).style('fill', 'var(--fg2)').style('font-weight', 600).text(o.refLabel);
+    }
     const fit = Math.max(2, Math.floor((W - m.l - m.r) / ((o.xw || 44) * fsK())));
     const step = Math.ceil(n / fit);
     svg.append('g').selectAll('text').data(d3.range(n).filter((i) => i % step === 0)).join('text').attr('x', (i) => x(i)).attr('y', H - 6).attr('text-anchor', 'middle').text((i) => o.x[i]);
@@ -2262,10 +2343,10 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     if (!T) {
       $('#heroEyebrow').textContent = fy + ' so far';
       $('#heroNum').textContent = '—'; $('#heroNum')._v = null;
-      $('#heroSub').textContent = t.none ? 'This file has no targets. Add an Instructions tab with the FY target and the PL 1 to PL 5 levels to see how Changi is tracking.' : `This file has no months from ${fy} yet, so there is nothing to compare with the ${short(t.value)} target.`;
+      $('#heroSub').textContent = t.none ? 'No targets yet. Add a targets file (an Excel file with an Instructions tab: the FY target and PL 1 to PL 5 levels) in Settings or on the Open screen to see how Changi is tracking.' : `This file has no months from ${fy} yet, so there is nothing to compare with the ${short(t.value)} target.`;
       $('#heroMode').hidden = !!t.none;
       badge.hidden = true; $('#heroRing').hidden = true; $('#ladder').innerHTML = ''; $('#plList').innerHTML = ''; $('#heroFoot').textContent = '';
-      $('#ovLede').textContent = t.none ? 'No targets in this file. Traffic, countries and load factors below still work.' : `Target for ${fy}: ${short(t.value)} passengers.`;
+      $('#ovLede').textContent = t.none ? 'No targets yet: add a targets file in Settings. Traffic, countries and load factors below still work.' : `Target for ${fy}: ${short(t.value)} passengers.`;
     } else {
       const P = S.heroMode === 'proj';
       $('#heroMode').hidden = false;
@@ -2780,6 +2861,288 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     return {w, base, M, air, cos};
   }
   S.capGrp = 'all'; S.capSort = {k: 'seats', d: -1}; S.capAll = false; S.capAir = ''; S.anomAll = false;
+  // ======================= Country view (v25) =======================
+  // Carrier groups: SIA Group, the selected country's own airlines, every other airline. Each airline sits in one group per country.
+  const SIA_RE = /^(singapore airlines|scoot|silkair)/i;
+  const HOME_AIR = [
+    [/^9air|air china|beijing capital|china eastern|china southern|chongqing airlines|guangxi beibu|hainan airlines|hebei airlines|juneyao|loong air|shandong airlines|shanghai airlines|shenzhen airlines|sichuan airlines|spring airlines|tianjin airlines|urumqi air|west air|xiamen airlines/i, 'CN'],
+    [/aero dili/i, 'TL'], [/^batik air/i, 'ID,MY'], [/air asia x|air borneo|^airasia berhad|firefly|malaysia airlines|malindo/i, 'MY'],
+    [/air busan|air premia|asiana|eastar|jeju air|korean air|t'?way/i, 'KR'], [/air canada/i, 'CA'], [/air france/i, 'FR'],
+    [/air india|indigo|goair|jet airways|vistara/i, 'IN'], [/air japan|all nippon|japan airlines|peach aviation|zipair/i, 'JP'], [/air macau/i, 'MO'],
+    [/air mauritius/i, 'MU'], [/air new zealand/i, 'NZ'], [/air niugini/i, 'PG'], [/air pacific/i, 'FJ'], [/airasia cambodia|cambodia airways|lanmei/i, 'KH'],
+    [/aircalin/i, 'NC'], [/asia cargo|citilink|garuda|indonesia airasia|lion mentari|pelita air|transnusa/i, 'ID'], [/atlas air|delta air|united airlines|united parcel/i, 'US'],
+    [/bamboo|jetstar pacific|pacific airlines|sun phu quoc|^vietjet|vietnam airlines/i, 'VN'], [/bangkok airways|thai airasia|thai airways|thai lion|thai vietjet/i, 'TH'],
+    [/bhutan airlines|drukair/i, 'BT'], [/biman|regent airways|us-bangla/i, 'BD'], [/british airways|norwegian air uk|tui airways/i, 'GB'], [/tui airlines/i, 'NL'],
+    [/cathay|greater bay|hk express/i, 'HK'], [/cebu pacific|philippine airlines|philippines airasia/i, 'PH'], [/china airlines|eva air|starlux/i, 'TW'],
+    [/emirates|etihad/i, 'AE'], [/ethiopian/i, 'ET'], [/finnair/i, 'FI'], [/gulf air/i, 'BH'], [/jetstar airways|qantas/i, 'AU'], [/klm/i, 'NL'], [/lao airlines/i, 'LA'],
+    [/lot polish/i, 'PL'], [/lufthansa/i, 'DE'], [/miat/i, 'MN'], [/myanmar/i, 'MM'], [/oman air/i, 'OM'], [/qatar/i, 'QA'], [/royal brunei/i, 'BN'], [/saudi/i, 'SA'],
+    [/scat/i, 'KZ'], [/sri ?lankan/i, 'LK'], [/swiss/i, 'CH'], [/travel service/i, 'CZ'], [/turkish/i, 'TR'], [/uzbekistan/i, 'UZ']];
+  const homeOf = (a) => { for (const [re, cc] of HOME_AIR) if (re.test(a)) return cc.split(','); return []; };
+  const isoOf = (co) => ISO[String(co || '').toUpperCase().trim()] || '';
+  const cgOf = (a, co) => { const t = String(a).trim(); if (SIA_RE.test(t)) return 'sia'; const k = isoOf(co); return k && !OTHER_AIR.test(t) && homeOf(t).includes(k) ? 'home' : 'oth'; };
+  const DEMONYM = {CN: 'Chinese', HK: 'Hong Kong', MO: 'Macau', TW: 'Taiwanese', JP: 'Japanese', KR: 'Korean', MN: 'Mongolian', ID: 'Indonesian', MY: 'Malaysian', TH: 'Thai',
+    VN: 'Vietnamese', PH: 'Philippine', KH: 'Cambodian', MM: 'Myanmar', LA: 'Lao', BN: 'Brunei', TL: 'Timorese', IN: 'Indian', LK: 'Sri Lankan', BD: 'Bangladeshi', BT: 'Bhutanese',
+    AU: 'Australian', NZ: 'New Zealand', FJ: 'Fijian', PG: 'PNG', AE: 'UAE', QA: 'Qatari', GB: 'UK', US: 'US', DE: 'German', FR: 'French', NL: 'Dutch', TR: 'Turkish', CH: 'Swiss'};
+  const homeLabel = (co) => (DEMONYM[isoOf(co)] || nice(co)) + ' carriers';
+  const CGK = ['sia', 'home', 'oth'];
+  const CGC = {sia: 'var(--s1)', home: 'var(--s2)', oth: 'var(--s3)'};
+  const cgName = (k, co) => k === 'sia' ? 'SIA Group' : k === 'home' ? homeLabel(co) : 'Other foreign carriers';
+  const cgShort = (k, co) => k === 'sia' ? 'SIA' : k === 'home' ? (DEMONYM[isoOf(co)] || 'Home') : 'Other';
+  S.cv = {reg: '', co: '', ci: '', g: 'all', stack: 'grp', wkAll: false, plfAll: false, gapAll: false};
+  const daysIn = (i) => new Date(Math.floor(i / 12), (i % 12) + 1, 0).getDate();
+  const wkOf = (seats, i) => seats / daysIn(i) * 7 / 2; // monthly two-way seats → average week, one way
+  const i19 = (i) => 2019 * 12 + (((i % 12) + 12) % 12);
+  // SilkAir merged into Singapore Airlines in 2021: count it as Singapore Airlines so airline-level comparisons with 2019 stay fair.
+  const SQ_NAME = 'SINGAPORE AIRLINES LIMITED';
+  const cvAir = (a) => /^silkair/i.test(String(a).trim()) ? SQ_NAME : a;
+  const n0 = (v) => v == null || !isFinite(v) ? '—' : Math.round(v).toLocaleString('en-US');
+  const recP = (a, b) => b > 0 ? a / b * 100 : null;
+  const recS = (v) => v == null ? '—' : Math.round(v) + '%';
+  // Sum seats, passengers and PLF over the months that pass ok(i), by key.
+  function cvAcc(rs, ok, keyFn) {
+    const m = new Map();
+    const add = (k, r, st) => { let o = m.get(k); if (!o) m.set(k, o = {seats: 0, pax: 0, ms: 0, mp: 0}); o.seats += st; o.pax += r.pax || 0; if (okLf(r)) { o.ms += r.pax / r.lf; o.mp += r.pax; } };
+    for (const r of rs) { if (!ok(r.i)) continue; const st = seatOf(r); add('*', r, st); if (keyFn) add(keyFn(r), r, st); }
+    const get = (k) => { const o = m.get(k == null ? '*' : k); return o ? {seats: o.seats, pax: o.pax, plf: o.ms ? o.mp / o.ms * 100 : null} : {seats: 0, pax: 0, plf: null}; };
+    get.keys = () => [...m.keys()].filter((k) => k !== '*');
+    return get;
+  }
+  function cvLists() {
+    const D = S.D, L = D.last, by = new Map();
+    for (const r of D.recs) { if (r.i <= L - 12 || r.i > L) continue; by.set(r.co, (by.get(r.co) || 0) + seatOf(r)); }
+    const cos = [...by].filter(([, v]) => v > 0).map(([co, v]) => ({co, v, rg: regionOf(co)})).sort((a, b) => b.v - a.v);
+    const pri = (rg) => rg === 'North Asia' ? 0 : rg === 'Southeast Asia' ? 1 : 2;
+    const regs = [...new Set(cos.map((c) => c.rg))].sort((a, b) => pri(a) - pri(b) || cos.filter((c) => c.rg === b).reduce((t, c) => t + c.v, 0) - cos.filter((c) => c.rg === a).reduce((t, c) => t + c.v, 0));
+    return {cos, regs, pri};
+  }
+  function renderCountryView() {
+    if (!S.D || !$('#cvRoot')) return;
+    const D = S.D, cv = S.cv, L = D.last, {cos, regs, pri} = cvLists();
+    if (cv.reg && !regs.includes(cv.reg)) cv.reg = '';
+    let pool = cos.filter((c) => !cv.reg || c.rg === cv.reg);
+    if (!cv.reg) pool = [...pool].sort((a, b) => pri(a.rg) - pri(b.rg) || b.v - a.v);
+    if (!pool.some((c) => c.co === cv.co)) { cv.co = (S.f.country && pool.some((c) => c.co === S.f.country)) ? S.f.country : (pool[0] || {}).co || ''; cv.ci = ''; }
+    $('#cvReg').innerHTML = `<option value="">All regions</option>` + regs.map((r) => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+    $('#cvReg').value = cv.reg;
+    const opt = (c) => `<option value="${esc(c.co)}">${esc(flagOf(c.co) + ' ' + nice(c.co))}</option>`;
+    $('#cvCo').innerHTML = cv.reg ? pool.map(opt).join('') : regs.map((rg) => `<optgroup label="${esc(rg)}">${pool.filter((c) => c.rg === rg).map(opt).join('')}</optgroup>`).join('');
+    $('#cvCo').value = cv.co;
+    if (!cv.co) { emptyMsg($('#cvWkList'), 'No countries with seats in the last 12 months.'); return; }
+    const co = cv.co, all = D.recs.filter((r) => r.co === co);
+    all.forEach((r) => { if (r._cgc !== co) { r._cg = cgOf(r.a, co); r._cgc = co; } });
+    const cis = [...groupBy(all.filter((r) => r.i > L - 12), 'ci')].map(([ci, rs]) => [ci, rs.reduce((t, r) => t + seatOf(r), 0)]).filter((x) => x[1] > 0).sort((a, b) => b[1] - a[1]);
+    if (cv.ci && !cis.some((x) => x[0] === cv.ci)) cv.ci = '';
+    $('#cvCi').innerHTML = `<option value="">All cities (${cis.length})</option>` + cis.map(([ci]) => `<option value="${esc(ci)}">${esc(nice(ci))}</option>`).join('');
+    $('#cvCi').value = cv.ci;
+    const rsAll = cv.ci ? all.filter((r) => r.ci === cv.ci) : all;
+    const rs = cv.g === 'all' ? rsAll : rsAll.filter((r) => r._cg === cv.g);
+    const where = (cv.ci ? nice(cv.ci) + ', ' : '') + nice(co);
+    const gName = (k) => cgName(k, co);
+    // Group chips
+    const airIn = (k) => new Set(rsAll.filter((r) => r.i > L - 12 && seatOf(r) > 0 && (k === 'all' || r._cg === k)).map((r) => r.a)).size;
+    $('#cvGrp').innerHTML = [['all', 'All carriers', 'var(--blue)', '∑'], ...CGK.map((k) => [k, gName(k), CGC[k], cgShort(k, co)[0]])]
+      .map(([k, l, c, i]) => `<button type="button" class="tap" data-cvg="${k}" aria-pressed="${cv.g === k}" style="--gc:${c}"><i>${esc(i)}</i>${esc(l)} <small>${airIn(k)}</small></button>`).join('');
+    const gTag = cv.g === 'all' ? '' : ` · ${gName(cv.g)} only`;
+
+    // ---- 1. Latest weekly seats vs last year and 2019 ----
+    const Ly = L - 12, P = i19(L), has19 = P >= D.first;
+    const mG = (i) => cvAcc(rsAll, (j) => j === i, (r) => r._cg), mA = (i) => cvAcc(rs, (j) => j === i, (r) => cvAir(r.a));
+    const gN = mG(L), gY = mG(Ly), g9 = mG(P), aN = mA(L), aY = mA(Ly), a9 = mA(P);
+    const tot = (acc) => cv.g === 'all' ? acc().seats : acc(cv.g).seats;
+    const wN = wkOf(tot(gN), L), wY = wkOf(tot(gY), Ly), w9 = has19 ? wkOf(tot(g9), P) : null;
+    $('#cvWkTitle').innerHTML = `${flag(co)} ${esc(where)}: weekly seats to Singapore`;
+    $('#cvWkSub').textContent = `An average week in ${mlabY(L)} (latest full month), against ${mlabY(Ly)} and ${mlabY(P)}. One way, estimated from the monthly file${gTag}.`;
+    const yo = recP(wN, wY), rc = w9 ? recP(wN, w9) : null;
+    $('#cvWkKpis').innerHTML =
+      `<div class="kpi"><div class="kpi-l">Seats a week · ${esc(mlabY(L))} <span class="est">est.</span></div><div class="kpi-v">${n0(wN)}</div><div class="kpi-s">${pill(pct(yo == null ? null : yo - 100), tone(yo == null ? null : yo - 100))}<span>vs last year</span></div></div>` +
+      `<div class="kpi"><div class="kpi-l">Same week last year · ${esc(mlabY(Ly))}</div><div class="kpi-v">${n0(wY)}</div><div class="kpi-s"><span>${wN - wY >= 0 ? '+' : '−'}${n0(Math.abs(wN - wY))} seats a week now</span></div></div>` +
+      `<div class="kpi"><div class="kpi-l">Recovery vs 2019 · ${esc(mlabY(P))}</div><div class="kpi-v" style="color:var(${rc == null ? '--fg' : rc >= 100 ? '--green' : rc >= 90 ? '--orange' : '--red'})">${recS(rc)}</div><div class="kpi-s"><span>${w9 ? `2019: ${n0(w9)} seats a week` : 'No 2019 seats in the file'}</span></div></div>`;
+    // Stacked bars
+    $$('#cvStackTog button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === cv.stack)));
+    let keys, nameOf, colOf, accs;
+    if (cv.stack === 'grp') {
+      keys = CGK.filter((k) => (cv.g === 'all' || k === cv.g) && (gN(k).seats || gY(k).seats || g9(k).seats)); nameOf = gName; colOf = (k) => CGC[k]; accs = [g9, gY, gN];
+    } else {
+      const top = aN.keys().concat(aY.keys(), a9.keys()).filter((v, i, a) => a.indexOf(v) === i).sort((p, q) => aN(q).seats - aN(p).seats || aY(q).seats - aY(p).seats);
+      const pal = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)', 'var(--s5)', 'var(--ic-teal)', 'var(--ic-indigo)'];
+      const big = top.slice(0, 7), rest = top.slice(7);
+      keys = big.concat(rest.length ? ['__rest'] : []);
+      nameOf = (k) => k === '__rest' ? `${rest.length} other airline${rest.length > 1 ? 's' : ''}` : capName(k);
+      colOf = (k) => k === '__rest' ? 'var(--ic-gray)' : pal[big.indexOf(k) % pal.length];
+      const wrap = (acc) => (k) => k === '__rest' ? {seats: rest.reduce((t, a) => t + acc(a).seats, 0)} : acc(k);
+      accs = [wrap(a9), wrap(aY), wrap(aN)];
+    }
+    const stRows = [[P, `${mlabY(P)} · 2019`, accs[0]], [Ly, `${mlabY(Ly)} · last year`, accs[1]], [L, `${mlabY(L)} · now`, accs[2]]]
+      .filter(([i]) => i >= D.first).map(([i, lab, acc]) => ({lab, segs: keys.map((k) => ({k, name: nameOf(k), color: colOf(k), v: wkOf(acc(k).seats, i)}))}));
+    $('#cvStackLegend').innerHTML = keys.map((k) => `<span><i style="background:${colOf(k)}"></i>${esc(nameOf(k))}</span>`).join('');
+    mount($('#cvStack'), (a) => drawCvStack($('#cvStack'), stRows, a));
+    // Breakdown list
+    const row = (o) => `<${o.air ? `button type="button" data-air="${esc(o.air)}"` : 'div'} class="cvrow tap${o.cls ? ' ' + o.cls : ''}">` +
+      `<span class="who">${o.ic}<span class="nm">${esc(o.name)}</span>${o.badge || ''}</span>` +
+      `<span class="num"><b>${o.big}</b>${o.s1 ? `<small>${o.s1}</small>` : ''}${o.s2 ? `<small>${o.s2}</small>` : ''}</span>${o.sub ? `<span class="sub">${o.sub}</span>` : ''}</${o.air ? 'button' : 'div'}>`;
+    const wkRow = (name, ic0, n, y, r9, share, extra) => {
+      const yy = recP(n, y), rr = r9 ? recP(n, r9) : null;
+      const s1 = n && !y ? 'new vs last year' : !n && y ? 'stopped since last year' : `<span style="color:var(${yy == null || Math.abs(yy - 100) < 0.05 ? '--muted' : yy > 100 ? '--green' : '--red'})">${esc(pct(yy == null ? null : yy - 100))}</span> vs last year`;
+      const s2 = (has19 ? (r9 ? `${recS(rr)} of 2019` : 'not flying in 2019') : '') + (share != null ? ` · ${share.toFixed(1)}% share` : '');
+      return Object.assign({name, ic: ic0, big: n0(n) + '<small style="font-weight:500"> /wk</small>', s1, s2}, extra || {});
+    };
+    const totN = wN || 1;
+    let html = row(wkRow(`All carriers${gTag ? gTag.replace(' · ', ', ') : ''}`, `<span class="cvdot" style="background:var(--fg2)"></span>`, wN, wY, w9, null, {cls: 'tot'}));
+    if (cv.g === 'all') html += CGK.filter((k) => gN(k).seats || gY(k).seats).map((k) => row(wkRow(gName(k), `<span class="cvdot" style="background:${CGC[k]}"></span>`, wkOf(gN(k).seats, L), wkOf(gY(k).seats, Ly), has19 ? wkOf(g9(k).seats, P) : 0, wkOf(gN(k).seats, L) / totN * 100, {cls: 'grp'}))).join('');
+    const airs = aN.keys().concat(aY.keys()).filter((v, i, a) => a.indexOf(v) === i).map((a) => ({a, n: wkOf(aN(a).seats, L), y: wkOf(aY(a).seats, Ly), r: has19 ? wkOf(a9(a).seats, P) : 0}))
+      .filter((x) => x.n || x.y).sort((p, q) => q.n - p.n || q.y - p.y);
+    const LIM = 10, showA = cv.wkAll ? airs : airs.slice(0, LIM);
+    html += `<p class="foot-note" style="margin:10px 2px 2px">Airlines${gTag}</p>` + showA.map((x) => row(wkRow(capName(x.a), avatar(x.a).replace('class="av"', 'class="av sm"'), x.n, x.y, x.r, x.n / totN * 100, {air: x.a, badge: cv.g === 'all' ? `<span class="gb" style="--gc:${CGC[cgOf(x.a, co)]}"><i>${esc(cgShort(cgOf(x.a, co), co)[0])}</i>${esc(cgShort(cgOf(x.a, co), co))}</span>` : ''}))).join('');
+    if (airs.length > LIM) html += `<button type="button" class="txt-btn tap" data-cvmore="wkAll" style="font-size:calc(14px * var(--fs))">${cv.wkAll ? 'Show fewer' : `Show all ${airs.length} airlines`}</button>`;
+    $('#cvWkList').innerHTML = html;
+    $('#cvWkNote').textContent = `Estimates: the file has monthly seats for arrivals and departures together. An average week = the month's seats ÷ days in the month × 7, halved for one direction (to Singapore). Per-day averaging evens out months of different lengths; the weeks are not exact calendar weeks.${hasCap() ? '' : ' No capacity file loaded, so seats = passengers ÷ load factor.'}${has19 ? '' : ' The file starts after 2019, so there is no 2019 comparison.'}`;
+
+    // ---- 2. Recovery vs 2019, last 12 months ----
+    const ms = []; for (let i = L - 11; i <= L; i++) ms.push(i);
+    const sNow = new Map(), s19 = new Map();
+    const bump = (m, k, v) => m.set(k, (m.get(k) || 0) + v);
+    const set12 = new Set(ms), set19 = new Set(ms.map(i19));
+    for (const r of rsAll) {
+      const st = seatOf(r); if (!st) continue;
+      if (set12.has(r.i)) { bump(sNow, '*|' + r.i, st); bump(sNow, r._cg + '|' + r.i, st); }
+      if (set19.has(r.i)) { bump(s19, '*|' + r.i, st); bump(s19, r._cg + '|' + r.i, st); }
+    }
+    const recOf = (k) => ms.map((i) => { const b = s19.get(k + '|' + i19(i)) || 0; return b > 0 ? (sNow.get(k + '|' + i) || 0) / b * 100 : null; });
+    const sum12 = (m, k, f) => ms.reduce((t, i) => t + (m.get(k + '|' + f(i)) || 0), 0);
+    const r12 = (k) => { const b = sum12(s19, k, i19); return b > 0 ? sum12(sNow, k, (i) => i) / b * 100 : null; };
+    const b19all = sum12(s19, '*', i19);
+    const showK = CGK.filter((k) => sum12(s19, k, i19) >= b19all * 0.03 && sum12(sNow, k, (i) => i) > 0);
+    const small = CGK.filter((k) => !showK.includes(k) && (sum12(sNow, k, (i) => i) > 0 || sum12(s19, k, i19) > 0));
+    const series = [{key: 'all', name: 'All carriers', short: 'All', color: 'var(--fg2)', width: 3, values: recOf('*')}]
+      .concat(showK.map((k) => ({key: k, name: gName(k), short: cgShort(k, co), color: CGC[k], values: recOf(k)})));
+    $('#cvRecLegend').innerHTML = series.map((x) => `<span><i style="background:${x.color}"></i>${esc(x.name)}</span>`).join('') + `<span><i class="dash"></i>2019 = 100%</span>`;
+    mount($('#cvRecChart'), (a) => lineChart($('#cvRecChart'), {x: ms.map(mlabY), tipX: ms.map((i) => `${mlabY(i)} vs ${mlabY(i19(i))}`), label: `Seat recovery against 2019 for ${where}`, yFmt: (v) => v.toFixed(0) + '%', tipFmt: (v) => v.toFixed(0) + '%', series, xw: 56, height: Math.round(230 + 20 * fsK()), endLabels: true, ref: 100, refLabel: '2019', empty: 'No 2019 seats to compare with.'}, a));
+    $('#cvRecLine').innerHTML = b19all ? `<b>${esc(mlabY(L - 11))}–${esc(mlabY(L))}</b>: all carriers ${recS(r12('*'))} of the same months in 2019. ` + CGK.filter((k) => r12(k) != null || sum12(sNow, k, (i) => i) > 0).map((k) => `${esc(gName(k))} ${r12(k) == null ? 'new since 2019' : recS(r12(k))}`).join(' · ') + '.' + (small.length ? ` ${small.map(gName).join(' and ')} too small in 2019 to chart.` : '') : 'No 2019 seats in the file for this selection.';
+    // Where seats are short of, or above, 2019
+    const wk12 = 365.25 / 7 * 2; // 12 months of two-way seats → one-way seats a week
+    const gapBy = (key) => {
+      const m = new Map();
+      for (const r of rs) { const st = seatOf(r); if (!st) continue; const kk = key === 'a' ? cvAir(r.a) : r[key]; const o = m.get(kk) || {n: 0, b: 0}; if (set12.has(r.i)) o.n += st; if (set19.has(r.i)) o.b += st; m.set(kk, o); }
+      return [...m].map(([k, o]) => ({k, d: (o.n - o.b) / wk12, rec: recP(o.n, o.b), n: o.n})).filter((x) => Math.abs(x.d) >= 1).sort((p, q) => p.d - q.d);
+    };
+    const gapList = (arr, key) => {
+      const pick = cv.gapAll ? arr : arr.filter((x) => x.d < 0).slice(0, 5).concat(arr.filter((x) => x.d > 0).slice(-3).reverse());
+      if (!pick.length) return '<p class="empty">No change against 2019.</p>';
+      return pick.map((x) => row({name: key === 'a' ? capName(x.k) : nice(x.k), ic: key === 'a' ? avatar(x.k).replace('class="av"', 'class="av sm"') : '', air: key === 'a' ? x.k : null,
+        big: `<span style="color:var(${x.d < 0 ? '--red' : '--green'})">${x.d < 0 ? '−' : '+'}${n0(Math.abs(x.d))}</span><small style="font-weight:500"> /wk</small>`,
+        s1: x.rec == null ? 'not flying in 2019' : !x.n ? 'not flying now' : `${recS(x.rec)} of 2019`})).join('');
+    };
+    const gC = gapBy('ci'), gA = gapBy('a');
+    $('#cvGap').innerHTML = `<div><h3>Cities against 2019</h3>${gapList(gC, 'ci')}</div><div><h3>Airlines against 2019</h3>${gapList(gA, 'a')}</div>` +
+      ((gC.length > 8 || gA.length > 8) ? `<button type="button" class="txt-btn tap" data-cvmore="gapAll" style="font-size:calc(14px * var(--fs))">${cv.gapAll ? 'Show fewer' : 'Show every city and airline'}</button>` : '') +
+      `<p class="foot-note" style="grid-column:1/-1">Seats a week, one way, last 12 months against the same months of 2019${gTag}. Biggest shortfalls first, then the biggest gains.</p>`;
+
+    // ---- 3. PLF ----
+    const w = win(S.f), inW = (i) => i >= w.s && i <= w.e, inP = (i) => i >= w.ps && i <= w.pe;
+    const w19 = new Set(); for (let i = w.s; i <= w.e; i++) w19.add(i19(i));
+    const in9 = (i) => w19.has(i);
+    const pG = [inW, inP, in9].map((t) => cvAcc(rsAll, t, (r) => r._cg)), pA = [inW, inP, in9].map((t) => cvAcc(rs, t, (r) => cvAir(r.a)));
+    const plfOf = (accs3, k) => { const [c, p, n] = accs3.map((a) => a(k)); return {plf: c.plf, dY: c.plf != null && p.plf != null ? c.plf - p.plf : null, d9: c.plf != null && n.plf != null ? c.plf - n.plf : null, cg: p.seats ? (c.seats / p.seats - 1) * 100 : null, pg: p.pax ? (c.pax / p.pax - 1) * 100 : null, seats: c.seats, pax: c.pax}; };
+    const sc = (v, t) => `color:var(${v == null || Math.abs(v) < t ? '--muted' : v > 0 ? '--green' : '--red'})`;
+    const plfRow = (name, ic0, x, extra) => Object.assign({name, ic: ic0, big: lfs(x.plf),
+      s1: `<span style="${sc(x.dY, 0.3)}">${esc(ppt(x.dY))}</span> vs last year · <span style="${sc(x.d9, 0.3)}">${esc(ppt(x.d9))}</span> vs 2019`,
+      sub: `Seats <b style="${sc(x.cg, 0.05)}">${esc(pct(x.cg))}</b> · passengers <b style="${sc(x.pg, 0.05)}">${esc(pct(x.pg))}</b> vs ${esc(w.cname)}`}, extra || {});
+    const T = cv.g === 'all' ? plfOf(pG, null) : plfOf(pG, cv.g);
+    const gap = T.pg != null && T.cg != null ? T.pg - T.cg : null;
+    const st = gap == null ? null : gap > 1 ? ['Demand is running ahead of seats', 'var(--green)'] : gap < -1 ? ['Seats are running ahead of demand', 'var(--orange)'] : ['Demand is keeping pace with seats', 'var(--blue)'];
+    $('#cvAssess').style.setProperty('--ac', st ? st[1] : 'var(--blue)');
+    $('#cvAssess').innerHTML = st ? `<b class="h">${st[0]}</b><p>${esc(where)}${esc(gTag)}: seats ${esc(pct(T.cg))} and passengers ${esc(pct(T.pg))} against ${esc(w.cname)}, so PLF moved ${esc(ppt(T.dY))} to ${esc(lfs(T.plf))}. Read the three together: a PLF drop with more passengers can still be healthy growth.</p>` : '<p>Not enough data in this period to compare.</p>';
+    let ph = row(plfRow(`All carriers${gTag ? gTag.replace(' · ', ', ') : ''}`, `<span class="cvdot" style="background:var(--fg2)"></span>`, T, {cls: 'tot'}));
+    if (cv.g === 'all') ph += CGK.filter((k) => pG[0](k).seats).map((k) => row(plfRow(gName(k), `<span class="cvdot" style="background:${CGC[k]}"></span>`, plfOf(pG, k), {cls: 'grp'}))).join('');
+    const pAir = pA[0].keys().map((a) => Object.assign({a}, plfOf(pA, a))).filter((x) => x.seats > 0 && x.plf != null).sort((p, q) => q.seats - p.seats);
+    const pShow = cv.plfAll ? pAir : pAir.slice(0, 10);
+    ph += `<p class="foot-note" style="margin:10px 2px 2px">Airlines${gTag}, biggest first</p>` + pShow.map((x) => row(plfRow(capName(x.a), avatar(x.a).replace('class="av"', 'class="av sm"'), x, {air: x.a}))).join('');
+    if (pAir.length > 10) ph += `<button type="button" class="txt-btn tap" data-cvmore="plfAll" style="font-size:calc(14px * var(--fs))">${cv.plfAll ? 'Show fewer' : `Show all ${pAir.length} airlines`}</button>`;
+    $('#cvPlfList').innerHTML = ph;
+    // PLF trend, last 12 months
+    const plfSer = (k, off) => ms.map((i) => cvAccCache(rsAll, i + off)(k).plf);
+    const cache = new Map();
+    function cvAccCache(r0, i) { if (!cache.has(i)) cache.set(i, cvAcc(r0, (j) => j === i, (r) => r._cg)); return cache.get(i); }
+    const pk = cv.g === 'all' ? null : cv.g;
+    const pser = [{key: 'all', name: cv.g === 'all' ? 'All carriers' : gName(cv.g), short: cv.g === 'all' ? 'All' : cgShort(cv.g, co), color: cv.g === 'all' ? 'var(--fg2)' : CGC[cv.g], width: 3, values: plfSer(pk, 0)},
+      {key: 'ly', name: 'Same month last year', short: 'LY', color: 'var(--muted)', dash: '5 4', dot: false, values: plfSer(pk, -12)}]
+      .concat(cv.g === 'all' ? showK.map((k) => ({key: k, name: gName(k), short: cgShort(k, co), color: CGC[k], values: plfSer(k, 0)})) : []);
+    $('#cvPlfLegend').innerHTML = pser.map((x) => `<span><i class="${x.dash ? 'dash' : ''}" style="background:${x.color}"></i>${esc(x.name)}</span>`).join('');
+    mount($('#cvPlfChart'), (a) => lineChart($('#cvPlfChart'), {x: ms.map(mlabY), tipX: ms.map(mlabY), label: `Monthly PLF for ${where}`, yFmt: (v) => v.toFixed(0) + '%', tipFmt: (v) => v.toFixed(1) + '%', series: pser, xw: 56, height: Math.round(220 + 20 * fsK()), endLabels: true}, a));
+
+    // ---- 4. Key market insights ----
+    const ins = [], flags = [];
+    const rAll = r12('*'), rS = r12('sia'), rH = r12('home'), rO = r12('oth');
+    ins.push(['Has seat capacity recovered to 2019?', !has19 || rAll == null ? 'No 2019 seats in the file to compare with.' :
+      `${rAll >= 100 ? 'Yes' : rAll >= 95 ? 'Almost' : 'Not yet'}. Last 12 months ${recS(rAll)} of 2019; the latest week about ${n0(wkOf(gN().seats, L))} seats, ${recS(recP(gN().seats, g9().seats))} of ${mlabY(P)}.`]);
+    const chg = airs.map((x) => ({a: x.a, d: x.n - x.y})).filter((x) => Math.abs(x.d) >= Math.max(50, wN * 0.01));
+    const ups = chg.filter((x) => x.d > 0).sort((p, q) => q.d - p.d).slice(0, 2), dns = chg.filter((x) => x.d < 0).sort((p, q) => p.d - q.d).slice(0, 2);
+    const gch = CGK.filter((k) => gY(k).seats || gN(k).seats).map((k) => `${cgShort(k, co)} ${pct(gY(k).seats ? (gN(k).seats / gY(k).seats - 1) * 100 : null)}`).join(', ');
+    ins.push(['Who is driving the change?', `Against ${mlabY(Ly)}: ${gch}.` + (ups.length ? ` Most added: ${ups.map((x) => `${capName(x.a)} (+${n0(x.d)}/wk)`).join(', ')}.` : '') + (dns.length ? ` Most cut: ${dns.map((x) => `${capName(x.a)} (−${n0(-x.d)}/wk)`).join(', ')}.` : '') + (!ups.length && !dns.length ? ' No airline moved by more than 1%.' : '')]);
+    ins.push([`SIA Group vs ${homeLabel(co)}?`, rS == null && rH == null ? 'Not enough 2019 seats for either group to compare.' : rH == null ? `${homeLabel(co)} ${sum12(sNow, 'home', (i) => i) ? 'are new since 2019' : 'do not fly here'}; SIA Group is at ${recS(rS)} of 2019.` : rS == null ? `SIA Group ${sum12(sNow, 'sia', (i) => i) ? 'is new since 2019' : 'does not fly here'}; ${homeLabel(co)} are at ${recS(rH)}.` :
+      `SIA Group is at ${recS(rS)} of 2019 and ${homeLabel(co)} at ${recS(rH)}: ${Math.abs(rS - rH) < 5 ? 'recovering at about the same pace' : rS > rH ? `SIA Group ${Math.round(rS - rH)} points ahead` : `SIA Group ${Math.round(rH - rS)} points behind`}.` + (rO != null ? ` Other foreign carriers ${recS(rO)}.` : '')]);
+    const TT = plfOf(pG, null);
+    ins.push(['Is PLF improving, and is demand keeping pace?', TT.plf == null ? 'No load factor data for this period.' :
+      `PLF ${lfs(TT.plf)} in ${w.name}, ${ppt(TT.dY)} on last year and ${ppt(TT.d9)} on 2019. Seats ${pct(TT.cg)}, passengers ${pct(TT.pg)}: ${TT.pg == null || TT.cg == null ? '' : TT.pg - TT.cg > 1 ? 'demand is running ahead of seats.' : TT.pg - TT.cg < -1 ? 'seats are running ahead of demand.' : 'demand is keeping pace.'}`]);
+    const cDn = gC.filter((x) => x.d < 0)[0], cUp = gC.filter((x) => x.d > 0).slice(-1)[0], aDn = gA.filter((x) => x.d < 0)[0], aUp = gA.filter((x) => x.d > 0).slice(-1)[0];
+    const gpt = (x, nm) => `${nm} (${x.d < 0 ? '−' : '+'}${n0(Math.abs(x.d))}/wk, ${x.rec == null ? 'new' : !x.n ? 'stopped' : recS(x.rec) + ' of 2019'})`;
+    ins.push(['Where are the biggest gaps and gains against 2019?', [cDn || aDn ? `Short: ${[cDn && gpt(cDn, nice(cDn.k)), aDn && gpt(aDn, capName(aDn.k))].filter(Boolean).join(', ')}.` : '', cUp || aUp ? `Ahead: ${[cUp && gpt(cUp, nice(cUp.k)), aUp && gpt(aUp, capName(aUp.k))].filter(Boolean).join(', ')}.` : ''].filter(Boolean).join(' ') || 'No change against 2019.']);
+    $('#cvInsTitle').innerHTML = `${flag(co)} ${esc(where)}: key market insights`;
+    $('#cvIns').innerHTML = ins.map(([q, a]) => `<li><span class="q">${esc(q)}</span>${esc(a)}</li>`).join('');
+    // Opportunities and risks for Changi
+    const totSeats = TT.seats || 1;
+    const air12 = gA.length ? gA : [];
+    pAir.filter((x) => x.seats / totSeats >= 0.03 && x.plf >= 85).forEach((x) => {
+      const g = air12.find((y) => y.k === x.a);
+      if (g && g.rec != null && g.rec < 95) flags.push({c: 'var(--green)', t: 'Opportunity · restore seats', x: `${capName(x.a)} flies ${lfs(x.plf)} full with seats at ${recS(g.rec)} of 2019: a case to add seats back.`});
+    });
+    pAir.filter((x) => x.seats / totSeats >= 0.03 && x.cg != null && x.cg > 5 && x.dY != null && x.dY < -2).forEach((x) => flags.push({c: 'var(--orange)', t: 'Watch · demand support', x: `${capName(x.a)}: seats ${pct(x.cg)} on last year but PLF ${ppt(x.dY)}. Demand-generation support could help fill the new seats.`}));
+    if (rS != null && rH != null && Math.abs(rS - rH) >= 10) flags.push({c: 'var(--blue)', t: 'Airline engagement', x: rS < rH ? `SIA Group (${recS(rS)}) lags ${homeLabel(co)} (${recS(rH)}) against 2019: room for SIA Group to restore capacity.` : `${homeLabel(co)} (${recS(rH)}) lag SIA Group (${recS(rS)}) against 2019: worth engaging them on adding seats.`});
+    gC.filter((x) => x.rec != null && x.rec < 70 && -x.d >= (b19all / wk12) * 0.05).slice(0, 2).forEach((x) => flags.push({c: 'var(--red)', t: 'Route gap', x: `${nice(x.k)} is at ${recS(x.rec)} of 2019 (−${n0(-x.d)} seats a week): a restoration target.`}));
+    if (TT.pg != null && TT.pg < -3 && TT.dY != null && TT.dY < -1) flags.push({c: 'var(--red)', t: 'Risk · softer demand', x: `Passengers ${pct(TT.pg)} and PLF ${ppt(TT.dY)} against ${w.cname}.`});
+    $('#cvFlags').innerHTML = flags.slice(0, 4).map((f) => `<div class="cv-flag" style="--fc:${f.c}"><b>${esc(f.t)}</b>${esc(f.x)}</div>`).join('') || '<p class="foot-note">No clear opportunity or risk flagged for this selection.</p>';
+    $('#cvCaveat').textContent = 'Lower seat recovery or PLF does not on its own mean weaker demand: airlines may use bigger or smaller aircraft, shift seats to other routes, or be limited by slots and fleet. SIA Group = Singapore Airlines and Scoot (SilkAir, merged into Singapore Airlines in 2021, is counted as Singapore Airlines). Home carriers = airlines based in the selected country. "Other airlines" lines in the file count as other foreign carriers.';
+  }
+  function drawCvStack(el, rows, animate) {
+    el.innerHTML = '';
+    if (!rows.length || !rows.some((r) => r.segs.some((s) => s.v > 0))) { emptyMsg(el, 'No seats for this selection.'); return; }
+    const k0 = fsK(), W = Math.max(260, el.clientWidth || 600), bh = Math.round(26 * Math.max(1, k0 * 0.9)), gap = Math.round(30 * k0);
+    const H = rows.length * (bh + gap) + 4;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', rows.map((r) => `${r.lab}: ${n0(d3.sum(r.segs, (s) => s.v))} seats a week`).join('; '));
+    const totW = d3.max(rows, (r) => { const t = svg.append('text').style('font-weight', 700).text(n0(d3.sum(r.segs, (s) => s.v))); const w2 = t.node().getComputedTextLength(); t.remove(); return w2; });
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => d3.sum(r.segs, (s) => s.v)) || 1]).range([0, W - totW - 12]);
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.style.opacity = '0'; el.append(tip);
+    rows.forEach((r, ri) => {
+      const y0 = ri * (bh + gap) + Math.round(18 * k0), tot = d3.sum(r.segs, (s) => s.v);
+      svg.append('text').attr('x', 0).attr('y', y0 - 6).style('font-weight', 600).style('fill', 'var(--fg2)').text(r.lab);
+      let acc = 0;
+      r.segs.forEach((s, si) => {
+        if (!(s.v > 0)) return;
+        const x0 = x(acc), wd = Math.max(0, x(acc + s.v) - x0 - 1.5); acc += s.v;
+        const rc = svg.append('rect').attr('y', y0).attr('height', bh).attr('rx', 4).style('fill', s.color).attr('x', x0)
+          .on('pointerenter pointermove', (ev) => {
+            tip.innerHTML = `<b>${esc(s.name)}</b><div>${esc(r.lab)}</div><div><strong>${n0(s.v)}</strong> seats a week · ${(s.v / tot * 100).toFixed(1)}%</div>`; tip.style.opacity = '1';
+            const [px, py] = d3.pointer(ev, el), tw = tip.offsetWidth; let left = px + 14; if (left + tw > W) left = px - tw - 14;
+            tip.style.left = Math.max(0, left) + 'px'; tip.style.top = Math.max(0, py - 10) + 'px';
+          }).on('pointerleave', () => { tip.style.opacity = '0'; });
+        if (animate === true && S.anim) rc.attr('width', 0).transition().delay(ri * 120 + si * 40).duration(550).ease(d3.easeCubicOut).attr('width', wd); else rc.attr('width', wd);
+        const pc = s.v / tot * 100, lab = wd > 92 * k0 ? `${short(s.v)} · ${pc.toFixed(0)}%` : wd > 40 * k0 ? `${pc.toFixed(0)}%` : '';
+        if (lab) svg.append('text').attr('x', x0 + wd / 2).attr('y', y0 + bh / 2).attr('dy', '0.34em').attr('text-anchor', 'middle').style('fill', '#fff').style('font-weight', 700).style('pointer-events', 'none').text(lab);
+      });
+      svg.append('text').attr('x', x(tot) + 8).attr('y', y0 + bh / 2).attr('dy', '0.34em').style('font-weight', 700).style('fill', 'var(--fg)').text(n0(tot));
+    });
+  }
+  $('#cvReg').addEventListener('change', (e) => { S.cv.reg = e.target.value; S.cv.co = ''; S.cv.ci = ''; haptic(); renderCountryView(); });
+  $('#cvCo').addEventListener('change', (e) => { S.cv.co = e.target.value; S.cv.ci = ''; S.cv.wkAll = S.cv.plfAll = S.cv.gapAll = false; haptic(); renderCountryView(); });
+  $('#cvCi').addEventListener('change', (e) => { S.cv.ci = e.target.value; haptic(); renderCountryView(); });
+  $('#cvGrp').addEventListener('click', (e) => { const b = e.target.closest('[data-cvg]'); if (!b) return; S.cv.g = b.dataset.cvg; haptic(); MODE = 'morph'; try { renderCountryView(); } finally { MODE = false; } });
+  $('#cvStackTog').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; S.cv.stack = b.dataset.v; haptic(); MODE = true; try { renderCountryView(); } finally { MODE = false; } });
+  $('#cvRoot').addEventListener('click', (e) => {
+    const m = e.target.closest('[data-cvmore]'); if (m) { S.cv[m.dataset.cvmore] = !S.cv[m.dataset.cvmore]; haptic(); renderCountryView(); return; }
+    const a = e.target.closest('[data-air]'); if (a && $('#cvRoot').contains(a)) { haptic(); openAirPop(a.dataset.air); }
+  });
+
 
   function renderCapTab(anim) {
     const f = S.f, D = S.D;
@@ -2834,6 +3197,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     renderExec(C, anoms, {up, dn, pu, pdn, st, cmp});
     renderNotes(C);
     renderRouteDetail(anim);
+    renderCountryView();
     setCapSub(S.capSub, true);
   }
 
@@ -3138,7 +3502,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     const n = [
       `Traffic file: ${esc(D.name)}, ${esc(mlabY(D.first))} to ${esc(mlabY(D.last))}.`,
       D.partial ? (S.inclPartial ? `${esc(mlab(D.partial.i))} ${Math.floor(D.partial.i / 12)} is included, but looks incomplete (passengers ${D.partial.vsYear.toFixed(0)}% of the same month a year before).` : `${esc(mlab(D.partial.i))} ${Math.floor(D.partial.i / 12)} looks incomplete (passengers ${D.partial.vsYear.toFixed(0)}% of the same month a year before, ${D.partial.vsPrev.toFixed(0)}% of the month before), so it is left out. Settings › File can include it.`) : '',
-      D.targets.none ? 'This file has no targets (no Instructions tab), so the Overview tab shows traffic without targets.' : '',
+      D.targets.none ? 'No targets: the file has no Instructions tab and no targets file is saved, so the Overview tab shows traffic without targets.' : D.targets.source === 'tgfile' ? `Targets come from the saved targets file ${S.tg ? S.tg.fileName : ''}.` : '',
       cap ? (cap.combined ? `Seats come from the “${esc(cap.label || 'capacity')}” columns in the same file, ${esc(mlabY(cap.first))} to ${esc(mlabY(cap.last))}, ${cap.routes.toLocaleString()} routes.` : `Capacity file: ${esc(cap.name)}, ${esc(mlabY(cap.first))} to ${esc(mlabY(cap.last))}, ${cap.routes.toLocaleString()} routes.`) : 'No capacity file: seats are worked out as passengers ÷ load factor from the traffic file. Route-months without a load factor have no seats.',
       mis,
       'Passengers are actual counts from the traffic file, not estimates.',
@@ -3154,9 +3518,9 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     $('#noteList').innerHTML = n.map((t) => `<li>${t}</li>`).join('');
   }
   // ---------- Four views inside the tab (v21) ----------
-  S.capSub = ['sum', 'air', 'trend', 'route'].includes(st0.capSub) ? st0.capSub : 'sum';
+  S.capSub = ['sum', 'cty', 'air', 'trend', 'route'].includes(st0.capSub) ? st0.capSub : 'sum';
   function setCapSub(k, quiet) {
-    if (!['sum', 'air', 'trend', 'route'].includes(k)) k = 'sum';
+    if (!['sum', 'cty', 'air', 'trend', 'route'].includes(k)) k = 'sum';
     const changed = S.capSub !== k;
     S.capSub = k;
     $$('#tab-airlines .csub').forEach((el) => { el.hidden = el.dataset.sub !== k; });
@@ -3295,7 +3659,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   // ---------- Section tabs (jump to a part of the page) ----------
   const SECTIONS = {
     overview: [['heroCard', 'Targets'], ['yearsCard', 'Across the years'], ['rgCard', 'Regions'], ['monCard', 'By month'], ['perfHead', 'Changi now']],
-    airlines: [['sub:sum', 'Summary'], ['sub:air', 'Airlines'], ['sub:trend', 'Trends & alerts'], ['sub:route', 'Route detail']],
+    airlines: [['sub:sum', 'Summary'], ['sub:cty', 'Country view'], ['sub:air', 'Airlines'], ['sub:trend', 'Trends & alerts'], ['sub:route', 'Route detail']],
   };
   let spyLock = 0;
   const topOffset = () => $('#topbar').getBoundingClientRect().bottom + 10;
@@ -3534,10 +3898,12 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     $('#btnForget').hidden = !c;
     $('#btnCapSetL').textContent = S.cap ? 'Change capacity file' : 'Add capacity file';
     $('#btnCapDel').hidden = !S.cap;
+    $('#btnTgSetL').textContent = S.tg ? 'Change targets file' : 'Add targets file';
+    $('#btnTgDel').hidden = !S.tg;
     const pt = S.D && S.D.partial;
     $('#partRow').hidden = !pt;
     if (pt) { $('#partLbl').textContent = `Include ${mlab(pt.i)} ${Math.floor(pt.i / 12)} (looks incomplete)`; $('#partSw').checked = !!S.inclPartial; }
-    $('#fileMeta').textContent = (S.D ? `${S.D.name} · ${S.D.recs.filter((r) => !r.capOnly).length.toLocaleString()} route-months · ${mlabY(S.D.first)} to ${mlabY(S.D.last)}` : 'No file loaded') + (S.cap ? ` · Capacity: ${S.cap.name}` : '');
+    $('#fileMeta').textContent = (S.D ? `${S.D.name} · ${S.D.recs.filter((r) => !r.capOnly).length.toLocaleString()} route-months · ${mlabY(S.D.first)} to ${mlabY(S.D.last)}` : 'No file loaded') + (S.cap ? ` · Capacity: ${S.cap.name}` : '') + (S.tg ? ` · Targets: ${S.tg.fileName}` : '');
   }
   $$('#apSeg button').forEach((b) => b.addEventListener('click', () => {
     S.ap = b.dataset.v; applyLook(); saveSettings(); syncSettings(); haptic();
@@ -3644,7 +4010,9 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   function fromCache(c) {
     const recs = c.recs.map(([a, co, ci, i, pax, lf]) => ({a, co, ci, rg: regionOf(co), i, pax, lf}));
     const total = new Map(c.total), totalLf = new Map(c.totalLf || []);
-    const t = c.targets; t.bands.forEach((b) => { if (b.min == null) b.min = -Infinity; });
+    let t = c.targets; t.bands.forEach((b) => { if (b.min == null) b.min = -Infinity; });
+    if (t.source === 'tgfile' && !S.tg) { const yr = t.year; t = parseTargets(null); if (t.year == null) t.year = yr; }
+    else if (t.source !== 'file') t = pickTargets(t);
     buildState(Object.assign({recs, total, totalLf, hasGrand: c.hasGrand}, monthSpan(total)), t, c.name);
   }
   async function enterDashboard(msg) {
@@ -3660,8 +4028,23 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     setTab(startTab);
     if (msg) toast(msg);
   }
+  // Targets file (v24): kept in this browser on its own; used when the traffic file has no Instructions tab.
+  const thawTg = (t) => { t.bands.forEach((b) => { if (b.min == null) b.min = -Infinity; }); return t; };
+  function tgFromCache() { const c = store.get('crp.tg'); return c && c.t && c.t.value && Array.isArray(c.t.bands) && c.t.bands.length >= 5 ? Object.assign(thawTg(c.t), {fileName: c.name}) : null; }
+  function cacheTg(tg) {
+    if (!tg) { store.del('crp.tg'); return; }
+    const t = JSON.parse(JSON.stringify(tg)); delete t.fileName;
+    if (!store.set('crp.tg', {v: 1, name: tg.fileName, at: Date.now(), t})) store.del('crp.tg');
+  }
+  S.tg = tgFromCache();
+  // The traffic file's own targets win; otherwise the saved targets file.
+  function pickTargets(t) {
+    if (t.source === 'file' && !t.none) return t;
+    if (S.tg) { const c = thawTg(JSON.parse(JSON.stringify(S.tg))); c.source = 'tgfile'; return c; }
+    return t;
+  }
   function loadParsed(parsed, targets, name, sepCap) {
-    buildState(parsed, targets, name);
+    buildState(parsed, pickTargets(targets), name);
     if (sepCap) S.cap = sepCap;
     else if (parsed.capRows) { S.cap = {name, rows: parsed.capRows, first: parsed.capFirst, last: parsed.capLast, combined: true, label: parsed.capLabel}; cacheCap(S.cap); }
     applyCapacity(S.D, S.cap);
@@ -3685,19 +4068,32 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     t.classList.toggle('ok', !!S.D); $('#slotTn').textContent = S.D ? S.D.name + ' ✓' : 'Needed · .xlsx or .csv';
     c.classList.toggle('ok', !!S.cap); $('#slotCn').textContent = S.cap ? (S.cap.combined ? 'In the traffic file ✓' : S.cap.name + ' ✓') : 'Optional · or in the same file';
     $('#btnChooseT').textContent = S.D ? 'Change' : 'Choose'; $('#btnChooseC').textContent = S.cap ? 'Change' : 'Choose';
+    const own = S.D && S.D.targets.source === 'file' && !S.D.targets.none;
+    $('#slotG').classList.toggle('ok', !!(S.tg || own)); $('#slotGn').textContent = S.tg ? S.tg.fileName + ' ✓' : own ? 'In the traffic file ✓' : 'Optional · Excel with an Instructions tab';
+    $('#btnChooseG').textContent = S.tg ? 'Change' : 'Choose';
   }
-  async function readAny(file) {
+  function readTargetsWb(wb, name) {
+    const t = parseTargets(wb);
+    if (t.source !== 'file' || t.none) throw new Error(`${name} has no targets. It needs an Instructions tab with the FY target and the PL 1 to PL 5 levels.`);
+    return Object.assign(t, {fileName: name});
+  }
+  async function readAny(file, forceTg) {
     const buf = await file.arrayBuffer();
+    if (forceTg) {
+      if (!/\.(xlsx|xls)$/i.test(file.name)) throw new Error('The targets file must be an Excel file (.xlsx) with an Instructions tab.');
+      return {kind: 'tg', tg: readTargetsWb(XLSX.read(buf, {type: 'array'}), file.name)};
+    }
     if (!/\.(xlsx|xls)$/i.test(file.name)) {
       const rows = splitDelimited(decodeText(buf));
       return looksTraffic(rows) ? {kind: 'traffic', rows, name: file.name} : {kind: 'cap', cap: Object.assign(parseCapacity(rows), {name: file.name})};
     }
     const wb = XLSX.read(buf, {type: 'array'});
     let t = isTrafficBook(wb);
+    if (t == null && wb.SheetNames.some((n) => /instruction|target/i.test(n))) return {kind: 'tg', tg: readTargetsWb(wb, file.name)};
     if (t == null) t = !/capac|seat/i.test(file.name);
     return t ? {kind: 'traffic', wb, name: file.name} : {kind: 'cap', cap: capFromWb(wb, file.name)};
   }
-  async function handleFiles(list) {
+  async function handleFiles(list, forceTg) {
     const files = [...(list || [])].filter(Boolean);
     if (!files.length) return;
     const dash = S.view === 'dash';
@@ -3708,10 +4104,11 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     if (!dash) upState('busy');
     await wait(60);
     let got = [];
-    try { for (const f of files) got.push(await readAny(f)); }
+    try { for (const f of files) got.push(await readAny(f, forceTg)); }
     catch (err) { console.error(err); return fail(err && err.message ? err.message : 'Could not read this file.'); }
-    const tr = got.find((g) => g.kind === 'traffic'), cp = got.find((g) => g.kind === 'cap');
+    const tr = got.find((g) => g.kind === 'traffic'), cp = got.find((g) => g.kind === 'cap'), tg = got.find((g) => g.kind === 'tg');
     if (cp) { S.cap = cp.cap; cacheCap(S.cap); }
+    if (tg) { S.tg = tg.tg; cacheTg(S.tg); }
     S.inclPartial = false;
     if (tr) {
       if (dash) { showUpload(); upState('busy'); }
@@ -3719,7 +4116,12 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       syncSlots();
       upState('done'); await wait(S.anim ? 750 : 0); upState('idle');
       enterDashboard('Loaded ' + tr.name + (S.D.cap ? ' with capacity' : ''));
-    } else if (cp) {
+    } else if (cp || tg) {
+      if (tg && !cp) {
+        if (dash && S.D) { const yr = S.D.targets.year; S.D.targets = pickTargets(S.D.targets); if (S.D.targets.year == null) S.D.targets.year = yr; cacheFile(S.D.name); SR.index = null; renderTab('morph'); toast(S.D.targets.source === 'tgfile' ? 'Targets added: ' + tg.tg.fileName : 'Targets saved. This traffic file has its own, so those are used.'); }
+        else { upState('idle'); toast('Targets file saved. ' + (S.D ? '' : 'Now choose the traffic file.')); }
+        syncSlots(); syncSettings(); return;
+      }
       if (dash && S.D) { applyCapacity(S.D, S.cap); SR.index = null; renderTab('morph'); toast('Capacity added: ' + cp.cap.name); }
       else { upState('idle'); toast('Capacity file ready. Now choose the traffic file.'); }
       syncSlots();
@@ -3754,6 +4156,15 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   $('#btnCapDel').addEventListener('click', () => { S.cap = null; cacheCap(null); if (S.D) { applyCapacity(S.D, null); renderTab('morph'); } syncSettings(); syncSlots(); toast('Capacity file removed'); });
   $('#fileInput').addEventListener('change', (e) => handleFiles(e.target.files));
   $('#capInput').addEventListener('change', (e) => handleFiles(e.target.files));
+  const pickTg = () => { haptic(); $('#tgInput').value = ''; $('#tgInput').click(); };
+  $('#btnChooseG').addEventListener('click', pickTg);
+  $('#btnTgSet').addEventListener('click', () => { closeSheets(); pickTg(); });
+  $('#tgInput').addEventListener('change', (e) => handleFiles(e.target.files, true));
+  $('#btnTgDel').addEventListener('click', () => {
+    S.tg = null; cacheTg(null);
+    if (S.D && S.D.targets.source === 'tgfile') { const yr = S.D.targets.year; S.D.targets = parseTargets(null); if (S.D.targets.year == null) S.D.targets.year = yr; cacheFile(S.D.name); SR.index = null; renderTab('morph'); }
+    syncSettings(); syncSlots(); toast('Targets file removed');
+  });
   const dz = $('#dropZone');
   ['dragenter', 'dragover'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add('over'); }));
   ['dragleave', 'drop'].forEach((ev) => dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove('over'); }));
@@ -3781,7 +4192,8 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
     {tab: 'overview', sel: ['#heroCard'], title: 'Targets', text: 'Traffic so far against the target to date, and the gap to each level PL 1 to PL 5. Switch to Projected full year for a forecast. The ↗ button on any card opens it bigger.'},
     {tab: 'overview', sel: ['#rgCard'], title: 'Share by region', text: 'Each region\'s share of all Changi passengers, with passengers and year on year. Tap a region to see its countries.'},
     {tab: 'overview', sel: ['#monCard'], title: 'Month by month', text: 'Every month of the year against the same month a year before. Follows the period switch.'},
-    {tab: 'airlines', sel: ['#capSubSeg'], title: 'Four views', text: 'Summary gives the answer first. Airlines has the full table, Trends & alerts the monthly picture and unusual moves, Route detail load factors by city. The bar at the top switches them too.'},
+    {tab: 'airlines', sel: ['#capSubSeg'], title: 'Five views', text: 'Summary gives the answer first. Country view takes one country: weekly seats against last year and 2019, recovery by carrier group, PLF and key insights. Airlines has the full table, Trends & alerts the monthly picture and unusual moves, Route detail load factors by city. The bar at the top switches them too.'},
+    {tab: 'airlines', sub: 'cty', sel: ['#cvWkCard'], title: 'Country view', text: 'Pick a region, country and city at the top. Weekly seats are estimates from the monthly file: the month ÷ days × 7, halved for one direction (to Singapore).'},
     {tab: 'airlines', sub: 'sum', sel: ['#execCard'], title: 'Answer first', text: 'Five answers for management and the top three things for Passenger Development to watch.'},
     {tab: 'airlines', sub: 'sum', sel: ['#grpCard'], title: 'Groups and what PD can do', text: 'Every airline sits in group A to E, with what it means and a suggested PD action. Tap a group to see its airlines.'},
     {tab: 'airlines', sub: 'air', sel: ['#tblCard'], title: 'Tap an airline', text: 'Tap any airline (or bubble) for its full story: numbers, main markets, monthly trend and alerts, in one pop-up.'},
