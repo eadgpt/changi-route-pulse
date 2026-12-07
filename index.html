@@ -7,56 +7,56 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Changi Route Pulse</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="app-version" content="v25">
+<meta name="app-version" content="v26">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 /* Layout: iOS app shell. Frosted top bar + bottom tab bar on iPhone portrait; tabs move into the top bar in landscape and on desktop. Rounded cards on grouped background. */
 :root {
-  --bg: #f2f2f7; --card: #ffffff; --card2: #f6f6f9; --fg: #1c1c1e; --fg2: #3a3a3c; --muted: #6c6c72;
-  --sep: rgba(60, 60, 67, .16); --fill: rgba(118, 118, 128, .12); --fill2: rgba(118, 118, 128, .2);
-  --blue: #0a6fdc; --blue-soft: rgba(10, 111, 220, .12); --on-blue: #ffffff;
-  --green: #1f7f3c; --green-soft: rgba(52, 168, 83, .14);
-  --red: #c42b1f; --red-soft: rgba(215, 0, 21, .1);
+  --bg: #f2f2f3; --card: #ffffff; --card2: #f7f7f8; --fg: #1f1f23; --fg2: #3a3a40; --muted: #55555c;
+  --sep: #dedee2; --fill: rgba(118, 118, 128, .12); --fill2: rgba(118, 118, 128, .2);
+  --blue: #5f2a7a; --blue-soft: #f1eaf5; --on-blue: #ffffff;
+  --green: #2b8a3e; --green-soft: rgba(43, 138, 62, .13);
+  --red: #d0202e; --red-soft: rgba(208, 32, 46, .1);
   --orange: #a95600; --orange-soft: rgba(255, 149, 0, .15);
   --bar: rgba(248, 248, 250, .74);
-  --s1: #4f7fd9; --s2: #d98e3f; --s3: #45a39b; --s4: #8b74d1; --s5: #d0668b; --s6: #7d8c99;
-  --grid: rgba(60, 60, 67, .15); --ref: #8e8e93; --muted-line: #b9b9c0;
+  --s1: #5f2a7a; --s2: #e8590c; --s3: #0b7285; --s4: #c2255c; --s5: #9c6b14; --s6: #7b8d99;
+  --grid: rgba(31, 31, 35, .12); --ref: #8e8e95; --muted-line: #c2b3cb;
   --band1: #2e9d55; --band2: #5cb877; --band3: #e0a43a; --band4: #ecc57a; --band5: #e07a6f;
   --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 6px 20px rgba(0, 0, 0, .05);
   --scrim: rgba(0, 0, 0, .32); --thumb: #ffffff; --tour: rgba(0, 0, 0, .58); --tour-line: #ffffff;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
   --font-d: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
   --r: 20px; --r-sm: 12px; --fs: 1;
-  --ic-blue: #0a84ff; --ic-indigo: #5e5ce6; --ic-teal: #30a5a0; --ic-orange: #f08a24; --ic-green: #34a853; --ic-pink: #e0577e; --ic-gray: #8e8e93;
+  --ic-blue: #5f2a7a; --ic-indigo: #6d3a8a; --ic-teal: #30a5a0; --ic-orange: #f08a24; --ic-green: #34a853; --ic-pink: #e0577e; --ic-gray: #8e8e93;
   --ease: cubic-bezier(.32, .72, 0, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-ap="light"]) {
-    --bg: #000000; --card: #1c1c1e; --card2: #2c2c2e; --fg: #f5f5f7; --fg2: #d1d1d6; --muted: #9a9aa1;
-    --sep: rgba(84, 84, 88, .62); --fill: rgba(118, 118, 128, .24); --fill2: rgba(118, 118, 128, .34);
-    --blue: #3d9bff; --blue-soft: rgba(10, 132, 255, .2); --on-blue: #ffffff;
-    --green: #4ccc72; --green-soft: rgba(48, 209, 88, .16);
-    --red: #ff6b61; --red-soft: rgba(255, 69, 58, .17);
+    --bg: #111113; --card: #1a1a1e; --card2: #242429; --fg: #f1f1f3; --fg2: #d3d3d9; --muted: #b3b3ba;
+    --sep: #2d2d33; --fill: rgba(118, 118, 128, .24); --fill2: rgba(118, 118, 128, .34);
+    --blue: #b78ad6; --blue-soft: #2b2333; --on-blue: #111113;
+    --green: #69db7c; --green-soft: rgba(105, 219, 124, .15);
+    --red: #ff6b6b; --red-soft: rgba(255, 107, 107, .16);
     --orange: #ffb547; --orange-soft: rgba(255, 159, 10, .17);
-    --bar: rgba(22, 22, 24, .74);
-    --s1: #6f9cf0; --s2: #eba45a; --s3: #5cc2b8; --s4: #a593e6; --s5: #ea83a6; --s6: #9aa9b5;
-    --grid: rgba(255, 255, 255, .12); --ref: #8e8e93; --muted-line: #5a5a60;
+    --bar: rgba(24, 24, 28, .8);
+    --s1: #b78ad6; --s2: #ff8c42; --s3: #3bc9db; --s4: #f783ac; --s5: #e0b458; --s6: #8ba0ae;
+    --grid: rgba(255, 255, 255, .1); --ref: #8e8e95; --muted-line: #55456a;
     --band1: #31a95b; --band2: #4f9c66; --band3: #c78d2c; --band4: #8f7440; --band5: #b8564c;
     --shadow: none; --scrim: rgba(0, 0, 0, .5); --thumb: #5a5a5f; --tour: rgba(0, 0, 0, .7);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"]:not([data-ap="light"]), :root[data-ap="dark"] {
-  --bg: #000000; --card: #1c1c1e; --card2: #2c2c2e; --fg: #f5f5f7; --fg2: #d1d1d6; --muted: #9a9aa1;
-  --sep: rgba(84, 84, 88, .62); --fill: rgba(118, 118, 128, .24); --fill2: rgba(118, 118, 128, .34);
-  --blue: #3d9bff; --blue-soft: rgba(10, 132, 255, .2); --on-blue: #ffffff;
-  --green: #4ccc72; --green-soft: rgba(48, 209, 88, .16);
-  --red: #ff6b61; --red-soft: rgba(255, 69, 58, .17);
+  --bg: #111113; --card: #1a1a1e; --card2: #242429; --fg: #f1f1f3; --fg2: #d3d3d9; --muted: #b3b3ba;
+  --sep: #2d2d33; --fill: rgba(118, 118, 128, .24); --fill2: rgba(118, 118, 128, .34);
+  --blue: #b78ad6; --blue-soft: #2b2333; --on-blue: #111113;
+  --green: #69db7c; --green-soft: rgba(105, 219, 124, .15);
+  --red: #ff6b6b; --red-soft: rgba(255, 107, 107, .16);
   --orange: #ffb547; --orange-soft: rgba(255, 159, 10, .17);
-  --bar: rgba(22, 22, 24, .74);
-  --s1: #6f9cf0; --s2: #eba45a; --s3: #5cc2b8; --s4: #a593e6; --s5: #ea83a6; --s6: #9aa9b5;
-  --grid: rgba(255, 255, 255, .12); --ref: #8e8e93; --muted-line: #5a5a60;
+  --bar: rgba(24, 24, 28, .8);
+  --s1: #b78ad6; --s2: #ff8c42; --s3: #3bc9db; --s4: #f783ac; --s5: #e0b458; --s6: #8ba0ae;
+  --grid: rgba(255, 255, 255, .1); --ref: #8e8e95; --muted-line: #55456a;
   --band1: #31a95b; --band2: #4f9c66; --band3: #c78d2c; --band4: #8f7440; --band5: #b8564c;
   --shadow: none; --scrim: rgba(0, 0, 0, .5); --thumb: #5a5a5f; --tour: rgba(0, 0, 0, .7);
   color-scheme: dark;
@@ -291,7 +291,7 @@ select option { color: var(--fg); background: var(--card); }
 .switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
 .switch span { position: absolute; inset: 0; border-radius: 16px; background: var(--fill2); transition: background-color .3s; }
 .switch span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); transition: transform .35s var(--spring); }
-.switch input:checked + span { background: #34c759; }
+.switch input:checked + span { background: var(--blue); }
 .switch input:checked + span::after { transform: translateX(20px); }
 .switch input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
 
@@ -1286,7 +1286,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       <div class="group-label">Motion</div>
       <div class="group">
         <div class="set-row">
-          <span class="lbl"><span class="set-ic" style="background:#5e5ce6"><span data-ic="spark"></span></span>Animations</span>
+          <span class="lbl"><span class="set-ic" style="background:#6d3a8a"><span data-ic="spark"></span></span>Animations</span>
           <label class="switch"><input type="checkbox" id="animSw" role="switch" aria-label="Animations" checked><span></span></label>
         </div>
       </div>
@@ -1294,13 +1294,13 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       <div class="group">
         <p class="set-note" id="fileMeta" style="padding:0">No file loaded</p>
         <button type="button" class="set-btn" id="btnLogos"><span class="set-ic" style="background:var(--ic-orange)"><span data-ic="plane"></span></span>Airline logos</button>
-        <button type="button" class="set-btn" id="btnNewFile"><span class="set-ic" style="background:#0a84ff"><span data-ic="upload"></span></span>Open a different file</button>
+        <button type="button" class="set-btn" id="btnNewFile"><span class="set-ic" style="background:#5f2a7a"><span data-ic="upload"></span></span>Open a different file</button>
         <div class="set-row" id="partRow" hidden><span class="lbl" id="partLbl">Include the latest month</span><label class="switch"><input type="checkbox" id="partSw" role="switch" aria-label="Include the latest month"><span></span></label></div>
         <button type="button" class="set-btn" id="btnCapSet"><span class="set-ic" style="background:var(--ic-teal)"><span data-ic="plane"></span></span><span id="btnCapSetL">Add capacity file</span></button>
-        <button type="button" class="set-btn danger" id="btnCapDel" hidden><span class="set-ic" style="background:#ff3b30"><span data-ic="trash"></span></span>Remove capacity file</button>
+        <button type="button" class="set-btn danger" id="btnCapDel" hidden><span class="set-ic" style="background:#d0202e"><span data-ic="trash"></span></span>Remove capacity file</button>
         <button type="button" class="set-btn" id="btnTgSet"><span class="set-ic" style="background:var(--ic-orange)"><span data-ic="gauge"></span></span><span id="btnTgSetL">Add targets file</span></button>
-        <button type="button" class="set-btn danger" id="btnTgDel" hidden><span class="set-ic" style="background:#ff3b30"><span data-ic="trash"></span></span>Remove targets file</button>
-        <button type="button" class="set-btn danger" id="btnForget" hidden><span class="set-ic" style="background:#ff3b30"><span data-ic="trash"></span></span>Forget saved file</button>
+        <button type="button" class="set-btn danger" id="btnTgDel" hidden><span class="set-ic" style="background:#d0202e"><span data-ic="trash"></span></span>Remove targets file</button>
+        <button type="button" class="set-btn danger" id="btnForget" hidden><span class="set-ic" style="background:#d0202e"><span data-ic="trash"></span></span>Forget saved file</button>
       </div>
       <p class="set-note">Settings and the last file are kept in this browser only.</p>
       <p class="set-note">Changi Route Pulse <b>v25</b> · 30 Nov 2026</p>
@@ -4542,11 +4542,11 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
   }
   function summaryHtml() {
     const d = summaryData();
-    const part = (x) => typeof x === 'string' ? esc(x) : `<span style="${x.b ? 'font-weight:700;' : ''}${x.tone === 'up' ? 'color:#1f7f3c;' : x.tone === 'down' ? 'color:#c42b1f;' : ''}">${esc(x.t)}</span>`;
-    return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#1c1c1e">` +
+    const part = (x) => typeof x === 'string' ? esc(x) : `<span style="${x.b ? 'font-weight:700;' : ''}${x.tone === 'up' ? 'color:#2b8a3e;' : x.tone === 'down' ? 'color:#d0202e;' : ''}">${esc(x.t)}</span>`;
+    return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#1f1f23">` +
       `<p style="margin:0 0 10px;font-size:16px;font-weight:700">${esc(d.head)}</p>` +
-      d.secs.map((sc) => `<p style="margin:12px 0 4px;font-weight:700;color:#0a6fdc">${esc(sc.title)}</p><ul style="margin:0;padding-left:20px">${sc.items.map((it) => `<li>${it.map(part).join('')}</li>`).join('')}</ul>`).join('') +
-      `<p style="margin:12px 0 0;font-size:12px;color:#6c6c72">${esc(d.foot)}</p></div>`;
+      d.secs.map((sc) => `<p style="margin:12px 0 4px;font-weight:700;color:#5f2a7a">${esc(sc.title)}</p><ul style="margin:0;padding-left:20px">${sc.items.map((it) => `<li>${it.map(part).join('')}</li>`).join('')}</ul>`).join('') +
+      `<p style="margin:12px 0 0;font-size:12px;color:#55555c">${esc(d.foot)}</p></div>`;
   }
   function copyPlain(txt, okMsg) {
     const fallback = () => {
