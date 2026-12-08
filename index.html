@@ -7,7 +7,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Changi Route Pulse</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="app-version" content="v26">
+<meta name="app-version" content="v27">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -1035,6 +1035,11 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
           <div class="chart ladder" id="ladder" role="img"></div>
           <div class="list" id="plList"></div>
           <p class="foot-note" id="heroFoot"></p>
+          <div class="ct-block" id="tpBlock" hidden>
+            <div class="sub-h"><h3>Running total vs target path</h3><p id="tpSub"></p></div>
+            <div class="legend" id="tpLegend"></div>
+            <div class="chart" id="tpChart"></div>
+          </div>
           <div class="ct-block" id="ctBlock">
             <div class="sub-h"><h3>Top 15 countries</h3><p id="ctSub"></p><span class="ptag" data-ptag="now" aria-live="polite"></span></div>
             <div class="list" id="ctList"></div>
@@ -2345,7 +2350,7 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       $('#heroNum').textContent = '—'; $('#heroNum')._v = null;
       $('#heroSub').textContent = t.none ? 'No targets yet. Add a targets file (an Excel file with an Instructions tab: the FY target and PL 1 to PL 5 levels) in Settings or on the Open screen to see how Changi is tracking.' : `This file has no months from ${fy} yet, so there is nothing to compare with the ${short(t.value)} target.`;
       $('#heroMode').hidden = !!t.none;
-      badge.hidden = true; $('#heroRing').hidden = true; $('#ladder').innerHTML = ''; $('#plList').innerHTML = ''; $('#heroFoot').textContent = '';
+      badge.hidden = true; $('#heroRing').hidden = true; $('#ladder').innerHTML = ''; $('#plList').innerHTML = ''; $('#heroFoot').textContent = ''; $('#tpBlock').hidden = true;
       $('#ovLede').textContent = t.none ? 'No targets yet: add a targets file in Settings. Traffic, countries and load factors below still work.' : `Target for ${fy}: ${short(t.value)} passengers.`;
     } else {
       const P = S.heroMode === 'proj';
@@ -2389,6 +2394,19 @@ kbd { font: calc(12px * var(--fs)) var(--font); border: 1px solid var(--sep); bo
       $('#heroFoot').textContent = P
         ? `Forecast: ${short(T.ytd)} so far (${T.range}, ${gTxt}), with the rest of the year assumed to grow at the same rate.` + (T.need == null ? '' : ` To reach ${short(t.value)}, the rest of the year needs ${pct(T.need)} on the same months last year.`)
         : `${T.reached.toFixed(1)}% of the full-year ${short(t.value)} target reached, ${bigM(T.toGo)} to go. Targets to date use last year's monthly pattern (these months were ${(T.share * 100).toFixed(1)}% of ${yname('FY', t.year - 1)}).`;
+      // Running total vs target path (v27, from the retired Traffic & Load Factor page): this year's running total,
+      // last year's, and the full-year target spread over the months in last year's monthly pattern.
+      const tp = T.path, py = yname('FY', t.year - 1), hasT = tp.some((r) => r.target != null);
+      $('#tpBlock').hidden = false;
+      $('#tpSub').textContent = hasT ? `${fy} passengers added up month by month, against ${short(t.value)} spread over the year in the same monthly pattern as ${py}.` : `${fy} passengers added up month by month, against ${py}.`;
+      $('#tpLegend').innerHTML = `<span><i style="background:var(--s1)"></i>${esc(fy)}</span>` + (hasT ? `<span><i class="dash"></i>Target path (${esc(short(t.value))})</span>` : '') + `<span><i style="background:var(--muted-line)"></i>${esc(py)}</span>`;
+      mount($('#tpChart'), (a) => lineChart($('#tpChart'), {x: tp.map((r) => r.m), label: `Running total of ${fy} passengers against the target path and ${py}`,
+        yFmt: (v) => (v / 1e6).toFixed(0) + 'M', tipFmt: (v) => (v / 1e6).toFixed(2) + 'M', zero: true, xw: 40, height: Math.round(200 + 16 * fsK()),
+        series: [
+          {key: 'prev', name: py, color: 'var(--muted-line)', values: tp.map((r) => r.prev), dot: false, width: 2},
+          ...(hasT ? [{key: 'target', name: 'Target path', color: 'var(--fg2)', dash: '6 5', values: tp.map((r) => r.target), dot: false, width: 1.6}] : []),
+          {key: 'actual', name: fy, color: 'var(--s1)', values: tp.map((r) => r.actual), width: 2.8, area: true},
+        ]}, a));
       const dir = T.g == null ? '' : Math.abs(T.g) < 0.2 ? ', flat on last year' : T.g > 0 ? `, up ${pct(T.g)} on last year` : `, down ${pct(T.g).replace('−', '')} on last year`;
       $('#ovLede').innerHTML = `Changi has carried <b>${esc(short(T.ytd))}</b> passengers so far in ${esc(fy)} (${esc(T.range)})${esc(dir)}. That is <b style="color:var(${T.gap >= 0 ? '--green' : '--red'})">${esc(bigM(Math.abs(T.gap)))} ${T.gap >= 0 ? 'ahead of' : 'behind'}</b> the target to date, tracking at <b>${esc(T.band.pl)} · ${esc(T.band.name)}</b>.`;
     }
